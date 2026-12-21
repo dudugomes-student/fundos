@@ -1,4 +1,4 @@
-// {"nome":"Vidro líquido","familia":"Luz e vidro","descricao":"Gotas de vidro que se fundem e entortam o que está atrás, com borda que pega luz. Uma gota segue o cursor.","ordem":4,"params":{"cores":["#0e1a2b","#2c5a85","#ff7a1a","#f2f4f8"],"velocidade":1,"grao":0.008,"escala":1}}
+// {"nome":"Vidro líquido","familia":"Luz e vidro","descricao":"Gotas de vidro que se fundem e entortam o que está atrás, com borda que pega luz. Uma gota segue o cursor.","ordem":4,"interativo":true,"params":{"cores":["#0e1a2b","#2c5a85","#ff7a1a","#f2f4f8"],"velocidade":1,"grao":0.008,"escala":1}}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
 float caixa(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 vec3 cena(vec2 p){
@@ -9,7 +9,7 @@ vec3 cena(vec2 p){
  c=mix(c,u_c2*.8+u_c3*.2,.6*exp(-dot(p-o3,p-o3)*6.));
  float lin=smoothstep(.47,.5,abs(fract(p.x*2.6-p.y*1.2+t*.5)-.5));c=mix(c,c*1.22+.04,lin*.5);
  return c;}
-vec2 gota(){return u_ativo>.5?u_mouse:vec2(sin(T*.09)*.62,-.22+.08*cos(T*.13));}
+vec2 gota(){return mix(vec2(sin(T*.09)*.62,-.22+.08*cos(T*.13)),u_mouse,u_ativo);}
 float forma(vec2 p){float t=T*.22;p*=1.45;
  vec2 a=vec2(sin(t*.8)*.38,cos(t*.6)*.12+.06),b=vec2(cos(t*.5+1.)*.5,sin(t*.7)*.2-.04);
  float d=caixa(p-a,vec2(.36,.17),.17);d=smin(d,length(p-b)-.15,.16);

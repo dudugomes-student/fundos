@@ -74,6 +74,8 @@ main{padding:0 var(--m) 128px;max-width:1600px;margin:0 auto}
 .painel h2{font-size:var(--t2);font-weight:500;letter-spacing:-.02em;line-height:1.15}
 .painel .fam{color:var(--tinta2);font-size:var(--t4);margin-top:6px}
 .painel .desc{margin-top:12px;color:var(--tinta2);font-size:16px}
+.painel .mexa{margin-top:12px;font-size:var(--t4);font-weight:500;color:var(--tinta)}
+.painel .mexa::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acento);margin-right:8px;vertical-align:1px}
 fieldset{border:0;padding:0;display:grid;gap:14px}
 legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
 .cores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -106,7 +108,7 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
 <header>
  <div>
   <h1>Fundos</h1>
-  <p>Fundos animados feitos aqui, para usar nos sites das nossas empresas. Toque num fundo para ajustar as cores e copiar o código.</p>
+  <p>Fundos animados feitos aqui, para usar nos sites das nossas empresas. Os manipuláveis respondem ao cursor e ao toque. Abra um fundo para ajustar as cores e copiar o código.</p>
  </div>
  <p class="conta" id="conta" aria-live="polite" style="visibility:hidden"><b id="n"></b>fundos</p>
 </header>
@@ -129,7 +131,7 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
    </div>
    <button class="ic" id="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
-  <div><h2 id="p-nome"></h2><p class="fam" id="p-fam"></p><p class="desc" id="p-desc"></p></div>
+  <div><h2 id="p-nome"></h2><p class="fam" id="p-fam"></p><p class="desc" id="p-desc"></p><p class="mexa" id="p-mexa" hidden>Mexa o cursor sobre o fundo ou toque nele.</p></div>
   <fieldset><legend>Cores</legend><div class="cores" id="cores"></div></fieldset>
   <fieldset><legend>Movimento e textura</legend>
    <label class="faixa">Velocidade <output id="o-vel"></output><input type="range" id="r-vel" min="0" max="3" step=".05"></label>
@@ -150,38 +152,38 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
 </div>
 
 <script src="config.js"></script>
-<script src="motor.js?v=3"></script>
+<script src="motor.js?v=4"></script>
 <script>
 (async function(){
 "use strict";
 const $=s=>document.querySelector(s),grade=$("#grade"),palco=$("#palco"),calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let cat=[],mini=[];
 const C=window.CONFIG||{},mob=innerWidth<640,capa=f=>"capas/"+f.slug+".webp";
-const motorTxt=fetch("motor.js?v=3").then(r=>r.text());
+const motorTxt=fetch("motor.js?v=4").then(r=>r.text());
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ve");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 /* 1. monta a grade com um catálogo */
 function monta(lista,origem){
  cat=lista;mini.forEach(m=>m.parar());mini=[];
  $("#origem").textContent=origem+" Código próprio, sem bibliotecas de terceiros.";
  $("#n").textContent=cat.length;$("#conta").style.visibility="";
- const fams=["Todos",...new Set(cat.map(f=>f.familia))];
+ const fams=["Todos","Manipuláveis",...new Set(cat.map(f=>f.familia))];
  $("#filtro").innerHTML=fams.map((f,i)=>`<button aria-pressed="${i==0}" data-f="${f}">${f}</button>`).join("");
- grade.innerHTML=cat.map((f,i)=>`<li data-f="${f.familia}"><button class="peca" data-i="${i}" aria-label="${f.nome}, ${f.familia}. Abrir"><div class="tela" style="background-image:url(${capa(f)})"><canvas aria-hidden="true"></canvas></div><div class="legenda"><b>${f.nome}</b><span>${f.familia}</span></div></button></li>`).join("");
- [...grade.querySelectorAll("canvas")].forEach((k,i)=>mini.push(Fundos.montar(k,cat[i],null,{fps:mob?15:20,res:.75,inicio:i*7,capa:capa(cat[i])})));
+ grade.innerHTML=cat.map((f,i)=>`<li data-f="${f.familia}" data-m="${f.interativo?1:0}"><button class="peca" data-i="${i}" aria-label="${f.nome}, ${f.familia}${f.interativo?", manipulável":""}. Abrir"><div class="tela" style="background-image:url(${capa(f)})"><canvas aria-hidden="true"></canvas></div><div class="legenda"><b>${f.nome}</b><span>${f.interativo?"Manipulável · ":""}${f.familia}</span></div></button></li>`).join("");
+ [...grade.querySelectorAll("canvas")].forEach((k,i)=>mini.push(Fundos.montar(k,cat[i],null,{fps:mob?15:20,res:.75,inicio:i*7,capa:capa(cat[i]),cursor:cat[i].interativo?k.closest(".peca"):null})));
  [...grade.children].forEach((li,i)=>{li.style.transitionDelay=(i%3)*70+"ms";io.observe(li)});
  if(palco.classList.contains("aberto"))mini.forEach(m=>m.pausar(true))}
 $("#filtro").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  for(const x of $("#filtro").children)x.setAttribute("aria-pressed",x===b);
- let k=0;for(const li of grade.children){const v=b.dataset.f==="Todos"||li.dataset.f===b.dataset.f;li.hidden=!v;if(v)k++}$("#n").textContent=k};
+ let k=0;for(const li of grade.children){const v=b.dataset.f==="Todos"||li.dataset.f===b.dataset.f||(b.dataset.f==="Manipuláveis"&&li.dataset.m==="1");li.hidden=!v;if(v)k++}$("#n").textContent=k};
 grade.onclick=e=>{const b=e.target.closest(".peca");if(b)abre(+b.dataset.i,b)};
 /* 2. primeiro a cópia local, que abre na hora; depois o Supabase, que é a fonte oficial */
 const ord=o=>Array.isArray(o)?o.map(ord):o&&typeof o==="object"?Object.fromEntries(Object.keys(o).sort().map(k=>[k,ord(o[k])])):o;
-const chave=l=>JSON.stringify(l.map(f=>[f.slug,f.nome,f.familia,f.descricao,f.glsl.trim(),ord(f.params)]));
-const local=await (await fetch("catalogo.json?v=3")).json();
+const chave=l=>JSON.stringify(l.map(f=>[f.slug,f.nome,f.familia,f.descricao,f.glsl.trim(),ord(f.params),f.modo||"tela",!!f.interativo]));
+const local=await (await fetch("catalogo.json?v=4")).json();
 monta(local,"Catálogo carregado do arquivo local.");
 if(C.url&&C.chave){(async()=>{try{
  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
- const r=await fetch(C.url+"/rest/v1/fundos?select=slug,nome,familia,descricao,glsl,params,ordem&order=ordem",{headers:{apikey:C.chave},signal:ctl.signal});clearTimeout(tm);
+ const r=await fetch(C.url+"/rest/v1/fundos?select=slug,nome,familia,descricao,glsl,params,ordem,modo,interativo&order=ordem",{headers:{apikey:C.chave},signal:ctl.signal});clearTimeout(tm);
  if(!r.ok)return;const l=await r.json();if(!l.length)return;
  if(chave(l)!==chave(cat)){const aberto=palco.classList.contains("aberto")?cat[atual].slug:null;monta(l,"Catálogo carregado do Supabase.");
   if(aberto){const k=cat.findIndex(f=>f.slug===aberto);if(k>=0)abre(k)}}
@@ -198,7 +200,7 @@ function abre(i,de){atual=i;volta=de||volta;aj=ajustesDe(i);
  history.replaceState(null,"","#"+cat[i].slug);$("#fecha").focus()}
 function fecha(){palco.classList.remove("aberto");document.body.style.overflow="";if(grande)grande.pausar(true);mini.forEach(m=>m.pausar(false));
  history.replaceState(null,"",location.pathname+location.search);if(volta)volta.focus()}
-function preenche(){const f=cat[atual];$("#p-nome").textContent=f.nome;$("#p-fam").textContent=f.familia;$("#p-desc").textContent=f.descricao;
+function preenche(){const f=cat[atual];$("#p-nome").textContent=f.nome;$("#p-fam").textContent=f.familia;$("#p-desc").textContent=f.descricao;$("#p-fam").textContent=(f.interativo?"Manipulável · ":"")+f.familia;$("#p-mexa").hidden=!f.interativo;
  $("#cores").innerHTML=aj.cores.map((c,i)=>`<label class="cor"><input type="color" value="${c}" data-i="${i}" aria-label="Cor ${i+1}"><span>${c.toUpperCase()}</span></label>`).join("");
  for(const[k,id,d]of[["velocidade","vel",2],["grao","grao",3],["escala","esc",2]]){$("#r-"+id).value=aj[k];$("#o-"+id).textContent=(+aj[k]).toFixed(d)}
  $("#aviso").textContent=""}
@@ -218,7 +220,7 @@ addEventListener("keydown",e=>{if(!palco.classList.contains("aberto"))return;
   if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 
 /* 5. exportar */
-const def=()=>({slug:cat[atual].slug,glsl:cat[atual].glsl,params:aj});
+const def=()=>({slug:cat[atual].slug,modo:cat[atual].modo||"tela",interativo:!!cat[atual].interativo,glsl:cat[atual].glsl,params:aj});
 async function trecho(){const m=await motorTxt,d=def(),id="fundo-"+d.slug;
  return `<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>
 <script>

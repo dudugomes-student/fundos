@@ -25,9 +25,14 @@ Cada fundo é uma função GLSL `vec3 fundo(vec2 uv, vec2 p)`:
 
 - `uv`: posição de 0 a 1 na tela
 - `p`: posição centrada, com o lado menor da tela indo de -0,5 a 0,5
-- disponíveis: `T` (tempo já multiplicado pela velocidade), `u_c0` a `u_c3` (as 4 cores), `u_mouse` e `u_ativo` (cursor), `u_dpr`, `ruido()`, `fbm()`, `h21()`, `paleta()`
+- disponíveis: `T` (tempo já multiplicado pela velocidade), `u_c0` a `u_c3` (as 4 cores), `u_dpr`, `ruido()`, `fbm()`, `h21()`, `paleta()`
+- para os manipuláveis: `u_mouse` (cursor, já suavizado), `u_ativo` (de 0 a 1, sobe quando o cursor entra e desce devagar quando sai), `u_puxa` (velocidade do cursor) e `u_clique` (x, y e segundos desde o último toque)
 
 O motor (`motor.js`) cuida do resto.
+
+Fundos de partículas (`modo = pontos`) definem `void ponto(float id, out vec2 pos, out float tam, out vec4 cor)`: cada ponto calcula a própria posição, o tamanho em pixels e a cor (o brilho vai em `cor.a`). Os pontos se somam em luz sobre a primeira cor. A quantidade fica em `params.pontos`.
+
+No Supabase, `modo` diz o tipo (`tela` ou `pontos`) e `interativo` marca os manipuláveis.
 
 ## Endereço direto
 

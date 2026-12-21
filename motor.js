@@ -59,28 +59,41 @@ F.desenha=function(alvo,f,a,t,r){
  if(!contexto())return false;const P=programa(f);if(!P)return false;r=r||PARADO;
  const w=alvo.width,h=alvo.height;if(!w||!h)return true;if(cv.width<w)cv.width=w;if(cv.height<h)cv.height=h;
  gl.viewport(0,0,w,h);gl.useProgram(P.p);const u=P.u;
- gl.uniform2f(u.u_res,w,h);gl.uniform1f(u.u_t,t);gl.uniform1f(u.u_vel,a.velocidade);gl.uniform1f(u.u_grao,a.grao);gl.uniform1f(u.u_esc,a.escala);
+ /* com superamostragem, k pixels se juntam num só na tela e o grão some; o fator devolve a força dele */
+ gl.uniform2f(u.u_res,w,h);gl.uniform1f(u.u_t,t);gl.uniform1f(u.u_vel,a.velocidade);gl.uniform1f(u.u_grao,a.grao*Math.max(1,alvo._ss||1));gl.uniform1f(u.u_esc,a.escala);
  gl.uniform1f(u.u_dpr,alvo._dpr||1);gl.uniform1f(u.u_ativo,r.ativo);gl.uniform2f(u.u_mouse,r.x,r.y);gl.uniform2f(u.u_puxa,r.vx,r.vy);gl.uniform3f(u.u_clique,r.cx,r.cy,r.ct);
  const cs=a.cores.map(rgb);cs.forEach((c,i)=>gl.uniform3fv(u["u_c"+i],c));
  if(P.pontos){gl.disableVertexAttribArray(0);gl.clearColor(cs[0][0],cs[0][1],cs[0][2],1);gl.clear(gl.COLOR_BUFFER_BIT);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);gl.drawArrays(gl.POINTS,0,Math.round(a.pontos||30000));gl.disable(gl.BLEND)}
  else{gl.enableVertexAttribArray(0);gl.drawArrays(gl.TRIANGLES,0,3)}
- const c=alvo._2d||(alvo._2d=alvo.getContext("2d"));c.drawImage(cv,0,cv.height-h,w,h,0,0,w,h);return true};
+ const c=alvo._2d||(alvo._2d=alvo.getContext("2d",{alpha:false}));c.drawImage(cv,0,cv.height-h,w,h,0,0,w,h);return true};
 /* controle de um canvas: tamanho, ritmo, pausa fora da tela, movimento reduzido, cursor e toque */
 const vivos=new Set(),calmo=matchMedia("(prefers-reduced-motion: reduce)");let laco=0;
 function gira(agora){laco=0;let algum=false;
  for(const m of vivos){if(!m.visivel||m.pausado||document.hidden)continue;
   const mexendo=m.r.ativo>.002||m.r.ct<4;if(calmo.matches&&!mexendo)continue;algum=true;
-  if(agora-m.ult>=1000/m.fps-2){m.ult=agora;m.quadro(agora)}}
+  if(agora-m.ult>=1000/m.fps-2){if(m.ult)m.mede(agora-m.ult);m.ult=agora;m.quadro(agora)}}
  if(algum)laco=requestAnimationFrame(gira)}
 function acorda(){if(!laco)laco=requestAnimationFrame(gira)}
 document.addEventListener("visibilitychange",acorda);
 F.montar=function(canvas,f,ajustes,op={}){
  const m={f,a:Object.assign(JSON.parse(JSON.stringify(f.params)),ajustes||{}),fps:op.fps||30,res:op.res||1,visivel:true,ult:0,
-  t0:performance.now()-(op.inicio||0)*1000,alvo:null,r:{...PARADO},tq:-1e9,tq0:0};
- const tamanho=()=>{const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2)*m.res;
+  t0:performance.now()-(op.inicio||0)*1000,alvo:null,r:{...PARADO},tq:-1e9,tq0:0,q:1,med:0,lentos:0,rapidos:0,nasce:performance.now()};
+ /* resolução: desenha acima da tela (superamostragem) e o navegador reduz, o que alisa linhas finas e bordas.
+    Tela 1x desenha em 2x; tela 2x em 2,5x; tela 3x fica em 3x. Há um teto de pixels por canvas
+    (celular menor), e a qualidade cai sozinha se o aparelho não der conta do ritmo, e volta quando sobra fôlego. */
+ const toque=matchMedia("(pointer: coarse)").matches;
+ const tamanho=()=>{const r=canvas.getBoundingClientRect(),dpr=devicePixelRatio||1;
+  const ss=op.ss!=null?op.ss:(dpr<1.5?2:dpr<2.5?1.25:1);
+  let d=Math.min(dpr*ss,3)*m.res*m.q;
+  const teto=op.tetoPx||(toque?2.4e6:5.5e6),px=r.width*r.height*d*d;if(px>teto)d*=Math.sqrt(teto/px);
+  d=Math.max(d,.5);
   const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
-  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas._dpr=d;m.quadro()}};
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas._dpr=d;canvas._ss=d/dpr;m.quadro()}};
+ m.mede=dt=>{if(performance.now()-m.nasce<2000)return;const alvo=1000/m.fps;m.med=m.med?m.med*.85+dt*.15:dt;
+  if(m.med>alvo*1.45){m.rapidos=0;if(++m.lentos>20&&m.q>.45){m.q=Math.max(.45,m.q*.8);m.lentos=0;m.med=0;tamanho()}}
+  else if(m.med<alvo*1.12){m.lentos=0;if(++m.rapidos>240&&m.q<1){m.q=Math.min(1,m.q*1.12);m.rapidos=0;m.med=0;tamanho()}}
+  else{m.lentos=0;m.rapidos=0}};
  /* o cursor anda suave atrás do dedo; ativo sobe e desce devagar, para nada pular */
  let ultQ=0;
  m.quadro=(agora)=>{agora=agora||performance.now();const dt=Math.min(.1,ultQ?(agora-ultQ)/1000:0);ultQ=agora;

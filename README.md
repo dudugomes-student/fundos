@@ -9,9 +9,19 @@ Abra a galeria, escolha um fundo, ajuste as cores e toque em **Copiar código**.
 Cada fundo já vem com:
 
 - pausa quando sai da tela ou a aba fica escondida
-- desenho a até 30 quadros por segundo, com densidade de pixels limitada a 2
+- desenho a até 30 quadros por segundo, acima da resolução da tela (veja Resolução)
 - movimento reduzido do sistema respeitado (fica parado)
 - sem WebGL2, a foto do fundo (pasta `capas/`)
+
+## Resolução
+
+O motor desenha acima da resolução da tela e o navegador reduz a imagem, o que alisa linhas finas e bordas:
+
+- tela comum (1x): desenha em 2x
+- tela retina (2x): desenha em 2,5x
+- celular 3x: desenha em 3x
+
+Cada canvas tem um teto de pixels (5,5 milhões no computador, 2,4 milhões no celular). Se o aparelho não mantiver o ritmo, a resolução cai sozinha, até 45%, e volta quando sobra fôlego. O grão é compensado para não sumir com a redução. Para forçar outro valor: `Fundos.montar(canvas, fundo, null, {ss: 1})` (ss é o fator acima da tela).
 
 ## Onde fica o catálogo
 

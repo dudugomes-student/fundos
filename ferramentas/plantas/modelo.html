@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plantas de composição</title>
+<meta name="robots" content="noindex">
+<style>
+__FONTES__
+:root{
+ --margem:clamp(20px,5vw,96px);
+ --linha:rgba(255,255,255,.10);
+ --t2:rgba(255,255,255,.72);
+ --t3:rgba(255,255,255,.5);
+ --verde:#2fd36b;--ambar:#f2c14e;--lilas:#b6a6f0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#05050a;color:#fff;font:400 16px/1.55 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.topo{padding:clamp(56px,9vw,128px) var(--margem) clamp(40px,5vw,72px);max-width:1440px;margin:0 auto}
+.topo .volta{font-size:15px;color:rgba(255,255,255,.8);text-decoration:none}
+.topo h1{margin-top:24px;font-size:clamp(44px,calc(24px + 5.556vw),104px);font-weight:400;line-height:.98;letter-spacing:-.045em}
+.topo h1 em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;letter-spacing:-.015em;color:var(--lilas)}
+.topo p{margin-top:28px;max-width:60ch;font-size:clamp(17px,calc(16px + .278vw),20px);color:var(--t2)}
+.legenda{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:36px;font-size:14px;color:var(--t2)}
+.legenda span{display:inline-flex;align-items:center;gap:10px}
+.legenda i{display:inline-block;width:28px;height:0;border-top:3px solid var(--verde)}
+.legenda i.a{border-top:2px dashed var(--ambar)}
+.legenda i.g{border-top:2px dashed rgba(255,255,255,.5)}
+.legenda i.o{width:16px;height:16px;border-radius:50%;border:0;background:radial-gradient(#d9ccff,#7a5fd8 60%,transparent 72%)}
+.barra-busca{position:sticky;top:0;z-index:5;background:rgba(5,5,10,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.barra-busca div{max-width:1440px;margin:0 auto;padding:14px var(--margem);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cats{display:flex;gap:6px}.cats button{height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.06);color:var(--t2);font:inherit;font-size:14px;cursor:pointer}.cats button[aria-pressed="true"]{background:#fff;color:#0a0a10}
+.barra-busca input{flex:1 1 260px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:inherit;padding:0 20px}
+.barra-busca input::placeholder{color:var(--t3)}
+.barra-busca nav{display:flex;gap:6px;flex:1 1 100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.barra-busca nav::-webkit-scrollbar{display:none}
+.barra-busca nav a{font-size:13px;color:var(--t3);text-decoration:none;padding:6px 10px;border-radius:999px}
+.barra-busca nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.lista{max-width:1440px;margin:0 auto;padding:0 var(--margem) 120px}
+.planta{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:clamp(28px,4vw,64px);padding:clamp(48px,6vw,88px) 0;border-bottom:1px solid var(--linha);scroll-margin-top:80px}
+.planta[hidden]{display:none}
+.desenhos{display:grid;grid-template-columns:3.46fr 1fr;gap:14px;align-items:start}
+figure svg{display:block;width:100%;height:auto;border-radius:10px}
+figcaption{margin-top:8px;font-size:12px;color:var(--t3)}
+.n{font-size:13px;color:var(--lilas);font-variant-numeric:tabular-nums}
+.texto h2{font-size:clamp(32px,calc(22.7px + 2.593vw),52px);font-weight:400;letter-spacing:-.04em;line-height:1.02;margin-top:6px}
+.fund{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.fund li{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--t2)}
+.ideia{margin-top:20px;color:var(--t2)}
+.ref{margin-top:10px;font-size:14px;color:var(--lilas)}
+.texto h3{margin-top:24px;font-size:14px;font-weight:500;color:var(--t3)}
+.texto h3+p,.geo{margin-top:8px;font-size:15px;color:var(--t2)}
+.geo{padding-left:18px}.geo li{margin-top:4px}
+.fundos{display:flex;flex-wrap:wrap;gap:6px 14px}
+.fundos a{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+.fundos a:hover{text-decoration-color:#fff}
+.vazio{padding:80px 0;color:var(--t3)}
+@media (max-width:1023px){.planta{grid-template-columns:1fr}}
+@media (max-width:560px){.desenhos{grid-template-columns:1fr}.desenhos .m{max-width:58%;margin:0 auto}}
+</style>
+</head>
+<body>
+<header class="topo">
+ <a class="volta" href="https://dudugomes-student.github.io/fundos/">← Fundos</a>
+ <h1>Plantas de <em>composição</em></h1>
+ <p>Cada tela de um site sai de uma planta, não de um modelo de seções. Cada planta é a geometria da tela: onde fica o objeto de luz, por onde o olho entra, onde o texto fica calmo. São __N__ plantas, cada uma a partir de um fundamento de design, para qualquer marca e qualquer fundo da biblioteca: as de primeira tela e as de seções, para o resto da página.</p>
+ <div class="legenda" aria-label="Legenda">
+  <span><i></i>Caminho do olho, na ordem</span>
+  <span><i class="a"></i>Zona calma</span>
+  <span><i class="g"></i>Guias: horizonte, terços, eixos</span>
+  <span><i class="o"></i>Objeto de luz</span>
+ </div>
+</header>
+<div class="barra-busca"><div>
+ <div class="cats" id="cats" role="group" aria-label="Categoria"><button type="button" aria-pressed="true" data-c="">Todas</button><button type="button" aria-pressed="false" data-c="Primeira tela">Primeira tela</button><button type="button" aria-pressed="false" data-c="Seções">Seções</button></div>
+ <input id="q" type="search" placeholder="Buscar por nome, fundamento ou fundo (ex.: simetria, seda)" aria-label="Buscar plantas">
+ <nav id="atalhos" aria-label="Plantas"></nav>
+</div></div>
+<main class="lista" id="lista">
+__CARDS__
+<p class="vazio" id="vazio" hidden>Nenhuma planta com isso.</p>
+</main>
+<script>
+const ps=[...document.querySelectorAll(".planta")],nav=document.getElementById("atalhos");
+ps.forEach(p=>{const a=document.createElement("a");a.href="#"+p.id;a.textContent=p.querySelector("h2").textContent;nav.appendChild(a)});
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ps.forEach(p=>p.dataset.b=norm(p.dataset.b));
+let cat="";
+function aplica(){const q=norm(document.getElementById("q").value.trim());let n=0;
+ ps.forEach(p=>{const ok=(!cat||p.dataset.cat===cat)&&(!q||q.split(/\s+/).every(w=>p.dataset.b.includes(w)));p.hidden=!ok;if(ok)n++});
+ document.getElementById("vazio").hidden=n>0}
+document.getElementById("q").addEventListener("input",aplica);
+document.querySelectorAll("#cats button").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.c;document.querySelectorAll("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));aplica()}));
+</script>
+</body>
+</html>

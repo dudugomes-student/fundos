@@ -184,7 +184,10 @@ function claridade(el){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>i
         const sx=(r.left-nr.left)/nr.width*W,sy=(r.top-nr.top)/nr.height*H,sw=r.width/nr.width*W,sh=r.height/nr.height*H;
         actx.clearRect(0,0,6,6);actx.drawImage(n,sx,sy,Math.max(1,sw),Math.max(1,sh),0,0,6,6);const d=actx.getImageData(0,0,6,6).data;
         let s=0;for(let i=0;i<d.length;i+=4)s+=lumCSS(`rgb(${d[i]},${d[i+1]},${d[i+2]})`);return s/36}catch(e){return null}}
-    const L=lumCSS(getComputedStyle(n).backgroundColor);if(L!=null)return L}
+    const cs=getComputedStyle(n),L=lumCSS(cs.backgroundColor);
+    /* degradê: média das cores opacas dele (a última camada é a base) */
+    if(L==null&&/gradient/.test(cs.backgroundImage)){const g=(cs.backgroundImage.match(/rgba?\([^)]+\)/g)||[]).map(lumCSS).filter(v=>v!=null);if(g.length)return g.reduce((a,b)=>a+b,0)/g.length}
+    if(L!=null)return L}
   return lumCSS(getComputedStyle(document.documentElement).backgroundColor)??0}
 
 /* ---------- 5. cada vidro ---------- */

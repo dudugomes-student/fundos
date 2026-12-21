@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000">
+<script src="/motor.js"></script>
+<script>
+window.capa=async function(slug){const cat=await (await fetch('/catalogo.json')).json();const f=cat.find(x=>x.slug===slug);
+ const big=document.createElement('canvas');big.width=1280;big.height=800;big._dpr=2;big._ss=2;
+ Fundos.erro='';const ok=Fundos.desenha(big,f,f.params,8);if(!ok||Fundos.erro)return 'ERRO '+Fundos.erro;
+ const s=document.createElement('canvas');s.width=640;s.height=400;const c=s.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(big,0,0,640,400);
+ return s.toDataURL('image/webp',.9)};
+</script>

@@ -76,3 +76,10 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 
 - `plantas/`: plantas de composição (geometria de cada tela: objeto, texto, horizonte, caminho do olho, zona calma), de primeira tela e de seções, desenhadas para computador e celular. Gerada por `gera.py` (fora do repositório).
 - `estilos/`: biblioteca de estilos de interface com exemplos vivos (card, botões, campo, interruptor, ícone) e CSS para copiar, incluindo misturas (ex.: Objeto de luz + Vidro líquido, Clay + Vidro).
+
+## Ferramentas (`ferramentas/`)
+
+- `plantas/gera.py`: gera `plantas/index.html` e `plantas/plantas.md` (`extra.py` traz as plantas 17 a 48).
+- `estilos/gera.py`: gera `estilos/index.html` e o `.md` a partir de `dados.py`.
+- `estilos/contraste.py`: mede o contraste de cada texto dos estilos pelos pixels. Rode depois de mexer em `dados.py`; tem que dar 0 falhas.
+- `fundos/repo_lote.sh lote.json ordem "mensagem"`: põe um lote de fundos no catálogo, em `src/`, `capas/` e `tons.json`; `mksql.py` gera o INSERT do Supabase.

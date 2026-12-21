@@ -124,13 +124,13 @@ const FS=`#version 300 es
 precision highp float;
 uniform sampler2D u_fonte;uniform vec2 u_tam;uniform vec4 u_quad;   // quad: recorte da fonte (x,y,w,h) em uv
 uniform vec4 u_ret[4];uniform float u_raio[4];uniform int u_n;uniform float u_k;
-uniform float u_ior,u_esp,u_bis,u_croma,u_desf,u_sat,u_forca,u_luz,u_brilho;uniform vec3 u_tinta;uniform float u_tintaA;
+uniform float u_ior,u_esp,u_bis,u_croma,u_desf,u_sat,u_forca,u_luz,u_brilho,u_lod;uniform vec3 u_tinta;uniform float u_tintaA;
 in vec2 v;out vec4 cor;
 float sdr(vec2 p,vec4 R,float r){vec2 q=abs(p-R.xy)-(R.zw*.5-r);return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
 float sd(vec2 p){float d=sdr(p,u_ret[0],u_raio[0]);for(int i=1;i<4;i++){if(i>=u_n)break;float d2=sdr(p,u_ret[i],u_raio[i]);float h=max(u_k-abs(d-d2),0.)/u_k;d=min(d,d2)-h*h*u_k*.25;}return d;}
-vec3 amostra(vec2 px){vec2 uv=clamp(u_quad.xy+px/u_tam*u_quad.zw,0.,1.);return texture(u_fonte,vec2(uv.x,1.-uv.y)).rgb;}
-vec3 borrado(vec2 px){vec3 c=amostra(px)*.12;float r=u_desf*1.5;      // dois anéis de amostras: desfoque sem textura
-  for(int i=0;i<8;i++){float a=float(i)*.785398;c+=amostra(px+vec2(cos(a),sin(a))*r*.5)*.06;c+=amostra(px+vec2(cos(a+.39),sin(a+.39))*r)*.05;}return c;}
+vec3 amostra(vec2 px){vec2 uv=clamp(u_quad.xy+px/u_tam*u_quad.zw,0.,1.);return textureLod(u_fonte,vec2(uv.x,1.-uv.y),u_lod).rgb;}   // mipmap: o desfoque grosso sai de graça
+vec3 borrado(vec2 px){vec3 c=amostra(px)*.2;float r=u_desf*.9;        // mipmap + um anel de 8 amostras: desfoque liso
+  for(int i=0;i<8;i++){float a=float(i)*.785398+.39;c+=amostra(px+vec2(cos(a),sin(a))*r)*.1;}return c;}
 void main(){vec2 p=vec2(v.x,1.-v.y)*u_tam;float d=sd(p);if(d>.5)discard;
   float menor=1e4;for(int i=0;i<4;i++){if(i>=u_n)break;menor=min(menor,min(u_raio[i],min(u_ret[i].w*.5,u_ret[i].z*.5)));}
   float b=max(4.,u_bis*menor),T=u_esp*b*u_forca,e=-d,t=clamp(e/b,0.,1.);
@@ -157,8 +157,8 @@ function gl2(){if(G!==null)return G;const cv=document.createElement("canvas");co
   const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
   const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
-  for(const[k,val]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,val);
-  const U={};for(const n of["u_fonte","u_tam","u_quad","u_n","u_k","u_ior","u_esp","u_bis","u_croma","u_desf","u_sat","u_forca","u_luz","u_brilho","u_tinta","u_tintaA"])U[n]=gl.getUniformLocation(pr,n);
+  for(const[k,val]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,k,val);
+  const U={};for(const n of["u_fonte","u_tam","u_quad","u_n","u_k","u_ior","u_esp","u_bis","u_croma","u_desf","u_sat","u_forca","u_luz","u_brilho","u_tinta","u_tintaA","u_lod"])U[n]=gl.getUniformLocation(pr,n);
   U.ret=[0,1,2,3].map(i=>gl.getUniformLocation(pr,`u_ret[${i}]`));U.raio=[0,1,2,3].map(i=>gl.getUniformLocation(pr,`u_raio[${i}]`));
   gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
   G={cv,gl,U,stage:document.createElement("canvas")};return G}
@@ -198,7 +198,7 @@ function forma(el){const r=el.getBoundingClientRect(),w=Math.max(1,Math.round(r.
 class Vidro{
   constructor(el){this.el=el;this.o=opcoes(el);
     /* com texto em cima, o vidro desfoca mais (leitura); vazio, é lente quase limpa */
-    if(el.dataset.vdDesfoque==null&&el.textContent.trim())this.o.desfoque=Math.max(this.o.desfoque,3.4);this.forca=1;this.alvoForca=1;this.luz=this.o.luz;this.alvoLuz=this.luz;this.cacheBrilho=new Map();
+    if(el.dataset.vdDesfoque==null&&el.textContent.trim())this.o.desfoque=Math.max(this.o.desfoque,5.5);this.forca=1;this.alvoForca=1;this.luz=this.o.luz;this.alvoLuz=this.luz;this.cacheBrilho=new Map();
     this.grupo=el.classList.contains("vidro-grupo");this.k=parseFloat(el.dataset.vdUniao||18);
     this.maxForca=1.45;el.classList.add("vd-vivo");todos.add(this);
     /* a camada é maior que o elemento (margem M): o vidro precisa enxergar além da própria beirada para refratar */
@@ -239,7 +239,8 @@ class Vidro{
     const st=g.stage,EW=Math.round(ex.w*dpr),EH=Math.round(ex.h*dpr);if(st.width!==EW||st.height!==EH){st.width=EW;st.height=EH}
     const sc=st.getContext("2d");sc.clearRect(0,0,EW,EH);try{sc.drawImage(fonte,sx,sy,sw,sh,0,0,EW,EH)}catch(e){return}
     const gl=g.gl,U=g.U;if(g.cv.width<W)g.cv.width=W;if(g.cv.height<H)g.cv.height=H;gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,st)}catch(e){this.fonte=null;return}
+    try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,st);gl.generateMipmap(gl.TEXTURE_2D)}catch(e){this.fonte=null;return}
+    gl.uniform1f(U.u_lod,Math.max(0,Math.log2(Math.max(1,this.o.desfoque*dpr*.9))));
     gl.uniform1i(U.u_fonte,0);gl.uniform2f(U.u_tam,this.F.w,this.F.h);gl.uniform4f(U.u_quad,mg/ex.w,mg/ex.h,r.width/ex.w,r.height/ex.h);
     const rs=this.F.rs.slice(0,4);gl.uniform1i(U.u_n,rs.length);gl.uniform1f(U.u_k,this.k);
     rs.forEach((R,i)=>{gl.uniform4f(U.ret[i],R.cx,R.cy,R.w,R.h);gl.uniform1f(U.raio[i],R.r)});

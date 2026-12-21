@@ -20,6 +20,8 @@
 .vidro:not(.vd-vivo),.vidro-grupo:not(.vd-vivo){background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
 .vidro.forte:not(.vd-vivo){background:rgba(255,255,255,.9);color:#0a0a10}
 
+/* a camada e o brilho passam da caixa (margem); overflow: clip com margem deixa pintar sem criar rolagem lateral na página */
+.vd-vivo{overflow:clip;overflow-clip-margin:calc(var(--vd-m,0px) + 30px)}
 .vd-camada{position:absolute;inset:calc(-1 * var(--vd-m,0px));z-index:-1;pointer-events:none;background:var(--vd-tinta);transition:background .35s;
   -webkit-mask:var(--vd-mascara) 0 0/100% 100% no-repeat;mask:var(--vd-mascara) 0 0/100% 100% no-repeat;
   -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}           /* degrau 3 */
@@ -31,15 +33,17 @@ html[data-vidro="2"] .vd-gl > .vd-camada{-webkit-backdrop-filter:none;backdrop-f
   background:var(--vd-brilho,none) 0 0/100% 100% no-repeat}
 /* grupo */
 .vidro-grupo{display:inline-flex;box-shadow:none}
+.vidro-grupo.vd-vivo{overflow:visible}   /* no grupo o overflow: clip estraga a máscara da camada no Chrome; a sombra do grupo fica a 30 px */
 .vd-sombra{position:absolute;inset:calc(-30px - var(--vd-m,0px));z-index:-3;pointer-events:none;background:var(--vd-sombra-img) center/100% 100% no-repeat}
 .vidro-grupo > .vidro{background:none;box-shadow:none;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* tom adaptativo: sobre fundo claro o vidro clareia e o texto escurece */
 .vidro[data-tom="claro"],.vidro-grupo[data-tom="claro"]{--vd-tinta:rgba(255,255,255,.3);--vd-texto:#0b0b12;--vd-sombra:0 10px 30px -12px rgba(20,20,40,.32),0 1px 3px rgba(20,20,40,.12)}
-.vidro[data-tom="escuro"],.vidro-grupo[data-tom="escuro"]{--vd-tinta:rgba(255,255,255,.06)}
+.vidro[data-tom="escuro"],.vidro-grupo[data-tom="escuro"]{--vd-tinta:rgba(6,5,14,.3)}   /* escurece o que passa atrás: texto branco legível em qualquer ponto */
 /* principal: vidro tingido de branco */
 .vidro.forte,.vidro.forte[data-tom]{--vd-tinta:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.76));--vd-texto:#0a0a10}
 /* estados */
 .vidro:hover{--vd-tinta:rgba(255,255,255,.12)}
+.vidro[data-tom="escuro"]:hover{--vd-tinta:rgba(6,5,14,.18)}
 .vidro[data-tom="claro"]:hover{--vd-tinta:rgba(255,255,255,.44)}
 .vidro.forte:hover{--vd-tinta:linear-gradient(180deg,#fff,rgba(255,255,255,.86))}
 .vidro.vd-aperto,.vidro-grupo > .vidro.vd-aperto{transform:scale(1.04)}

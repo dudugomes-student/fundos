@@ -71,3 +71,8 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 - Degrau 3: desfoque, brilho e tom. Transparência reduzida: botão sólido.
 - Teste dos degraus: `?vidro=1`, `?vidro=2` ou `?vidro=3` no endereço.
 - `Vidro.ajustar({...})` muda os parâmetros; `Vidro.atualizar(el)` remonta um vidro que se mexe (arrastar, morph).
+
+## Plantas e estilos
+
+- `plantas/`: plantas de composição (geometria de cada tela: objeto, texto, horizonte, caminho do olho, zona calma), de primeira tela e de seções, desenhadas para computador e celular. Gerada por `gera.py` (fora do repositório).
+- `estilos/`: biblioteca de estilos de interface com exemplos vivos (card, botões, campo, interruptor, ícone) e CSS para copiar, incluindo misturas (ex.: Objeto de luz + Vidro líquido, Clay + Vidro).

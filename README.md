@@ -44,6 +44,10 @@ Fundos de partículas (`modo = pontos`) definem `void ponto(float id, out vec2 p
 
 No Supabase, `modo` diz o tipo (`tela` ou `pontos`) e `interativo` marca os manipuláveis.
 
+## Busca e filtros
+
+A galeria tem busca por palavra (nome e descrição, sem precisar de acento; a tecla / leva direto para a busca), filtro de tom (claros e escuros) e filtro por família. O tom vem da luz média da capa, guardada em `tons.json`: um fundo é claro quando a média passa de 50%. Fundo novo sem entrada em `tons.json` usa a luz da primeira cor. Ao incluir fundos, gere a capa e atualize `tons.json`.
+
 ## Endereço direto
 
 `.../#vidro-liquido` abre a galeria já no fundo.

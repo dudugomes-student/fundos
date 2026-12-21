@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidro · Fundos</title>
+<meta name="description" content="Vidro líquido para a web: refração de verdade, dispersão e brilho, sem borda.">
+<link rel="stylesheet" href="vidro.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#07070b;color:#fff;font:400 16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.margem{padding:0 clamp(20px,5vw,96px);max-width:1440px;margin:0 auto}
+.palco{position:relative;height:min(86svh,760px);min-height:560px;overflow:hidden;isolation:isolate}
+.palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.palco::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse min(70vw,900px) clamp(220px,34svh,320px) at 50% 46%,rgba(0,0,0,.6),transparent 75%)}
+.topo{position:absolute;inset:0 0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,96px)}
+.topo a.volta{font-size:15px;color:rgba(255,255,255,.86);text-decoration:none}
+.topo .pilula{height:44px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;font-size:15px;font-weight:500;text-decoration:none}
+.centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 20px 8svh}
+.centro h1{font-size:clamp(44px,calc(24px + 5.556vw),104px);font-weight:400;line-height:.98;letter-spacing:-.045em;max-width:14ch}
+.centro p{margin-top:clamp(20px,2.2vw,30px);max-width:46ch;color:rgba(255,255,255,.9);font-size:clamp(17px,calc(16px + .278vw),20px)}
+.acoes{margin-top:clamp(32px,3.4vw,48px);display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{height:52px;padding:0 28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;text-decoration:none}
+.icone{width:52px;height:52px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px}
+.vidro-grupo{border-radius:999px;gap:6px}
+.degrau{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(92vw,640px);text-align:center;font-size:13px;color:rgba(255,255,255,.75)}
+section.bloco{padding:clamp(64px,8vw,120px) 0;border-top:1px solid rgba(255,255,255,.1)}
+.bloco h2{font-size:clamp(30px,calc(20px + 2.6vw),52px);font-weight:400;letter-spacing:-.035em;line-height:1.05}
+.bloco > .margem > p{margin-top:14px;max-width:62ch;color:rgba(255,255,255,.78)}
+.mesa{position:relative;margin-top:36px;height:420px;border-radius:24px;overflow:hidden;background:#f3f1ec;color:#18181f;user-select:none;touch-action:none}
+.mesa .txt{position:absolute;inset:28px 36px auto;font:500 clamp(18px,2vw,24px)/1.4 Georgia,serif;max-width:60ch}
+.mesa img{position:absolute;right:0;bottom:0;width:50%;height:58%;object-fit:cover;border-top-left-radius:18px}
+.mesa .lente{position:absolute;left:12%;top:46%;width:240px;height:96px;border-radius:48px;cursor:grab}
+.gotas{position:absolute;left:52%;top:10%;width:300px;height:110px;border-radius:0;display:block}
+.gotas .gota{position:absolute;top:24px;width:62px;height:62px;border-radius:999px;cursor:grab;touch-action:none}
+.dica{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
+.ajustes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 32px;margin-top:32px}
+.ajustes label{display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.8)}
+.ajustes output{float:right;font-variant-numeric:tabular-nums;color:#fff}
+.ajustes input{width:100%;accent-color:#9a7fe8}
+.copiar{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.copiar button{height:48px;padding:0 22px;border-radius:999px;font:500 15px system-ui;cursor:pointer}
+pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:auto;font:13px/1.6 ui-monospace,Menlo,monospace;color:#d9d6ea}
+.degraus{margin-top:28px;display:grid;gap:14px;max-width:80ch}
+.degraus div{padding-left:16px;border-left:2px solid rgba(255,255,255,.14)}
+.degraus b{font-weight:500}
+.degraus p{color:rgba(255,255,255,.74);font-size:15px}
+@media (max-width:720px){.mesa img{width:100%;height:40%}.gotas{left:8%;top:auto;bottom:44%}.mesa .lente{top:30%;left:8%}}
+</style>
+</head>
+<body>
+<section class="palco">
+ <canvas id="seda" aria-hidden="true"></canvas>
+ <div class="topo"><a class="volta" href="../">← Fundos</a><a class="pilula vidro" href="#codigo">Copiar código</a></div>
+ <div class="centro">
+  <h1>Vidro de verdade</h1>
+  <p>Refração, dispersão de cor e brilho calculados para a forma de cada botão. Sem borda: a forma aparece pela luz.</p>
+  <div class="acoes">
+   <a class="btn vidro forte" href="#ajustes">Ajustar o vidro</a>
+   <a class="btn vidro" href="#mesa">Ver sobre texto e foto</a>
+   <div class="vidro-grupo"><a class="icone vidro" href="#ajustes" aria-label="Anterior">‹</a><a class="icone vidro" href="#ajustes" aria-label="Próximo">›</a></div>
+  </div>
+ </div>
+ <p class="degrau" id="degrau"></p>
+</section>
+
+<section class="bloco" id="mesa"><div class="margem">
+ <h2>Sobre qualquer coisa</h2>
+ <p>Arraste a lente por cima do texto e da foto, e aproxime as duas gotas até elas se fundirem.</p>
+ <div class="mesa" id="mesa-area">
+  <p class="txt">Escalas médicas sem caos. Cada plantão no seu lugar, com troca aprovada em minutos e o hospital sabendo quem está de turno agora. Nada de planilha nem ligação às três da manhã para descobrir quem cobre o pronto-socorro.</p>
+  <img src="../capas/campo-de-flores.webp" alt="Campo de flores cor-de-rosa">
+  <div class="vidro lente" id="lente" aria-hidden="true"></div>
+  <div class="vidro-grupo gotas" id="gotas" data-vd-uniao="48" aria-hidden="true"><span class="vidro gota" style="left:30px"></span><span class="vidro gota" style="left:206px"></span></div>
+ </div>
+ <p class="dica" id="dica-degrau"></p>
+</div></section>
+
+<section class="bloco" id="ajustes"><div class="margem">
+ <h2>Ajustes</h2>
+ <p>Os mesmos parâmetros valem nos dois motores (refração no navegador e WebGL). Mexa e copie o código já com os seus valores.</p>
+ <div class="ajustes" id="controles"></div>
+ <div class="copiar" id="codigo">
+  <button class="vidro forte" type="button" id="copia-curto">Copiar código (links)</button>
+  <button class="vidro" type="button" id="copia-completo">Copiar código completo</button>
+ </div>
+ <pre id="previa"></pre>
+</div></section>
+
+<section class="bloco"><div class="margem">
+ <h2>Como funciona em cada navegador</h2>
+ <div class="degraus">
+  <div><b>Degrau 1 · Chrome, Edge, Android</b><p>O navegador entorta de verdade o que está atrás do vidro, seja texto, foto, vídeo ou fundo animado.</p></div>
+  <div><b>Degrau 2 · Safari e Firefox</b><p>Sobre fundos animados, canvas, fotos e vídeos da mesma origem, o vidro é calculado em WebGL com a mesma óptica. Sobre HTML comum, fica o degrau 3, porque esses navegadores ainda não aplicam filtro de refração no que está atrás de um elemento.</p></div>
+  <div><b>Degrau 3 · reserva</b><p>Desfoque, brilho e tom, sem refração. Quem pede menos transparência no sistema recebe o botão sólido.</p></div>
+ </div>
+</div></section>
+
+<script src="../motor.js"></script>
+<script>
+fetch("../catalogo.json").then(r=>r.json()).then(c=>{const f=c.find(x=>x.slug==="seda");
+  Fundos.montar(document.getElementById("seda"),f,null,{fps:30,cursor:document.querySelector(".palco")});
+  if(Fundos.erro)document.documentElement.classList.add("sem-webgl")});
+</script>
+<script src="vidro.js"></script>
+<script>
+(()=>{
+const D={1:"Degrau 1: refração de verdade sobre qualquer conteúdo",2:"Degrau 2: vidro em WebGL sobre fundos, fotos e vídeos",3:"Degrau 3: vidro simples (sem refração)",0:"Transparência reduzida: botões sólidos"};
+const deg=+document.documentElement.dataset.vidro||0;
+document.getElementById("degrau").textContent="Seu navegador · "+D[deg];
+document.getElementById("dica-degrau").textContent=deg===2?"Neste navegador, a lente refrata a foto; sobre o texto ela vira vidro simples.":deg===1?"Neste navegador, a lente refrata tudo: texto, foto e fundo.":"";
+/* arrastar */
+function arrasta(el,area,cb){let ox=0,oy=0,ativo=false;
+  el.addEventListener("pointerdown",e=>{ativo=true;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();ox=e.clientX-r.left;oy=e.clientY-r.top;el.style.cursor="grabbing"});
+  el.addEventListener("pointermove",e=>{if(!ativo)return;const a=area.getBoundingClientRect();
+    let x=e.clientX-a.left-ox,y=e.clientY-a.top-oy;x=Math.max(0,Math.min(a.width-el.offsetWidth,x));y=Math.max(0,Math.min(a.height-el.offsetHeight,y));
+    el.style.left=x+"px";el.style.top=y+"px";cb()});
+  const fim=()=>{ativo=false;el.style.cursor=""};el.addEventListener("pointerup",fim);el.addEventListener("pointercancel",fim)}
+const mesa=document.getElementById("mesa-area"),lente=document.getElementById("lente"),gotas=document.getElementById("gotas");
+arrasta(lente,mesa,()=>Vidro.atualizar(lente));
+gotas.querySelectorAll(".gota").forEach(g=>arrasta(g,gotas,()=>Vidro.atualizar(gotas)));
+/* ajustes */
+const C=[["ior","Índice de refração",1.1,2.2,.01],["espessura","Espessura",.2,2.5,.05],["bisel","Largura do bisel",.2,1,.02],["croma","Dispersão de cor",0,.25,.01],["desfoque","Desfoque",0,10,.1],["saturacao","Saturação",.6,2.4,.05],["brilho","Brilho da beirada",0,2,.05]];
+const val={...Vidro.PADRAO},box=document.getElementById("controles");
+for(const[k,n,a,b,s]of C){const l=document.createElement("label");l.innerHTML=`<span>${n} <output id="o-${k}">${val[k]}</output></span><input type="range" min="${a}" max="${b}" step="${s}" value="${val[k]}" id="r-${k}">`;box.appendChild(l);
+  l.querySelector("input").addEventListener("input",e=>{val[k]=+e.target.value;document.getElementById("o-"+k).textContent=val[k];Vidro.ajustar({[k]:val[k]});previa()})}
+const base=new URL("./",location.href).href;
+const muda=()=>{const o={};for(const[k]of C)if(val[k]!==Vidro.PADRAO[k])o[k]=val[k];return o};
+const curto=()=>{const o=muda();return `<!-- Vidro (biblioteca de fundos) -->
+<link rel="stylesheet" href="${base}vidro.css">
+${Object.keys(o).length?`<script>window.Vidro={opcoes:${JSON.stringify(o)}}<\/script>\n`:""}<script src="${base}vidro.js" defer><\/script>
+
+<!-- uso -->
+<a class="vidro forte" href="#">Ação principal</a>
+<a class="vidro" href="#">Ação secundária</a>
+<div class="vidro-grupo"><a class="vidro" href="#">‹</a><a class="vidro" href="#">›</a></div>`};
+function previa(){document.getElementById("previa").textContent=curto()}previa();
+async function copia(txt,bt){try{await navigator.clipboard.writeText(txt);const t=bt.textContent;bt.textContent="Copiado";setTimeout(()=>bt.textContent=t,1600)}catch(e){bt.textContent="Não deu para copiar"}}
+document.getElementById("copia-curto").onclick=e=>copia(curto(),e.currentTarget);
+document.getElementById("copia-completo").onclick=async e=>{const bt=e.currentTarget;const[css,js]=await Promise.all([fetch("vidro.css").then(r=>r.text()),fetch("vidro.js").then(r=>r.text())]);
+  const o=muda();copia(`<style>\n${css}</style>\n${Object.keys(o).length?`<script>window.Vidro={opcoes:${JSON.stringify(o)}}<\/script>\n`:""}<script>\n${js}<\/script>`,bt)};
+})();
+</script>
+</body>
+</html>

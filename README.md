@@ -59,3 +59,15 @@ Cada fundo tem uma foto em `capas/<slug>.webp` (640 × 400). Ela aparece na gale
 ## Como a galeria carrega
 
 Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere o Supabase, que é a fonte oficial; se houver diferença, troca pela versão do Supabase.
+
+## Vidro
+
+`vidro/` traz o vidro líquido para botões e controles (sem borda), com a galeria em `vidro/index.html`.
+
+- Uso: `vidro/vidro.css` + `vidro/vidro.js`, e as classes `.vidro`, `.vidro.forte` e `.vidro-grupo` (formas que se fundem).
+- Óptica: perfil de bisel convexo, refração pela lei de Snell (índice 1,5), dispersão por cor e reflexo de Fresnel com a luz seguindo o cursor. Os mesmos parâmetros valem nos dois motores.
+- Degrau 1 (Chrome, Edge, Android): `backdrop-filter` com filtro SVG gerado para a forma, refratando qualquer conteúdo.
+- Degrau 2 (Safari, Firefox): WebGL sobre o que dá para ler atrás (fundos do `motor.js`, canvas, img e vídeo da mesma origem).
+- Degrau 3: desfoque, brilho e tom. Transparência reduzida: botão sólido.
+- Teste dos degraus: `?vidro=1`, `?vidro=2` ou `?vidro=3` no endereço.
+- `Vidro.ajustar({...})` muda os parâmetros; `Vidro.atualizar(el)` remonta um vidro que se mexe (arrastar, morph).

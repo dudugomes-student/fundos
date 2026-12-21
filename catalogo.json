@@ -1868,5 +1868,215 @@
   "modo": "tela",
   "interativo": false,
   "glsl": "vec4 hx_g(vec2 p){vec2 r=vec2(1.,1.7320508),h=r*.5;vec2 a=mod(p,r)-h,b=mod(p-h,r)-h;vec2 g=dot(a,a)<dot(b,b)?a:b;return vec4(g,p-g);}\nvec3 fundo(vec2 uv,vec2 p){float t=T*.4;vec4 H=hx_g(p*9.);vec2 g=abs(H.xy);float e=.5-max(dot(g,vec2(.5,.8660254)),g.x);\n float id=h21(floor(H.zw*10.+.5));float borda=1.-smoothstep(0.,fwidth(e)*1.5+.01,e);\n float pul=pow(.5+.5*sin(t*(.6+id)+id*30.),26.)+.6*exp(-pow((length(H.zw/9.)-fract(t*.1)*1.4)*8.,2.));\n return u_c0+u_c1*borda*.6+mix(u_c2,u_c3,id)*(smoothstep(0.,.15,e)*pul*.45+borda*pul*.8);}\n"
+ },
+ {
+  "nome": "Lua",
+  "familia": "Luz e vidro",
+  "descricao": "Lua cheia com mares e crateras, um halo frio em volta e nuvens finas passando na frente.",
+  "ordem": 90,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#05070f",
+    "#18213a",
+    "#c9cfdc",
+    "#fbfaf2"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "lua",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.02;vec2 q=p-vec2(.18,.12);float R=.17,d=length(q);float fw=fwidth(d);\n vec3 c=mix(u_c0,u_c1,uv.y*.7)+u_c2*exp(-max(d-R,0.)*6.)*.35*smoothstep(R*.9,R,d);\n vec2 s=q/R;float z=sqrt(max(1.-dot(s,s),0.));vec3 n=vec3(s,z);float luz=max(dot(n,normalize(vec3(-.5,.3,.8))),0.);\n float mar=fbm(s*2.5+3.)*.7+fbm(s*9.)*.3;\n vec3 sup=mix(u_c2,u_c3,smoothstep(.35,.7,mar))*(.25+.85*luz);\n c=mix(c,sup,smoothstep(R,R-fw*1.5,d));\n float nv=fbm(vec2(p.x*1.5+t*2.,p.y*3.))*smoothstep(.35,-.2,p.y+.05);\n return mix(c,u_c1*1.3+u_c2*.1,smoothstep(.5,.8,nv)*.6);}\n"
+ },
+ {
+  "nome": "Terrazzo",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Piso de granilite: fundo creme com lascas de pedra coloridas de tamanhos variados.",
+  "ordem": 91,
+  "params": {
+   "grao": 0.008,
+   "cores": [
+    "#efe9df",
+    "#d97757",
+    "#3d5a80",
+    "#9aa58a"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "terrazzo",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){vec3 c=u_c0*(.97+.05*fbm(p*30.));\n for(int k=0;k<2;k++){float e=k==0?7.:16.;vec2 q=p*e+float(k)*9.;vec2 i=floor(q),f=fract(q);float d1=9.;vec2 idm=vec2(0.);\n  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=vec2(h21(i+g),h21(i+g+4.))*.8+.1;vec2 v=g+o-f;\n   float an=atan(v.y,v.x);float d=length(v)*(1.+.1*sin(an*5.+h21(i+g)*6.)+.07*sin(an*3.-h21(i+g)*9.));if(d<d1){d1=d;idm=i+g;}}\n  float h=h21(idm+float(k)*3.);float r=.18+.15*h21(idm+8.);float fw=fwidth(d1);\n  float m=smoothstep(r,r-fw*1.5,d1)*step(.5,h);c=mix(c,h<.65?u_c1:(h<.85?u_c2:u_c3),m);}\n return c*(.96+.08*smoothstep(-.4,.6,p.x+p.y+.2*sin(T*.05)));}\n"
+ },
+ {
+  "nome": "Camadas de onda",
+  "familia": "Gradientes vivos",
+  "descricao": "Faixas onduladas empilhadas em degradê de cor, cada uma com sombra suave sobre a de trás.",
+  "ordem": 92,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#fde9d4",
+    "#f7a78b",
+    "#c0628f",
+    "#3f3170"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "camadas-de-onda",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.1;vec3 c=u_c0;\n for(int i=0;i<6;i++){float fi=float(i);float y=.35-fi*.14+.05*sin(p.x*(2.+fi*.4)+t*(1.+fi*.2)+fi)+.03*sin(p.x*5.-t+fi*2.);\n  float d=p.y-y;float fw=fwidth(d);float m=smoothstep(fw,-fw,d);\n  c*=1.-.22*exp(-max(d,0.)*28.)*(1.-m);\n  c=mix(c,paleta((fi+1.)/6.)*(.93+.07*smoothstep(-.12,0.,d)),m);}\n return c;}\n"
+ },
+ {
+  "nome": "Concreto",
+  "familia": "Tecidos e líquidos",
+  "descricao": "Parede de concreto aparente com poros e manchas, iluminada de lado por uma luz suave.",
+  "ordem": 93,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#6f6c68",
+    "#a9a6a1",
+    "#c9c6c0",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "concreto",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.02;float n=fbm(p*3.)*.6+fbm(p*12.)*.3+fbm(p*40.)*.1;\n vec3 c=mix(u_c1,u_c2,n);float poro=step(.985,h21(floor(p*220.)))*.6+step(.993,h21(floor(p*120.)+3.))*.8;\n c=mix(c,u_c0,poro*.5);vec2 l=p-vec2(-.3+.1*sin(t),.4);\n return c*(.82+.3*exp(-dot(l,l)*1.5))+u_c3*.04*exp(-dot(l,l)*3.);}\n"
+ },
+ {
+  "nome": "Linho",
+  "familia": "Tecidos e líquidos",
+  "descricao": "Tecido de linho cru com a trama dos fios aparente e variações naturais de cor.",
+  "ordem": 94,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#8c7f6c",
+    "#cfc3b0",
+    "#e6dccb",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "linho",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){vec2 q=p*230.;float n=fbm(p*8.);float k=clamp(1./(fwidth(q.x)*1.5),0.,1.);\n float fx=.5+.5*sin(q.x+3.*ruido(vec2(p.y*12.,p.x*.5)));float fy=.5+.5*sin(q.y+3.*ruido(vec2(p.x*12.,p.y*.5+7.)));\n float irr=ruido(vec2(q.x*.08,p.y*4.))*.5+ruido(vec2(p.x*4.,q.y*.08))*.5;\n vec3 c=mix(u_c1,u_c2,.55+(n-.5)*.5+(irr-.5)*.25);\n c*=1.-.09*k*(fx+fy-1.);\n c=mix(c,u_c0,smoothstep(.75,1.,irr)*.18);\n vec2 l=p-vec2(.35,.3);return c*(.9+.15*exp(-dot(l,l)*2.));}\n"
+ },
+ {
+  "nome": "Cone de cor",
+  "familia": "Gradientes vivos",
+  "descricao": "Degradê cônico de quatro cores girando devagar em volta de um centro claro.",
+  "ordem": 95,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#ff7a59",
+    "#ffcf5c",
+    "#5ee6c5",
+    "#6c7bff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "cone-de-cor",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.08;vec2 q=p+.08*vec2(sin(t*1.3),cos(t));float a=atan(q.y,q.x)/6.2832+.5+t*.5;\n float x=fract(a+fbm(p*1.5+t)*.15);\n vec3 c=x<.25?mix(u_c0,u_c1,x*4.):x<.5?mix(u_c1,u_c2,(x-.25)*4.):x<.75?mix(u_c2,u_c3,(x-.5)*4.):mix(u_c3,u_c0,(x-.75)*4.);\n float r=length(q);return mix(c,vec3(1.),exp(-r*r*14.)*.25);}\n"
+ },
+ {
+  "nome": "Raios de sol",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Sol retrô nascendo na base da tela com raios em leque girando bem devagar.",
+  "ordem": 96,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#f29e4c",
+    "#f7c873",
+    "#e36b3d",
+    "#fff4dc"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "raios-de-sol",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.04;vec2 q=p-vec2(0.,-.35);float a=atan(q.y,q.x)+t;float r=length(q);\n float s=a*12./3.1416;float w=fwidth(s);float raio=smoothstep(.25-w,.25+w,abs(fract(s)-.5));\n vec3 c=mix(u_c0,u_c1,raio);c=mix(c,u_c2,smoothstep(.4,1.2,r)*.5);\n c=mix(c,u_c3,smoothstep(.17,.17-fwidth(r)*1.5,r));\n return c+u_c3*exp(-r*5.)*.2;}\n"
+ },
+ {
+  "nome": "Órbitas",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Órbitas finas inclinadas em volta de uma estrela, com planetas pequenos girando em velocidades diferentes.",
+  "ordem": 97,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#05060a",
+    "#3a3f55",
+    "#7cc4ff",
+    "#ffd27a"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "orbitas",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.15;vec3 c=u_c0;vec2 q=vec2(p.x,p.y/.42);float r=length(q);float fr=fwidth(r)*.42;\n for(int i=0;i<7;i++){float fi=float(i);float R=.12+fi*.085;\n  c+=u_c1*(1.-smoothstep(0.,fr*1.2,abs(r-R)*.42))*.5;\n  float an=t*(1.6/(1.+fi))+fi*2.3;vec2 pl=vec2(cos(an),sin(an)*.42)*R;float dp=length(p-pl);float rp=.006+.004*h21(vec2(fi,2.));\n  c+=mix(u_c2,u_c3,h21(vec2(fi,5.)))*(smoothstep(rp,rp-fwidth(dp)*1.5,dp)+.25*exp(-dp*dp/(rp*rp*12.)));}\n return c+u_c3*exp(-dot(p,p)*300.)+u_c2*exp(-dot(p,p)*30.)*.25;}\n"
+ },
+ {
+  "nome": "Grade iluminada",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Grade fina escura onde uma lanterna acende as linhas e os cruzamentos; segue o cursor.",
+  "ordem": 98,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#08090d",
+    "#2a2f3a",
+    "#7aa2ff",
+    "#c9d6ff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "grade-iluminada",
+  "modo": "tela",
+  "interativo": true,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.1;vec2 L=mix(vec2(.25*sin(t),.15*cos(t*.8)),u_mouse,u_ativo);\n vec2 q=p*14.;vec2 g=abs(fract(q)-.5);float fw=fwidth(q.x);\n float lin=1.-smoothstep(0.,fw*1.2,.5-max(g.x,g.y));\n float cruz=(1.-smoothstep(0.,fw*2.5,.5-g.x))*(1.-smoothstep(0.,fw*2.5,.5-g.y));\n float luz=exp(-dot(p-L,p-L)*9.);\n return u_c0+u_c1*lin*.35+u_c2*lin*luz*1.1+u_c3*cruz*luz*1.2+u_c3*luz*.06;}\n"
+ },
+ {
+  "nome": "Neblina",
+  "familia": "Gradientes vivos",
+  "descricao": "Camadas de neblina passando devagar em faixas, num céu cinza-azulado de manhã cedo.",
+  "ordem": 99,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#5f6d82",
+    "#aeb8c4",
+    "#dde3ea",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "neblina",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.03;vec3 c=mix(u_c1,u_c0,uv.y);\n for(int i=0;i<4;i++){float fi=float(i);float n=fbm(vec2(p.x*(1.+fi*.5)+t*(1.+fi),p.y*3.+fi*4.));\n  float banda=smoothstep(.35,-.2,abs(p.y+.25-fi*.15))*smoothstep(.35,.75,n);\n  c=mix(c,mix(u_c2,u_c3,fi/3.),banda*.55);}\n return c;}\n"
  }
 ]

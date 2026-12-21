@@ -1,0 +1,34 @@
+# Fundos
+
+Biblioteca própria de fundos animados em WebGL2, para os sites das nossas empresas. Código próprio, sem bibliotecas de terceiros.
+
+## Como usar num site
+
+Abra a galeria, escolha um fundo, ajuste as cores e toque em **Copiar código**. Cole antes do fim do `<body>`. O fundo fica fixo atrás da página.
+
+Cada fundo já vem com:
+
+- pausa quando sai da tela ou a aba fica escondida
+- desenho a até 30 quadros por segundo, com densidade de pixels limitada a 2
+- movimento reduzido do sistema respeitado (fica parado)
+- sem WebGL2, um degradê com as cores do fundo
+
+## Onde fica o catálogo
+
+Na tabela `fundos` do Supabase (projeto Editais, separada das tabelas dos editais). Leitura aberta, escrita só pelo painel do Supabase ou pelo Claude. Se o Supabase não responder, a galeria usa `catalogo.json`.
+
+Colunas: `slug`, `nome`, `familia`, `descricao`, `glsl` (o corpo do shader), `params` (cores, velocidade, grão, escala), `ordem`.
+
+## Como um fundo é escrito
+
+Cada fundo é uma função GLSL `vec3 fundo(vec2 uv, vec2 p)`:
+
+- `uv`: posição de 0 a 1 na tela
+- `p`: posição centrada, com o lado menor da tela indo de -0,5 a 0,5
+- disponíveis: `T` (tempo já multiplicado pela velocidade), `u_c0` a `u_c3` (as 4 cores), `u_mouse` e `u_ativo` (cursor), `u_dpr`, `ruido()`, `fbm()`, `h21()`, `paleta()`
+
+O motor (`motor.js`) cuida do resto.
+
+## Endereço direto
+
+`.../#vidro-liquido` abre a galeria já no fundo.

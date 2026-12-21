@@ -108,7 +108,7 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
   <h1>Fundos</h1>
   <p>Fundos animados feitos aqui, para usar nos sites das nossas empresas. Toque num fundo para ajustar as cores e copiar o código.</p>
  </div>
- <p class="conta" aria-live="polite"><b id="n">0</b>fundos</p>
+ <p class="conta" id="conta" aria-live="polite" style="visibility:hidden"><b id="n"></b>fundos</p>
 </header>
 <nav class="filtro" aria-label="Famílias" id="filtro"></nav>
 <main>
@@ -163,7 +163,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function monta(lista,origem){
  cat=lista;mini.forEach(m=>m.parar());mini=[];
  $("#origem").textContent=origem+" Código próprio, sem bibliotecas de terceiros.";
- $("#n").textContent=cat.length;
+ $("#n").textContent=cat.length;$("#conta").style.visibility="";
  const fams=["Todos",...new Set(cat.map(f=>f.familia))];
  $("#filtro").innerHTML=fams.map((f,i)=>`<button aria-pressed="${i==0}" data-f="${f}">${f}</button>`).join("");
  grade.innerHTML=cat.map((f,i)=>`<li data-f="${f.familia}"><button class="peca" data-i="${i}" aria-label="${f.nome}, ${f.familia}. Abrir"><div class="tela" style="background-image:url(${capa(f)})"><canvas aria-hidden="true"></canvas></div><div class="legenda"><b>${f.nome}</b><span>${f.familia}</span></div></button></li>`).join("");

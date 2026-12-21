@@ -526,3 +526,6 @@ for i, p in enumerate(PL, 1):
     md += ["", f"**Caminho do olho:** {p['olho']}.", "", f"**No celular:** {p['cel']}", "", f"**Fundos que combinam:** {', '.join('`'+f+'`' for f in p['fundos'])}.", ""]
 (REPO/"plantas"/"plantas.md").write_text("\n".join(md))
 print(len(PL), "plantas")
+
+# o que o montador usa: fundos recomendados de cada planta
+(REPO/"plantas"/"plantas.json").write_text(json.dumps({p["slug"]: dict(nome=p["nome"], cat=p["cat"], ideia=p["ideia"], fundos=p["fundos"]) for p in PL}, ensure_ascii=False, indent=1))

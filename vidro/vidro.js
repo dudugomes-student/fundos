@@ -168,6 +168,7 @@ function fonteAtras(el){const r=el.getBoundingClientRect(),x=r.left+r.width/2,y=
   if(x<0||y<0||x>innerWidth||y>innerHeight)return null;
   const pilha=document.elementsFromPoint(x,y);
   for(const n of pilha){if(n===el||el.contains(n)||n.closest(".vidro,.vidro-grupo"))continue;
+    if(n.dataset.vidroIgnora!=null)return null;   /* canvas recortado (máscara): o que está nele ali não aparece na tela */
     if(n instanceof HTMLCanvasElement||n instanceof HTMLImageElement||n instanceof HTMLVideoElement)return n;
     const s=getComputedStyle(n);if(s.backgroundColor!=="rgba(0, 0, 0, 0)"||s.backgroundImage!=="none"||n===document.body)return null}
   return null}
@@ -178,7 +179,7 @@ const lumCSS=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const a=m[3]===und
 const amostra=document.createElement("canvas");amostra.width=amostra.height=6;const actx=amostra.getContext("2d",{willReadFrequently:true});
 function claridade(el){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return null;
   const x=Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),y=Math.min(innerHeight-1,Math.max(0,r.top+r.height/2));
-  for(const n of document.elementsFromPoint(x,y)){if(n===el||el.contains(n)||n.closest(".vidro,.vidro-grupo"))continue;
+  for(const n of document.elementsFromPoint(x,y)){if(n===el||el.contains(n)||n.closest(".vidro,.vidro-grupo"))continue;if(n.dataset.vidroIgnora!=null)continue;
     if(n instanceof HTMLCanvasElement||n instanceof HTMLImageElement||n instanceof HTMLVideoElement){
       try{const nr=n.getBoundingClientRect(),W=n.width||n.naturalWidth||n.videoWidth,H=n.height||n.naturalHeight||n.videoHeight;if(!W||!H)continue;
         const sx=(r.left-nr.left)/nr.width*W,sy=(r.top-nr.top)/nr.height*H,sw=r.width/nr.width*W,sh=r.height/nr.height*H;
@@ -252,7 +253,8 @@ class Vidro{
     gl.uniform3f(U.u_tinta,1,1,1);gl.uniform1f(U.u_tintaA,0);
     gl.drawArrays(gl.TRIANGLES,0,3);
     const t=this.tela;if(t.width!==W||t.height!==H){t.width=W;t.height=H}const c=t.getContext("2d");c.clearRect(0,0,W,H);c.drawImage(g.cv,0,g.cv.height-H,W,H,0,0,W,H)}
-  tom(){const L=claridade(this.el);if(L==null)return;const claro=L>.42;const novo=claro?"claro":"escuro";if(this.el.dataset.tom!==novo)this.el.dataset.tom=novo}
+  tom(){if(this.el.dataset.tomFixo!=null)return;   /* data-tom + data-tom-fixo: o tom é decidido por quem monta a página */
+    const L=claridade(this.el);if(L==null)return;const claro=L>.42;const novo=claro?"claro":"escuro";if(this.el.dataset.tom!==novo)this.el.dataset.tom=novo}
   eventos(){const el=this.el;
     if(!calmo.matches){el.addEventListener("pointerdown",()=>{this.alvoForca=this.maxForca;el.classList.add("vd-aperto");anima()});
       const solta=()=>{this.alvoForca=1;el.classList.remove("vd-aperto");anima()};el.addEventListener("pointerup",solta);el.addEventListener("pointerleave",solta);el.addEventListener("pointercancel",solta)}

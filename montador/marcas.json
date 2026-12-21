@@ -1,0 +1,129 @@
+[
+ {
+  "nome": "MediTurno",
+  "f": "#f7f6f5",
+  "a": "#e8590c",
+  "estilo": "mix-luz-vidro",
+  "fundo": "cetim",
+  "planta": "centro-radial",
+  "originais": true,
+  "t": {
+   "marca": "MediTurno",
+   "t1": "Sistema de",
+   "t2": "escalas médicas",
+   "apoio": "Hospital e médicos na mesma escala, com troca de plantão e ponto no mesmo lugar.",
+   "b1": "Falar com a MediTurno",
+   "b2": "Ver como funciona",
+   "links": [
+    "Como funciona",
+    "Para hospitais",
+    "Para médicos"
+   ]
+  }
+ },
+ {
+  "nome": "Escalare",
+  "f": "#000a56",
+  "a": "#00cb79",
+  "estilo": "mix-luz-vidro",
+  "fundo": "seda",
+  "planta": "horizonte",
+  "t": {
+   "marca": "Escalare",
+   "t1": "Escala organizada,",
+   "t2": "atendimento contínuo",
+   "apoio": "Gestão de escalas médicas para hospitais e clínicas.",
+   "b1": "Falar com a Escalare",
+   "b2": "Como trabalhamos",
+   "links": [
+    "Serviços",
+    "Como trabalhamos",
+    "Contato"
+   ]
+  }
+ },
+ {
+  "nome": "CIRMED",
+  "f": "#ffffff",
+  "a": "#2475a3",
+  "estilo": "plano-sofisticado",
+  "fundo": "cetim",
+  "planta": "tercos",
+  "t": {
+   "marca": "CIRMED",
+   "t1": "Plantão coberto,",
+   "t2": "unidade em dia",
+   "apoio": "Plantões e equipes médicas para hospitais e unidades de saúde em todo o Brasil.",
+   "b1": "Falar com a CIRMED",
+   "b2": "Conhecer os serviços",
+   "links": [
+    "Serviços",
+    "Quem somos",
+    "Contato"
+   ]
+  }
+ },
+ {
+  "nome": "Equilibrium",
+  "f": "#f4fbfd",
+  "a": "#0092d6",
+  "estilo": "mix-luz-vidro",
+  "fundo": "cortina",
+  "planta": "diagonal-editorial",
+  "t": {
+   "marca": "Equilibrium",
+   "t1": "Cuidado",
+   "t2": "humanizado",
+   "apoio": "Serviços de saúde com equipes que acolhem.",
+   "b1": "Falar conosco",
+   "b2": "Nossos serviços",
+   "links": [
+    "Serviços",
+    "Quem somos",
+    "Contato"
+   ]
+  }
+ },
+ {
+  "nome": "Med Vita",
+  "f": "#e6e2f0",
+  "a": "#62229c",
+  "estilo": "mix-neo-vidro",
+  "fundo": "seda",
+  "planta": "moldura",
+  "t": {
+   "marca": "Med Vita",
+   "t1": "A equipe que",
+   "t2": "cuida junto",
+   "apoio": "Fisioterapeutas, enfermeiros, psicólogos e nutricionistas.",
+   "b1": "Falar com a Med Vita",
+   "b2": "Nossas equipes",
+   "links": [
+    "Equipes",
+    "Serviços",
+    "Contato"
+   ]
+  }
+ },
+ {
+  "nome": "DDPAVI",
+  "f": "#0b1626",
+  "a": "#d60e0e",
+  "estilo": "plano-sofisticado",
+  "fundo": "seda",
+  "planta": "letreiro-atras",
+  "t": {
+   "marca": "DDPAVI",
+   "t1": "Dedetização e",
+   "t2": "serviços integrados",
+   "apoio": "Atendimento em Jandira e região.",
+   "b1": "Pedir orçamento",
+   "b2": "Ver serviços",
+   "links": [
+    "Dedetização",
+    "Serviços",
+    "Contato"
+   ]
+  }
+ }
+]

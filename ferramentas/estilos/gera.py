@@ -131,6 +131,30 @@ document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("clic
 </html>'''
 (REPO/"estilos"/"index.html").write_text(pagina)
 
+# estilos.json para o montador: botões, voz do título e cores de cada estilo
+import re
+def regra(css, sel):
+    m = re.search(r"(?:^|\n|\})" + re.escape(sel) + r"\{([^}]*)\}", css); return m.group(1) if m else ""
+def decl(txt): return [d.strip() for d in re.split(r";(?![^(]*\))", txt) if d.strip()]
+js = {}
+for e in E:
+    R = f'.est-{e["slug"]}'; css = e["css"]; raiz = regra(css, R); h3 = decl(regra(css, R + " h3"))
+    cores = re.findall(r"#[0-9a-f]{3,6}", raiz); f, t = cores[-2], cores[-1]
+    if e["slug"] == "memphis": f, t = "#fff8ec", "#111"
+    ac = re.search(r"aria-checked=true\](?: i)?\{background:([^;}]*)", css).group(1); ac = re.findall(r"#[0-9a-f]{3,6}", ac)[-1]
+    ac = {"glassmorfismo": "#d13a78", "brutalismo": "#0000ff", "vidro-liquido": "#8fa3c8", "mix-clay-vidro": "#6846e0"}.get(e["slug"], ac)
+    seis = lambda h: h if len(h) == 7 else "#" + "".join(x * 2 for x in h[1:])
+    cor = [d for d in h3 if re.match(r"(color|background|-webkit-background|text-shadow)", d)]
+    voz = [d for d in h3 if re.match(r"(font-family|font-weight|font-style|letter-spacing|text-transform)", d)]
+    val = lambda k: next((d.split(":", 1)[1] for d in voz if d.startswith(k + ":")), None)
+    esp = val("letter-spacing")
+    # só as regras de botão do estilo
+    bot = "\n".join(m.group(0).strip() for m in re.finditer(r"\.est-[\w-]+ \.am-(?:btn|p|s)\b[^{}]*\{[^}]*\}", css))
+    js[e["slug"]] = dict(nome=e["nome"], familia=e["familia"], vidro=e["vidro"], f=seis(f), t=seis(t), a=seis(ac),
+        fonte=re.search(r"font-family:([^;}]*)", raiz).group(1), fonteTitulo=val("font-family"), peso=int(val("font-weight") or 400),
+        italico=val("font-style") == "italic", caixaAlta=val("text-transform") == "uppercase", espaco=float(esp.replace("em", "")) if esp else -.02,
+        titulo=";".join(voz), corTitulo=";".join(cor), botoes=bot)
+(REPO/"estilos"/"estilos.json").write_text(json.dumps(js, ensure_ascii=False, indent=1))
 # md para a skill
 md = ["# Biblioteca de estilos", "",
  f"{len(E)} estilos e misturas, com exemplos vivos (card, botões, campo, interruptor, ícone) e CSS para copiar em https://dudugomes-student.github.io/fundos/estilos/ (cópia em `assets/estilos.html`).", "",

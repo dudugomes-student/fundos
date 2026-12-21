@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montador · Fundos</title>
+<meta name="description" content="Escolha planta, estilo, fundo e cores da marca, veja a tela pronta e copie o código.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:"DM Sans";src:url(../dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(../instrument-serif-italico.woff) format("woff")}
+*{box-sizing:border-box;margin:0}
+html{background:#101013;color:#f2f1f4;font:400 15px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;color-scheme:dark}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.app{display:grid;grid-template-columns:372px minmax(0,1fr);height:100vh;height:100dvh}
+.painel{overflow:auto;padding:22px 22px 120px;background:#17171b;scrollbar-width:thin}
+.painel header{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font-size:26px;font-weight:500;letter-spacing:-.03em}
+.painel header a{font-size:14px;color:#b5b3bd;text-decoration:none;padding:10px 0}
+fieldset{border:0;padding:0;margin-top:26px;min-width:0}
+legend{font-size:15px;font-weight:600;margin-bottom:10px;padding:0}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#25252b;color:#d8d6de;cursor:pointer;font-size:14px}
+.ch button:hover{background:#303038}
+.ch button[aria-pressed=true]{background:#f2f1f4;color:#101013}
+.dica{margin-top:10px;font-size:14px;color:#a5a3ae}
+select,.txt{width:100%;height:44px;padding:0 12px;border:0;border-radius:10px;background:#25252b}
+.gr{display:grid;gap:10px}.dois{grid-template-columns:1fr 1fr}
+label{display:grid;gap:5px;font-size:14px;color:#b5b3bd;min-width:0}label .txt{color:#f2f1f4;font-size:15px}
+.cor{display:flex;align-items:center;gap:8px;background:#25252b;border-radius:10px;height:44px;padding:0 10px}
+.cor input[type=color]{width:28px;height:28px;border:0;padding:0;background:none;cursor:pointer;flex:none}
+.cor input[type=text]{border:0;background:none;width:100%;min-width:0;height:100%;outline-offset:-2px}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;color:#d8d6de;cursor:pointer}.sw input{width:20px;height:20px;accent-color:#f2f1f4;flex:none}
+.fundos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-height:330px;overflow:auto;scrollbar-width:thin}
+.fundos button{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:8/5;background:#25252b;cursor:pointer}
+.fundos img{width:100%;height:100%;object-fit:cover;display:block}
+.fundos span{position:absolute;inset:auto 0 0;padding:12px 6px 4px;font-size:12px;line-height:1.2;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.fundos button[aria-pressed=true]{outline:3px solid #fff;outline-offset:-3px}
+.palco{display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0}
+.acima{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;flex-wrap:wrap}
+.leva{display:flex;gap:8px;flex-wrap:wrap}
+.leva button{height:44px;padding:0 18px;border:0;border-radius:999px;background:#25252b;cursor:pointer;font-weight:500}
+.leva button:hover{background:#303038}.leva .p{background:#f2f1f4;color:#101013}.leva .p:hover{background:#fff}
+.vista{position:relative;overflow:hidden;margin:0 22px 22px}
+.quadro{position:absolute;overflow:hidden;border-radius:14px;background:#000}
+.quadro iframe{border:0;display:block;transform-origin:0 0;background:#000}
+.quadro.m{border-radius:26px}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:#f2f1f4;color:#101013;padding:12px 20px;border-radius:999px;transition:transform .25s;z-index:9}
+#aviso.on{transform:translate(-50%,0)}
+@media (max-width:899px){.app{display:flex;flex-direction:column;height:auto}.palco{order:-1;position:sticky;top:0;z-index:3;background:#101013}.acima{padding:10px 14px}.vista{height:46svh;margin:0 14px 10px}.painel{overflow:visible;padding:18px 16px 60px}.leva button{padding:0 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){#aviso{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<form class="painel" id="painel" onsubmit="return false">
+ <header><h1>Montador</h1><a href="../">Fundos</a></header>
+ <fieldset><legend>Marca</legend><div class="ch" id="marcas"></div></fieldset>
+ <fieldset><legend>Planta</legend><div class="ch" id="plantas"></div><p class="dica" id="ideia"></p></fieldset>
+ <fieldset><legend>Estilo</legend><select id="estilo" aria-label="Estilo"></select></fieldset>
+ <fieldset><legend>Cores</legend><div class="gr dois">
+   <label>Página<span class="cor"><input type="color" id="f" aria-label="Cor da página"><input type="text" id="ft" aria-label="Código da cor da página" maxlength="7"></span></label>
+   <label>Marca<span class="cor"><input type="color" id="a" aria-label="Cor da marca"><input type="text" id="at" aria-label="Código da cor da marca" maxlength="7"></span></label></div>
+  <label class="sw"><input type="checkbox" id="pinta"> Pintar o fundo com essas cores</label>
+  <label class="sw"><input type="checkbox" id="botao"> Botão principal na cor da marca</label></fieldset>
+ <fieldset><legend>Fundo</legend><div class="ch" id="qualf"><button type="button" data-q="planta" aria-pressed="true">Combinam com a planta</button><button type="button" data-q="todos" aria-pressed="false">Todos</button></div>
+  <input class="txt" id="busca" type="search" placeholder="Buscar fundo" aria-label="Buscar fundo" style="margin-top:10px" hidden><div class="fundos" id="fundos"></div></fieldset>
+ <fieldset><legend>Textos</legend><div class="gr">
+  <label>Nome da marca<input class="txt" data-t="marca"></label>
+  <div class="gr dois"><label>Título, linha 1<input class="txt" data-t="t1"></label><label>Título, linha 2<input class="txt" data-t="t2"></label></div>
+  <label>Frase de apoio<input class="txt" data-t="apoio"></label>
+  <div class="gr dois"><label>Botão principal<input class="txt" data-t="b1"></label><label>Segundo botão<input class="txt" data-t="b2"></label></div>
+  <label>Itens do menu, separados por vírgula<input class="txt" data-t="links"></label>
+  <label>WhatsApp com DDD<input class="txt" data-t="zap" inputmode="tel"></label></div></fieldset>
+</form>
+<section class="palco" aria-label="Prévia">
+ <div class="acima"><div class="ch" id="tela"><button type="button" data-v="ambos" aria-pressed="true">Os dois</button><button type="button" data-v="d" aria-pressed="false">Computador</button><button type="button" data-v="m" aria-pressed="false">Celular</button></div>
+  <div class="leva"><button type="button" id="sorteia">Sortear</button><button type="button" id="link">Copiar link</button><button type="button" id="baixa">Baixar página</button><button type="button" class="p" id="copia">Copiar código</button></div></div>
+ <div class="vista" id="vista"><div class="quadro d"><iframe title="Prévia no computador"></iframe></div><div class="quadro m"><iframe title="Prévia no celular"></iframe></div></div>
+</section>
+</div>
+<div id="aviso" role="status"></div>
+<script src="telas.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],u=p=>new URL(p,location.href).href;
+const [cat,ests,plantas,marcas]=await Promise.all(["../catalogo.json","../estilos/estilos.json","../plantas/plantas.json","marcas.json"].map(p=>fetch(p).then(r=>r.json())));
+await Promise.all(["400 40px 'DM Sans'","800 40px 'DM Sans'","italic 400 40px 'Instrument Serif'"].map(w=>document.fonts.load(w))).catch(()=>{});
+const R={motor:u("../motor.js"),vidroJs:u("../vidro/vidro.js"),vidroCss:u("../vidro/vidro.css"),dm:u("../dm-sans.woff2"),serif:u("../instrument-serif-italico.woff")};
+const S={vista:innerWidth<900?"m":"ambos",qualf:"planta"};
+function deMarca(m){Object.assign(S,{marca:m.nome,planta:m.planta,estilo:m.estilo,fundo:m.fundo,f:m.f,a:m.a,pinta:!m.originais,botao:true,t:{zap:"",...m.t,links:[...m.t.links]}})}
+deMarca(marcas[0]);
+try{if(location.hash.length>2){const h=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+  if(Telas.PLANTAS[h.planta]&&ests[h.estilo]&&cat.some(f=>f.slug===h.fundo)&&/^#[0-9a-f]{6}$/i.test(h.f)&&/^#[0-9a-f]{6}$/i.test(h.a)&&h.t&&Array.isArray(h.t.links))for(const k of["planta","estilo","fundo","f","a","pinta","botao","t","marca"])S[k]=h[k]}}catch(e){}
+const cfg=()=>{const fundo=cat.find(f=>f.slug===S.fundo);return{planta:S.planta,estilo:ests[S.estilo],slugEstilo:S.estilo,fundo,f:S.f,a:S.a,coresFundo:S.pinta?Telas.coresFundo(S.f,S.a):fundo.params.cores,corMarca:S.botao,textos:S.t}};
+/* prévia */
+const qd=$(".quadro.d"),qm=$(".quadro.m");let esp;
+function mede(){const v=$("#vista"),W=v.clientWidth,H=v.clientHeight,d=S.vista!=="m",m=S.vista!=="d",vao=18;
+  let kd=0,km=0;const rd=1440/900,rm=390/844;
+  if(d&&m){let h=Math.min(H,(W-vao)/(rd+rm));if(W>H*(rd+rm)+vao)h=H;kd=h/900;km=h/844}else if(d)kd=Math.min(W/1440,H/900);else km=Math.min(W/390,H/844);
+  const lt=(d?1440*kd:0)+(d&&m?vao:0)+(m?390*km:0),x0=(W-lt)/2,hh=Math.max(900*kd,844*km),y0=Math.max(0,(H-hh)/2);
+  for(const[q,on,k,w,h,x]of[[qd,d,kd,1440,900,x0],[qm,m,km,390,844,x0+(d?1440*kd+vao:0)]]){q.hidden=!on;q.style.display=on?"":"none";if(!on)continue;
+   q.style.cssText=`left:${x}px;top:${y0}px;width:${w*k}px;height:${h*k}px`;const i=q.firstElementChild;i.width=w;i.height=h;i.style.width=w+"px";i.style.height=h+"px";i.style.transform=`scale(${k})`}}
+function desenha(){clearTimeout(esp);esp=setTimeout(()=>{const p=Telas.pagina(cfg(),R).replace("</body>",'<script>document.addEventListener("click",e=>{const a=e.target.closest("a");if(a)e.preventDefault()})<\/script></body>');
+  for(const[q,on]of[[qd,S.vista!=="m"],[qm,S.vista!=="d"]])q.firstElementChild.srcdoc=on?p:"";
+  history.replaceState(null,"","#"+encodeURIComponent(JSON.stringify({planta:S.planta,estilo:S.estilo,fundo:S.fundo,f:S.f,a:S.a,pinta:S.pinta,botao:S.botao,t:S.t,marca:S.marca})))},120)}
+/* controles */
+const bt=(pai,itens,at,cb)=>{pai.innerHTML="";for(const[v,n]of itens){const b=document.createElement("button");b.type="button";b.textContent=n;b.dataset.v=v;b.onclick=()=>cb(v);pai.appendChild(b)}};
+bt($("#marcas"),marcas.map(m=>[m.nome,m.nome]),0,v=>{deMarca(marcas.find(m=>m.nome===v));tudo()});
+bt($("#plantas"),Object.entries(Telas.PLANTAS).map(([k,p])=>[k,p.nome]),0,v=>{S.planta=v;tudo()});
+const fam={};for(const[k,e]of Object.entries(ests))(fam[e.familia]=fam[e.familia]||[]).push([k,e]);
+for(const[f,l]of Object.entries(fam)){const g=document.createElement("optgroup");g.label=f;for(const[k,e]of l){const o=document.createElement("option");o.value=k;o.textContent=e.nome;g.appendChild(o)}$("#estilo").appendChild(g)}
+$("#estilo").onchange=e=>{S.estilo=e.target.value;const x=ests[S.estilo];if(!marcas.some(m=>m.nome===S.marca)){S.f=x.f;S.a=x.a}tudo()};
+const okcor=v=>/^#[0-9a-f]{6}$/i.test(v);
+for(const k of["f","a"]){$("#"+k).oninput=e=>{S[k]=e.target.value;$("#"+k+"t").value=S[k];desenha()};$("#"+k+"t").oninput=e=>{let v=e.target.value.trim();if(v&&v[0]!=="#")v="#"+v;if(okcor(v)){S[k]=v.toLowerCase();$("#"+k).value=S[k];desenha()}}}
+for(const k of["pinta","botao"])$("#"+k).onchange=e=>{S[k]=e.target.checked;desenha()};
+$("#qualf").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.qualf=b.dataset.q;$("#busca").hidden=S.qualf!=="todos";fundos()};
+$("#busca").oninput=fundos;
+const norm=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function fundos(){$$("#qualf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.q===S.qualf));
+  const q=norm($("#busca").value.trim());let l=S.qualf==="todos"?cat.filter(f=>!q||norm(f.nome+" "+f.descricao).includes(q)):plantas[S.planta].fundos.map(s=>cat.find(f=>f.slug===s)).filter(Boolean);
+  if(S.qualf==="planta"&&!l.some(f=>f.slug===S.fundo))l=[cat.find(f=>f.slug===S.fundo),...l];
+  const g=$("#fundos");g.innerHTML="";for(const f of l){const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",f.slug===S.fundo);b.innerHTML=`<img src="../capas/${f.slug}.webp" alt="" loading="lazy"><span></span>`;b.lastElementChild.textContent=f.nome;b.onclick=()=>{S.fundo=f.slug;$$("#fundos button").forEach(x=>x.setAttribute("aria-pressed",x===b));desenha()};g.appendChild(b)}}
+$$("[data-t]").forEach(i=>i.oninput=()=>{S.t[i.dataset.t]=i.dataset.t==="links"?i.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,5):i.value;desenha()});
+$("#tela").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.vista=b.dataset.v;marca();mede();desenha()};
+function marca(){$$("#tela button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.vista));$$("#marcas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.marca));$$("#plantas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.planta))}
+function tudo(){marca();$("#ideia").textContent=plantas[S.planta].ideia.split(". ")[0].replace(/\.?$/,".");$("#estilo").value=S.estilo;for(const k of["f","a"]){$("#"+k).value=S[k];$("#"+k+"t").value=S[k]}$("#pinta").checked=S.pinta;$("#botao").checked=S.botao;
+  $$("[data-t]").forEach(i=>i.value=i.dataset.t==="links"?S.t.links.join(", "):S.t[i.dataset.t]||"");fundos();desenha()}
+/* levar */
+const avisa=t=>{const a=$("#aviso");a.textContent=t;a.classList.add("on");clearTimeout(a._t);a._t=setTimeout(()=>a.classList.remove("on"),2200)};
+const cola=(t,ok)=>navigator.clipboard.writeText(t).then(()=>avisa(ok),()=>avisa("O navegador não deixou copiar"));
+let emb;async function embutido(){if(emb)return emb;const txt=p=>fetch(p).then(r=>r.text()),b64=async(p,m)=>{const b=await(await fetch(p)).blob();return new Promise(r=>{const l=new FileReader();l.onload=()=>r(l.result.replace(/^data:[^;]*/,"data:"+m));l.readAsDataURL(b)})};
+  const[jsMotor,jsVidro,cssVidro,dm,serif]=await Promise.all([txt(R.motor),txt(R.vidroJs),txt(R.vidroCss),b64(R.dm,"font/woff2"),b64(R.serif,"font/woff")]);return emb={jsMotor,jsVidro,cssVidro,dm,serif}}
+$("#copia").onclick=()=>cola(Telas.pagina(cfg(),R),"Código copiado");
+$("#link").onclick=()=>cola(location.href,"Link desta montagem copiado");
+$("#baixa").onclick=async()=>{const h=Telas.pagina(cfg(),await embutido()),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=`${norm(S.t.marca||"tela").replace(/[^a-z0-9]+/g,"-")}-${S.planta}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);avisa("Página baixada, funciona sozinha")};
+const um=l=>l[Math.floor(Math.random()*l.length)];
+$("#sorteia").onclick=()=>{S.planta=um(Object.keys(Telas.PLANTAS));S.fundo=um(plantas[S.planta].fundos);tudo()};
+new ResizeObserver(mede).observe($("#vista"));tudo();mede();window.Montador={S,cfg,R,cat,ests,plantas,marcas,tudo,embutido};
+})();
+</script>
+</body>
+</html>

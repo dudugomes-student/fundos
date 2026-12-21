@@ -1,0 +1,601 @@
+{
+ "horizonte": {
+  "nome": "Horizonte",
+  "cat": "Primeira tela",
+  "ideia": "O céu vazio em cima guarda o texto; o objeto vive embaixo do horizonte. O botão pousa exatamente na linha, na fronteira entre o texto e a imagem. O vazio dos lados afunila o olho para a coluna do centro.",
+  "fundos": [
+   "campo-de-flores",
+   "dunas",
+   "mar",
+   "cordilheira",
+   "horizonte-neon",
+   "nuvens",
+   "crepusculo",
+   "camadas-de-onda"
+  ]
+ },
+ "centro-radial": {
+  "nome": "Centro radial",
+  "cat": "Primeira tela",
+  "ideia": "O objeto ocupa a tela inteira e o texto fica no centro óptico, um pouco acima do meio. Uma zona calma escura atrás do bloco garante a leitura. É a composição E, a da Seda.",
+  "fundos": [
+   "seda",
+   "funil-de-fios",
+   "anel-de-fumaca",
+   "cetim",
+   "vortice",
+   "plasma",
+   "marmore-de-luz",
+   "fitas"
+  ]
+ },
+ "diagonal-editorial": {
+  "nome": "Diagonal editorial",
+  "cat": "Primeira tela",
+  "ideia": "O peso visual se equilibra em cantos opostos: objeto no alto à direita, título enorme em serifa itálica embaixo à esquerda. O olho faz um Z: nota, objeto, título, botão. É a composição F, a da bolha.",
+  "fundos": [
+   "bolha-de-vidro",
+   "buraco-negro",
+   "eclipse",
+   "lua",
+   "orbes-vidro",
+   "galaxia"
+  ]
+ },
+ "tercos": {
+  "nome": "Terços",
+  "cat": "Primeira tela",
+  "ideia": "O centro do objeto cai no cruzamento dos terços da direita (um ponto forte). O texto ocupa o terço da esquerda, alinhado à margem, e o vazio entre os dois liga um ao outro.",
+  "fundos": [
+   "lua",
+   "orbes-vidro",
+   "globo-de-pontos",
+   "buraco-negro",
+   "eclipse",
+   "bolha-de-vidro",
+   "galaxia"
+  ]
+ },
+ "aurea": {
+  "nome": "Áurea",
+  "cat": "Primeira tela",
+  "ideia": "O objeto fica no polo da espiral áurea, (0,618 da largura, 0,382 da altura). O título começa abaixo da linha áurea horizontal e o botão se alinha na vertical áurea, sob o objeto.",
+  "fundos": [
+   "bolha-de-vidro",
+   "galaxia",
+   "eclipse",
+   "buraco-negro",
+   "lua",
+   "vortice"
+  ]
+ },
+ "ponto-de-fuga": {
+  "nome": "Ponto de fuga",
+  "cat": "Primeira tela",
+  "ideia": "Todas as linhas do objeto correm para um ponto, e o título mora nesse ponto. O olho entra por qualquer borda e é levado ao texto sem esforço.",
+  "fundos": [
+   "tunel-grade",
+   "hiperespaco",
+   "funil-de-fios",
+   "feixes",
+   "raios-de-sol",
+   "horizonte-neon",
+   "vortice"
+  ]
+ },
+ "moldura": {
+  "nome": "Moldura",
+  "cat": "Primeira tela",
+  "ideia": "O objeto é um anel e o título fica dentro dele. A forma fechada isola o texto do resto da tela e funciona como uma moldura de luz.",
+  "fundos": [
+   "eclipse",
+   "aneis-neon",
+   "anel-de-fumaca",
+   "buraco-negro",
+   "ondas-concentricas",
+   "aneis-oceano",
+   "orbitas"
+  ]
+ },
+ "banda": {
+  "nome": "Banda",
+  "cat": "Primeira tela",
+  "ideia": "O objeto atravessa a tela de ponta a ponta numa faixa, no terço do meio. O título fica acima e a frase com o botão abaixo, como um sanduíche. A faixa dá movimento sem disputar com o texto.",
+  "fundos": [
+   "onda-de-voz",
+   "fitas",
+   "onda-de-pontos",
+   "camadas-de-onda",
+   "cristas",
+   "pulso",
+   "equalizador",
+   "seda"
+  ]
+ },
+ "ceu": {
+  "nome": "Céu",
+  "cat": "Primeira tela",
+  "ideia": "O horizonte invertido: o objeto grande nasce da borda de cima, cortado, como um sol ou uma lua. O texto ancora a metade de baixo. O olho desce do objeto para o texto.",
+  "fundos": [
+   "lua",
+   "eclipse",
+   "crepusculo",
+   "raios-de-sol",
+   "vazamento-de-luz",
+   "nebulosa-reticulada"
+  ]
+ },
+ "diagonal-ascendente": {
+  "nome": "Diagonal ascendente",
+  "cat": "Primeira tela",
+  "ideia": "O objeto sobe em diagonal de baixo à esquerda para cima à direita, dividindo a tela em dois triângulos vazios. O texto ocupa o de cima e o botão o de baixo; a diagonal leva o olho de um ao outro e transmite avanço.",
+  "fundos": [
+   "seda",
+   "fitas",
+   "feixes",
+   "relampago",
+   "vento",
+   "listras-dobradas",
+   "fibra-otica"
+  ]
+ },
+ "tipografia-objeto": {
+  "nome": "Tipografia como objeto",
+  "cat": "Primeira tela",
+  "ideia": "O título é o objeto: enorme, de margem a margem, com a luz passando por trás das letras. Frase e botão ficam pequenos, quase como legenda, na base.",
+  "fundos": [
+   "seda",
+   "metal",
+   "cromo-holografico",
+   "marmore-de-luz",
+   "plasma",
+   "vazamento-de-luz"
+  ]
+ },
+ "janela": {
+  "nome": "Janela",
+  "cat": "Primeira tela",
+  "ideia": "O fundo fica liso e o objeto só aparece dentro de um recorte em arco, como uma janela. A tela fica muito calma e o recorte vira o ponto focal; dá sensação de profundidade.",
+  "fundos": [
+   "ceu",
+   "nuvens",
+   "mar",
+   "crepusculo",
+   "vitral",
+   "aquarela",
+   "seda"
+  ]
+ },
+ "orbita": {
+  "nome": "Órbita",
+  "cat": "Primeira tela",
+  "ideia": "Vários objetos pequenos giram numa elipse em volta do texto. Nenhum deles ganha do título: juntos, eles apontam para o centro.",
+  "fundos": [
+   "orbitas",
+   "bokeh",
+   "vaga-lumes",
+   "orbes-vidro",
+   "campo-estrelas",
+   "bolhas",
+   "champanhe"
+  ]
+ },
+ "ponto": {
+  "nome": "Ponto",
+  "cat": "Primeira tela",
+  "ideia": "Um objeto pequeno no centro óptico e quase nada em volta. O vazio é que dá importância ao ponto. Título curto e médio, botão discreto.",
+  "fundos": [
+   "bolha-de-vidro",
+   "orbes-vidro",
+   "lua",
+   "eclipse",
+   "buraco-negro",
+   "globo-de-pontos"
+  ]
+ },
+ "pouso": {
+  "nome": "Pouso",
+  "cat": "Primeira tela",
+  "ideia": "Título e objeto pousam na mesma linha, como uma escultura num chão. A linha comum dá estabilidade e liga os dois sem precisar de caixa nenhuma.",
+  "fundos": [
+   "pilares-fundidos",
+   "cubos-isometricos",
+   "orbes-vidro",
+   "metal",
+   "metal-escovado",
+   "cromo-holografico"
+  ]
+ },
+ "pilar": {
+  "nome": "Pilar",
+  "cat": "Primeira tela",
+  "ideia": "Um feixe vertical de luz corta a tela no meio e o título se divide em volta dele: uma palavra de cada lado. O eixo cria tensão e simetria; frase e botão fecham embaixo.",
+  "fundos": [
+   "feixes",
+   "pilares-fundidos",
+   "raios-de-sol",
+   "fibra-otica",
+   "relampago",
+   "cortina"
+  ]
+ },
+ "letreiro-atras": {
+  "nome": "Letreiro atrás do objeto",
+  "cat": "Primeira tela",
+  "ideia": "Uma palavra gigante ocupa o alto da tela e o objeto passa na frente da parte de baixo das letras. A sobreposição cria três planos (fundo, letras, objeto) e dá profundidade sem 3D. A frase em serifa itálica e o botão fecham os cantos de baixo.",
+  "fundos": [
+   "seda",
+   "fitas",
+   "cetim",
+   "oleo",
+   "marmore-de-luz",
+   "fogo"
+  ]
+ },
+ "texto-janela": {
+  "nome": "Texto-janela",
+  "cat": "Primeira tela",
+  "ideia": "As letras são janelas: o fundo é liso e o objeto de luz só aparece dentro do desenho das letras. O título vira a imagem. Funciona com palavras curtas e letra pesada.",
+  "fundos": [
+   "seda",
+   "plasma",
+   "galaxia",
+   "marmore-de-luz",
+   "crepusculo",
+   "aquarela"
+  ]
+ },
+ "podio": {
+  "nome": "Pódio",
+  "cat": "Primeira tela",
+  "ideia": "O objeto pousa num pódio de luz (elipse e degrau), como um produto em vitrine. O título fica acima como uma marquise; frase e botão nas laterais, na altura do objeto.",
+  "fundos": [
+   "orbes-vidro",
+   "bolha-de-vidro",
+   "lua",
+   "eclipse",
+   "metal",
+   "cromo-holografico"
+  ]
+ },
+ "coluna-de-leitura": {
+  "nome": "Coluna de leitura",
+  "cat": "Primeira tela",
+  "ideia": "Um manifesto: uma coluna estreita de texto no centro, com o objeto de luz desfocado atrás da tela inteira. Serve para marcas que vendem pelo texto (consultoria, método).",
+  "fundos": [
+   "neblina",
+   "nuvens",
+   "aurora",
+   "vazamento-de-luz",
+   "seda",
+   "respiracao"
+  ]
+ },
+ "em-l": {
+  "nome": "Em L",
+  "cat": "Primeira tela",
+  "ideia": "O objeto ocupa um L (faixa de cima e coluna da direita) e abraça o texto, que fica no quadrado de baixo à esquerda. O texto ganha um canto protegido e a tela fica assimétrica mas equilibrada.",
+  "fundos": [
+   "arcos-cromados",
+   "seda",
+   "pilares-fundidos",
+   "cortina",
+   "listras-dobradas",
+   "fitas"
+  ]
+ },
+ "escala-dramatica": {
+  "nome": "Escala dramática",
+  "cat": "Primeira tela",
+  "ideia": "O objeto é enorme e sai da tela; o texto é pequeno e fica num canto calmo. O contraste de tamanho dá impacto e o canto pequeno vira a porta de entrada.",
+  "fundos": [
+   "buraco-negro",
+   "lua",
+   "galaxia",
+   "bolha-de-vidro",
+   "eclipse",
+   "globo-de-pontos"
+  ]
+ },
+ "diptico": {
+  "nome": "Díptico",
+  "cat": "Primeira tela",
+  "ideia": "A tela se divide em duas metades: texto de um lado, objeto do outro, cada uma com seu tom. Para não virar modelo pronto, o objeto invade a metade do texto em 8%, costurando as duas.",
+  "fundos": [
+   "bolha-de-vidro",
+   "orbes-vidro",
+   "metal",
+   "anel-de-fumaca",
+   "seda",
+   "cromo-holografico"
+  ]
+ },
+ "triptico": {
+  "nome": "Tríptico",
+  "cat": "Primeira tela",
+  "ideia": "Três painéis verticais iguais; o objeto sobe no painel do meio e o título atravessa os três, amarrando tudo. Os painéis laterais seguram texto e botão.",
+  "fundos": [
+   "feixes",
+   "pilares-fundidos",
+   "raios-de-sol",
+   "fogo",
+   "incenso",
+   "anel-de-fumaca"
+  ]
+ },
+ "horizonte-alto": {
+  "nome": "Horizonte alto",
+  "cat": "Primeira tela",
+  "ideia": "O horizonte sobe para o terço de cima. No céu fica um objeto pequeno (sol, lua, orbe); o texto grande vive no chão, embaixo. É o inverso do Horizonte e passa sensação de amplidão.",
+  "fundos": [
+   "dunas",
+   "mar",
+   "crepusculo",
+   "lua",
+   "cordilheira",
+   "horizonte-neon"
+  ]
+ },
+ "curva-s": {
+  "nome": "Curva S",
+  "cat": "Primeira tela",
+  "ideia": "O objeto desenha um S pela tela e cria dois bolsões vazios: o título fica no de cima à direita, frase e botão no de baixo à esquerda. A curva leva o olho de um ao outro.",
+  "fundos": [
+   "fitas",
+   "seda",
+   "correnteza",
+   "vento",
+   "fumaca",
+   "cetim"
+  ]
+ },
+ "leque": {
+  "nome": "Leque",
+  "cat": "Primeira tela",
+  "ideia": "A luz nasce num canto de baixo e se abre em raios; o texto fica no canto oposto, alinhado à direita. Os raios apontam para o texto.",
+  "fundos": [
+   "raios-de-sol",
+   "feixes",
+   "vazamento-de-luz",
+   "fibra-otica",
+   "hiperespaco",
+   "cone-de-cor"
+  ]
+ },
+ "camadas": {
+  "nome": "Camadas",
+  "cat": "Primeira tela",
+  "ideia": "Três versões do objeto em três distâncias: a de trás grande e desfocada, a do meio, a da frente pequena e nítida. Na rolagem, cada camada anda numa velocidade (paralaxe leve).",
+  "fundos": [
+   "bokeh",
+   "orbes-vidro",
+   "bolhas",
+   "campo-estrelas",
+   "vaga-lumes",
+   "champanhe"
+  ]
+ },
+ "repeticao": {
+  "nome": "Repetição",
+  "cat": "Primeira tela",
+  "ideia": "O mesmo objeto repetido numa fila, diminuindo de tamanho: vira uma sequência, uma história (fases, etapas, crescimento). O título fica acima.",
+  "fundos": [
+   "orbes-vidro",
+   "bolhas",
+   "lua",
+   "orbitas",
+   "aneis-neon",
+   "pulso"
+  ]
+ },
+ "espelho": {
+  "nome": "Espelho",
+  "cat": "Primeira tela",
+  "ideia": "O objeto e o reflexo dele, mais fraco, dos dois lados de uma linha d'água; o título fica exatamente sobre o eixo. Muito calmo e luxuoso.",
+  "fundos": [
+   "lua",
+   "eclipse",
+   "mar",
+   "piscina",
+   "anel-de-fumaca",
+   "orbes-vidro"
+  ]
+ },
+ "corredor": {
+  "nome": "Corredor",
+  "cat": "Primeira tela",
+  "ideia": "Um corredor em perspectiva com o ponto de fuga no terço direito, onde está a luz (o destino). O texto fica à esquerda, na parede mais próxima.",
+  "fundos": [
+   "tunel-grade",
+   "hiperespaco",
+   "horizonte-neon",
+   "feixes",
+   "grade-iluminada",
+   "chuva-de-dados"
+  ]
+ },
+ "lombada": {
+  "nome": "Lombada",
+  "cat": "Primeira tela",
+  "ideia": "O título corre na vertical pela margem esquerda, como a lombada de um livro, e deixa o resto da tela para o objeto. Funciona com uma palavra só (o nome da marca, por exemplo).",
+  "fundos": [
+   "bolha-de-vidro",
+   "anel-de-fumaca",
+   "seda",
+   "eclipse",
+   "metal",
+   "galaxia"
+  ]
+ },
+ "faixa-de-letreiro": {
+  "nome": "Faixa de letreiro",
+  "cat": "Primeira tela",
+  "ideia": "O inverso do Letreiro atrás: o título corre numa faixa de ponta a ponta POR CIMA do objeto, cortado nas bordas (pode andar devagar, como letreiro). Uma faixa escura atrás garante a leitura.",
+  "fundos": [
+   "eclipse",
+   "anel-de-fumaca",
+   "bolha-de-vidro",
+   "buraco-negro",
+   "aneis-neon",
+   "lua"
+  ]
+ },
+ "quatro-cantos": {
+  "nome": "Quatro cantos",
+  "cat": "Primeira tela",
+  "ideia": "O objeto no centro e quatro blocos pequenos de informação presos nos cantos, com cantoneiras finas. Tem cara de catálogo técnico ou de exposição.",
+  "fundos": [
+   "globo-de-pontos",
+   "orbitas",
+   "lua",
+   "bolha-de-vidro",
+   "prisma",
+   "microscopio"
+  ]
+ },
+ "selo": {
+  "nome": "Selo",
+  "cat": "Primeira tela",
+  "ideia": "Uma frase curta corre em círculo em volta do objeto, como um selo ou um carimbo (pode girar devagar). O título de verdade fica embaixo.",
+  "fundos": [
+   "orbes-vidro",
+   "eclipse",
+   "bolha-de-vidro",
+   "lua",
+   "globo-de-pontos",
+   "aneis-oceano"
+  ]
+ },
+ "prancheta": {
+  "nome": "Prancheta",
+  "cat": "Primeira tela",
+  "ideia": "O objeto apresentado como desenho técnico: grade fina ao fundo, cotas com medidas e uma nota puxada por uma linha. Passa engenharia, rigor, produto bem feito.",
+  "fundos": [
+   "prisma",
+   "cubos-isometricos",
+   "malha-triangular",
+   "guilhoche",
+   "geada",
+   "contornos"
+  ]
+ },
+ "alternancia": {
+  "nome": "Alternância",
+  "cat": "Seções",
+  "ideia": "Blocos de texto e objeto que trocam de lado a cada linha, desenhando um Z na rolagem. O objeto muda de enquadramento a cada vez (perto, longe, cortado), para não virar repetição.",
+  "fundos": [
+   "orbes-vidro",
+   "bolha-de-vidro",
+   "seda",
+   "lua"
+  ]
+ },
+ "rolagem-presa": {
+  "nome": "Rolagem presa",
+  "cat": "Seções",
+  "ideia": "O objeto fica preso de um lado enquanto os passos ou argumentos rolam do outro, e ele muda de estado a cada passo (gira, troca de cor, acende uma parte). É o jeito de contar um processo sem cards.",
+  "fundos": [
+   "seda",
+   "anel-de-fumaca",
+   "globo-de-pontos",
+   "orbitas"
+  ]
+ },
+ "citacao": {
+  "nome": "Citação",
+  "cat": "Seções",
+  "ideia": "Uma frase forte (de cliente real, do fundador ou do método) em serifa itálica enorme, com aspas grandes e muito espaço em volta. Uma pessoa falando vale mais que três depoimentos pequenos.",
+  "fundos": [
+   "neblina",
+   "seda",
+   "vazamento-de-luz"
+  ]
+ },
+ "numero": {
+  "nome": "Número",
+  "cat": "Seções",
+  "ideia": "Um único número enorme, com uma frase que diz o que ele significa. É o contrário da fileira de três números: um dado forte, explicado, em vez de três soltos.",
+  "fundos": [
+   "pulso",
+   "equalizador",
+   "onda-de-voz"
+  ]
+ },
+ "comparacao": {
+  "nome": "Comparação",
+  "cat": "Seções",
+  "ideia": "Antes e depois na mesma moldura, com um divisor que a pessoa arrasta. Mostra a transformação (a escala bagunçada virando escala limpa) em vez de prometer.",
+  "fundos": [
+   "seda",
+   "grade-iluminada"
+  ]
+ },
+ "indice": {
+  "nome": "Índice",
+  "cat": "Seções",
+  "ideia": "Serviços ou produtos como um índice de revista: número grande, nome, linha fina entre eles. Ao passar o mouse, a imagem do item aparece flutuando perto do cursor.",
+  "fundos": [
+   "seda",
+   "neblina"
+  ]
+ },
+ "trilho": {
+  "nome": "Trilho",
+  "cat": "Seções",
+  "ideia": "Itens numa fila horizontal que passa da borda da tela, convidando a arrastar. O corte na borda mostra que tem mais. Bom para portfólio, cases, produtos.",
+  "fundos": [
+   "seda",
+   "orbes-vidro"
+  ]
+ },
+ "bento": {
+  "nome": "Bento",
+  "cat": "Seções",
+  "ideia": "Uma grade de caixas de tamanhos diferentes, como uma marmita japonesa: a caixa maior tem o principal, as menores completam. A área de cada caixa diz a importância.",
+  "fundos": [
+   "seda",
+   "aurora",
+   "neblina"
+  ]
+ },
+ "escada": {
+  "nome": "Escada",
+  "cat": "Seções",
+  "ideia": "Os passos descem em diagonal, cada um um degrau abaixo e à direita do anterior, e terminam no objeto (o resultado). A forma já conta que é um caminho.",
+  "fundos": [
+   "orbes-vidro",
+   "lua",
+   "bolha-de-vidro"
+  ]
+ },
+ "retorno": {
+  "nome": "Retorno",
+  "cat": "Seções",
+  "ideia": "A chamada final traz de volta o objeto da primeira tela, agora nascendo da base como um sol. A página fecha onde começou; o convite fica acima.",
+  "fundos": [
+   "seda",
+   "lua",
+   "eclipse",
+   "crepusculo"
+  ]
+ },
+ "cinco-sete": {
+  "nome": "Cinco e sete",
+  "cat": "Seções",
+  "ideia": "Título e contexto numa coluna presa à esquerda (5 de 12 colunas), perguntas ou detalhes em lista aberta à direita (7 colunas). A assimetria 5/7 é mais viva que 6/6.",
+  "fundos": [
+   "neblina",
+   "seda"
+  ]
+ },
+ "voz": {
+  "nome": "Voz",
+  "cat": "Seções",
+  "ideia": "Um depoimento só, em tela cheia: a fala em serifa grande à esquerda e o rosto da pessoa à direita, dentro da luz. Só com cliente real e autorizado; sem foto, fica só a fala.",
+  "fundos": [
+   "seda",
+   "neblina",
+   "vazamento-de-luz"
+  ]
+ }
+}

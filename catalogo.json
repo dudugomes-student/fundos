@@ -1658,5 +1658,215 @@
   "modo": "tela",
   "interativo": false,
   "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.1;float r=length(p),a=atan(p.y,p.x);\n float tw=a+.9/(r+.15)+t;vec2 s=vec2(cos(tw),sin(tw))*r;\n float n=fbm(s*3.+vec2(t,0.)+r*2.);\n return paleta(smoothstep(.2,.9,n*.9+.25*(1.-r)))*(.85+.3*exp(-r*r*4.));}\n"
+ },
+ {
+  "nome": "Vitral",
+  "familia": "Luz e vidro",
+  "descricao": "Vitral de igreja em cores de joia, com o chumbo escuro entre as peças e a luz passando por trás.",
+  "ordem": 80,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#0b0a0c",
+    "#1f5fd1",
+    "#d1362a",
+    "#f0b429"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "vitral",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.08;vec2 q=p*3.5;vec2 i=floor(q),f=fract(q);float d1=9.,d2=9.;vec2 idm=vec2(0.);\n for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=vec2(h21(i+g),h21(i+g+9.1))*.8+.1;float d=length(g+o-f);if(d<d1){d2=d1;d1=d;idm=i+g;}else if(d<d2)d2=d;}\n float h=h21(idm+2.);vec3 cor=h<.33?u_c1:(h<.66?u_c2:u_c3);cor*=.55+.5*h21(idm+7.);\n vec2 L=vec2(.3*sin(t),.35);cor*=(.45+.9*exp(-dot(p-L,p-L)*1.8))*(.85+.3*fbm(q*3.));\n float e=d2-d1;float chumbo=1.-smoothstep(.05,.05+fwidth(e)*1.5,e);\n return mix(cor,u_c0,chumbo);}\n"
+ },
+ {
+  "nome": "Equalizador",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Barras de som espelhadas subindo e descendo no ritmo, com reflexo mais fraco embaixo.",
+  "ordem": 81,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#07070c",
+    "#6d5dfc",
+    "#2de2e6",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "equalizador",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.8;float n=48.;float x=uv.x*n;float id=floor(x),f=fract(x);\n float h=.08+.32*pow(ruido(vec2(id*.35,t)),1.5)*(1.-pow(abs(uv.x-.5)*2.,2.)*.6);\n float y=abs(p.y);float bx=abs(f-.5);\n float bar=smoothstep(.32,.32-fwidth(x)*1.5,bx)*smoothstep(h,h-fwidth(y)*1.5,y);\n float k=clamp(y/max(h,1e-3),0.,1.);vec3 cor=mix(mix(u_c1,u_c2,k),u_c3,smoothstep(.75,1.,k)*.5);\n return u_c0+cor*bar*(p.y<0.?.4:1.)+u_c1*exp(-y*y*40.)*.08;}\n"
+ },
+ {
+  "nome": "Sombra de folhas",
+  "familia": "Gradientes vivos",
+  "descricao": "Parede quente de fim de tarde com a sombra de folhas e galhos balançando ao vento.",
+  "ordem": 82,
+  "params": {
+   "grao": 0.014,
+   "cores": [
+    "#6b5a54",
+    "#e8c9a8",
+    "#f4d9b9",
+    "#fff1dc"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "sombra-de-folhas",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.25;vec2 q=p*2.2+vec2(.04*sin(t),.03*cos(t*.8));float sb=0.;\n for(int i=0;i<22;i++){float fi=float(i);vec2 o=vec2(h21(vec2(fi,1.))*3.4-1.7,h21(vec2(fi,2.))*1.9-.6)+.05*vec2(sin(t+fi),cos(t*1.3+fi));\n  float an=h21(vec2(fi,3.))*6.28+.2*sin(t*.7+fi);vec2 d=q-o;d=vec2(d.x*cos(an)-d.y*sin(an),d.x*sin(an)+d.y*cos(an));\n  float fo=length(d*vec2(1.,2.6))-.22-.04*sin(d.x*12.);sb=max(sb,smoothstep(.07,-.07,fo));}\n sb=max(sb,smoothstep(.07,0.,abs(q.y-.55-.15*sin(q.x*1.3+.3*sin(t))))*.8);\n vec2 l=p-vec2(.3,.2);vec3 parede=mix(u_c1,u_c2,uv.x*.6+uv.y*.4)+u_c3*.15*exp(-dot(l,l)*3.);\n return mix(parede,u_c0,sb*.55);}\n"
+ },
+ {
+  "nome": "Bokeh",
+  "familia": "Luz e vidro",
+  "descricao": "Luzes desfocadas de cidade à noite flutuando devagar, como no fundo de uma foto.",
+  "ordem": 83,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#060812",
+    "#141a33",
+    "#ffb86b",
+    "#7fd1ff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "bokeh",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.05;vec3 c=mix(u_c0,u_c1,uv.y*.7);\n for(int i=0;i<26;i++){float fi=float(i);float h=h21(vec2(fi,1.)),h2=h21(vec2(fi,2.)),h3=h21(vec2(fi,3.));\n  vec2 o=vec2((h*2.-1.)*.9,h2-.5)+vec2(.15*sin(t*(1.+h3)+fi),.1*cos(t*(.8+h)+fi*2.));\n  float r=.04+.11*h3;float d=length(p-o);float fw=fwidth(d);\n  float disco=smoothstep(r,r-fw*2.-.004,d);float aro=exp(-pow((d-r*.95)/(r*.08),2.))*.35;\n  c+=mix(u_c2,u_c3,h2)*(disco*.34+aro*disco)*(.6+.4*h);}\n return c;}\n"
+ },
+ {
+  "nome": "Piscina",
+  "familia": "Tecidos e líquidos",
+  "descricao": "Fundo de piscina de azulejos vistos através da água, com a rede de luz e as linhas tremendo.",
+  "ordem": 84,
+  "params": {
+   "grao": 0.008,
+   "cores": [
+    "#2a7fa6",
+    "#57c3e6",
+    "#1e8fc4",
+    "#f2fdff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "piscina",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec2 pc_h(vec2 p){return vec2(h21(p),h21(p+19.7));}\nfloat pc_b(vec2 q,float t){vec2 i=floor(q),f=fract(q);float d1=9.,d2=9.;\n for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y);vec2 o=.5+.4*sin(t+6.2832*pc_h(i+g));float d=length(g+o-f);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}return d2-d1;}\nvec3 fundo(vec2 uv,vec2 p){float t=T*.3;vec2 w=.015*vec2(sin(p.y*9.+t*2.),cos(p.x*8.-t*1.7));\n vec2 q=(p+w)*9.;vec2 f=abs(fract(q)-.5);float ld=.5-max(f.x,f.y);float rej=1.-smoothstep(0.,fwidth(q.x)*1.5+.012,ld);\n vec3 c=mix(u_c1,u_c0,rej*.6);c=mix(c,u_c2,.2+.15*fbm(p*2.+t*.1));\n float l=exp(-pc_b(p*3.5+w*5.,t)*10.);\n return c+u_c3*l*.55;}\n"
+ },
+ {
+  "nome": "Incenso",
+  "familia": "Tecidos e líquidos",
+  "descricao": "Fios finos de fumaça subindo e se abrindo devagar sobre um fundo escuro.",
+  "ordem": 85,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#0a0a0d",
+    "#16161c",
+    "#9fa8c8",
+    "#e8d8ff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "incenso",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.15;vec3 c=mix(u_c0,u_c1,uv.y*.5);\n for(int i=0;i<3;i++){float fi=float(i);float y=p.y+.5;\n  float x=p.x-(fi-1.)*.02-.18*y*y*(fbm(vec2(y*1.5-t,fi*3.))-.5)*3.-.05*sin(y*6.-t*3.+fi);\n  float w=.003+.03*y*y;float fio=exp(-x*x/(w*w))*smoothstep(1.3,.2,y)*smoothstep(0.,.05,y);\n  fio*=.5+.8*fbm(vec2(x*20.,y*4.-t*2.+fi));\n  c+=mix(u_c2,u_c3,fi*.5)*fio*.55;}\n return c;}\n"
+ },
+ {
+  "nome": "Falha digital",
+  "familia": "Gradientes vivos",
+  "descricao": "Degradê vivo que de vez em quando dá um tranco: faixas deslocadas, cores separadas e linhas de tela.",
+  "ordem": 86,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#0c0a1e",
+    "#3d2bff",
+    "#ff3d7f",
+    "#ffe066"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "falha-digital",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fl_base(vec2 p){float t=T*.05;float n=fbm(p*1.5+vec2(t,-t));return paleta(smoothstep(.2,.8,n+.25*p.y));}\nvec3 fundo(vec2 uv,vec2 p){float t=T;float fx=floor(uv.y*28.);float rj=step(.82,h21(vec2(floor(t*3.),7.)));\n float sh=(h21(vec2(fx,floor(t*12.)))-.5)*.18*step(.6,h21(vec2(fx*.3,floor(t*6.))))*rj;\n vec2 q=p+vec2(sh,0.);float sp=.006+.02*rj;\n vec3 c=vec3(fl_base(q+vec2(sp,0.)).r,fl_base(q).g,fl_base(q-vec2(sp,0.)).b);\n return c*(.92+.08*sin(gl_FragCoord.y/max(u_dpr,1.)*3.1416));}\n"
+ },
+ {
+  "nome": "Cristas",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Linhas brancas empilhadas formando cristas que sobem no meio, como um gráfico de pulsos em preto.",
+  "ordem": 87,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#000000",
+    "#6f6f78",
+    "#f2f2f2",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "cristas",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.3;vec3 c=u_c0;\n for(int k=0;k<36;k++){float fk=float(k);float base=.34-fk*.021;\n  float wx=p.x*2.6;float env=exp(-wx*wx*.45);\n  float hg=(.012+.2*env)*fbm(vec2(wx*1.6,fk*.45)+vec2(0.,t*.35))*(.7+.5*fk/36.);\n  float d=p.y-(base+hg);float fw=fwidth(d);\n  if(d<0.)c=u_c0;\n  c=mix(c,mix(u_c1,u_c2,fk/36.),1.-smoothstep(0.,fw*1.4+.0006,abs(d)));}\n return c;}\n"
+ },
+ {
+  "nome": "Aquarela",
+  "familia": "Gradientes vivos",
+  "descricao": "Manchas de aquarela em papel, com a tinta mais escura nas bordas e a textura do papel aparecendo.",
+  "ordem": 88,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#f7f3ea",
+    "#3b8fd9",
+    "#e8608a",
+    "#f2b33d"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "aquarela",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.02;vec3 c=u_c0*(.96+.06*fbm(p*40.));\n for(int i=0;i<3;i++){float fi=float(i);vec2 o=vec2(sin(fi*2.1+t)*.35,cos(fi*1.7+t*.8)*.18);\n  float n=fbm((p-o)*2.2+fi*5.+t);float d=length((p-o)*vec2(.9,1.2))-.32+(n-.5)*.35;\n  float m=smoothstep(.02,-.02,d);float borda=exp(-abs(d)*40.)*m;\n  vec3 cor=i==0?u_c1:(i==1?u_c2:u_c3);\n  c*=mix(vec3(1.),mix(vec3(1.),cor,.55+.25*fbm(p*6.+fi)+.35*borda),m);}\n return c;}\n"
+ },
+ {
+  "nome": "Hexágonos",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Colmeia de hexágonos de contorno fino, com peças que acendem e uma onda de luz passando.",
+  "ordem": 89,
+  "params": {
+   "grao": 0,
+   "cores": [
+    "#06080d",
+    "#1b2433",
+    "#ffb020",
+    "#ff5f3a"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "hexagonos",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec4 hx_g(vec2 p){vec2 r=vec2(1.,1.7320508),h=r*.5;vec2 a=mod(p,r)-h,b=mod(p-h,r)-h;vec2 g=dot(a,a)<dot(b,b)?a:b;return vec4(g,p-g);}\nvec3 fundo(vec2 uv,vec2 p){float t=T*.4;vec4 H=hx_g(p*9.);vec2 g=abs(H.xy);float e=.5-max(dot(g,vec2(.5,.8660254)),g.x);\n float id=h21(floor(H.zw*10.+.5));float borda=1.-smoothstep(0.,fwidth(e)*1.5+.01,e);\n float pul=pow(.5+.5*sin(t*(.6+id)+id*30.),26.)+.6*exp(-pow((length(H.zw/9.)-fract(t*.1)*1.4)*8.,2.));\n return u_c0+u_c1*borda*.6+mix(u_c2,u_c3,id)*(smoothstep(0.,.15,e)*pul*.45+borda*pul*.8);}\n"
  }
 ]

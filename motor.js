@@ -62,10 +62,10 @@ F.montar=function(canvas,f,ajustes,op={}){
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas._dpr=d;m.quadro()}};
  m.quadro=(agora)=>{const t=calmo.matches?6:((agora||performance.now())-m.t0)/1000;
   if(F.desenha(canvas,m.f,m.a,t,m.rato)===false){reserva();m.parar()}};
- const reserva=()=>{const c=m.a.cores;canvas.style.background=`radial-gradient(120% 90% at 20% 30%,${c[1]},transparent 60%),radial-gradient(90% 90% at 85% 70%,${c[2]},transparent 55%),${c[0]}`};
+ const reserva=()=>{const c=m.a.cores;if(op.capa){canvas.style.background=`center/cover no-repeat url(${op.capa})`;return}canvas.style.background=`radial-gradient(120% 90% at 20% 30%,${c[1]},transparent 60%),radial-gradient(90% 90% at 85% 70%,${c[2]},transparent 55%),${c[0]}`};
  m.ajustar=a=>{Object.assign(m.a,a);m.quadro()};
  m.pausar=b=>{m.pausado=b;if(!b)acorda()};
- m.trocar=(f2,a)=>{m.f=f2;m.a=Object.assign(JSON.parse(JSON.stringify(f2.params)),a||{});m.quadro()};
+ m.trocar=(f2,a,capa)=>{m.f=f2;op.capa=capa||op.capa;if(canvas.style.background)reserva();m.a=Object.assign(JSON.parse(JSON.stringify(f2.params)),a||{});m.quadro()};
  const ro=new ResizeObserver(tamanho);ro.observe(canvas);
  const io=new IntersectionObserver(e=>{m.visivel=e[0].isIntersecting;if(m.visivel)acorda()});io.observe(canvas);
  if(op.cursor){const alvo=op.cursor===true?canvas:op.cursor;

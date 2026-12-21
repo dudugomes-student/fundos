@@ -11,7 +11,7 @@ Cada fundo já vem com:
 - pausa quando sai da tela ou a aba fica escondida
 - desenho a até 30 quadros por segundo, com densidade de pixels limitada a 2
 - movimento reduzido do sistema respeitado (fica parado)
-- sem WebGL2, um degradê com as cores do fundo
+- sem WebGL2, a foto do fundo (pasta `capas/`)
 
 ## Onde fica o catálogo
 
@@ -32,3 +32,11 @@ O motor (`motor.js`) cuida do resto.
 ## Endereço direto
 
 `.../#vidro-liquido` abre a galeria já no fundo.
+
+## Capas
+
+Cada fundo tem uma foto em `capas/<slug>.webp` (640 × 400). Ela aparece na galeria enquanto o fundo carrega e fica no lugar dele quando o navegador não tem WebGL2. Fundo novo precisa de capa nova.
+
+## Como a galeria carrega
+
+Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere o Supabase, que é a fonte oficial; se houver diferença, troca pela versão do Supabase.

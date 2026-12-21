@@ -2288,5 +2288,215 @@
   "modo": "tela",
   "interativo": false,
   "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.2;float x=p.x*9.+.6*sin(p.y*1.5+t)+.3*sin(p.y*3.-t*1.3);\n float dd=cos(x)+.8*cos(x*2.3+1.);float luz=.55+.45*dd/1.8;\n vec3 c=mix(u_c0,u_c1,luz);c=mix(c,u_c2,pow(max(luz,0.),4.)*.6);\n c*=.85+.2*smoothstep(-.6,.6,p.x);return c+u_c3*pow(max(luz,0.),18.)*.25;}\n"
+ },
+ {
+  "nome": "Globo de pontos",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Planeta feito de pontos girando devagar, com os continentes acesos e um halo azul em volta.",
+  "ordem": 110,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#04070f",
+    "#0b1428",
+    "#3b82f6",
+    "#9fe1ff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "globo-de-pontos",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.08;float R=.36;float d=length(p);vec3 c=mix(u_c0,u_c1,uv.y*.5);\n c+=u_c2*exp(-max(d-R,0.)*10.)*.25*smoothstep(R*.9,R,d);\n float z=sqrt(max(R*R-d*d,0.))/R;vec3 n=vec3(p/R,z);\n float lat=asin(clamp(n.y,-1.,1.)),lon=atan(n.x,n.z)+t;\n float nl=30.;float latc=floor(lat/3.1416*nl+.5)/nl*3.1416;\n float nlon=max(floor(cos(latc)*nl*2.),1.);float lonc=floor(lon/6.2832*nlon+.5)/nlon*6.2832;\n vec3 pc=vec3(cos(latc)*sin(lonc-t),sin(latc),cos(latc)*cos(lonc-t));\n float dd=length(n-pc)*R;\n float terra=step(.47,fbm(vec2(cos(lonc),sin(lonc))*1.6+vec2(latc*2.,3.)));\n float r=.0055+.0025*z;float ponto=smoothstep(r,r*.4,dd)*step(d,R)*(.35+.65*z);\n return c+mix(u_c2*.5,u_c3,terra)*ponto*(terra*.85+.35);}\n"
+ },
+ {
+  "nome": "Moiré",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Dois padrões de linhas finas que se cruzam e giram, criando ondas de interferência que mudam o tempo todo.",
+  "ordem": 111,
+  "params": {
+   "grao": 0,
+   "cores": [
+    "#0a0a0a",
+    "#f5f5f5",
+    "#ff5a36",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "moire",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.05;float a1=t;vec2 q1=vec2(cos(a1)*p.x-sin(a1)*p.y,sin(a1)*p.x+cos(a1)*p.y);\n vec2 c2=vec2(.1*sin(t*2.),.08*cos(t*1.7));float s1=length(p-c2)*160.,s2=q1.x*150.;\n float m=(.5+.5*cos(s1))*(.5+.5*cos(s2));\n float k=clamp(1.5/max(fwidth(s1),fwidth(s2)),0.,1.);\n return mix(u_c0,mix(u_c1,u_c2,smoothstep(.2,1.,uv.x)*.6),mix(.25,m,k*.95));}\n"
+ },
+ {
+  "nome": "Espiral quadrada",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Quadrados concêntricos girando em defasagem, formando uma espiral hipnótica em duas cores.",
+  "ordem": 112,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#101014",
+    "#e9e6df",
+    "#c9a35b",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "espiral-quadrada",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.2;float r=length(p);float an=r*4.+t;vec2 q=vec2(cos(an)*p.x-sin(an)*p.y,sin(an)*p.x+cos(an)*p.y);\n float s=max(abs(q.x),abs(q.y))*22.;float w=fwidth(s);float b=smoothstep(.25-w,.25+w,abs(fract(s)-.5));\n vec3 c=mix(u_c0,u_c1,b);return mix(c,u_c2,smoothstep(.1,.6,r)*b*.5);}\n"
+ },
+ {
+  "nome": "Crepúsculo",
+  "familia": "Gradientes vivos",
+  "descricao": "Céu passando do laranja do horizonte ao azul da noite, com as primeiras estrelas e morros escuros embaixo.",
+  "ordem": 113,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#0b1033",
+    "#3c3b7a",
+    "#f08a5d",
+    "#ffd59e"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "crepusculo",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float y=uv.y;vec3 c=mix(u_c2,mix(u_c1,u_c0,smoothstep(.35,1.,y)),smoothstep(0.,.45,y));\n vec2 g=p*90.;vec2 id=floor(g);float h=h21(id);vec2 o=fract(g)-.5-(vec2(h21(id+1.),h21(id+2.))-.5)*.6;\n c+=vec3(1.)*step(.975,h)*exp(-dot(o,o)*80.)*smoothstep(.45,.95,y)*(.6+.4*sin(T*1.5+h*40.));\n float morro=-.28+.07*sin(p.x*2.+1.)+.04*sin(p.x*5.3)+.03*fbm(vec2(p.x*3.,0.));\n c+=u_c3*exp(-pow((p.y-morro)*6.,2.))*.25*exp(-p.x*p.x*2.);\n float fw=fwidth(p.y);return mix(c,u_c0*.35,smoothstep(fw,-fw,p.y-morro));}\n"
+ },
+ {
+  "nome": "Vaga-lumes",
+  "familia": "Luz e vidro",
+  "descricao": "Pontinhos de luz verde-amarela flutuando e piscando devagar numa noite de mato.",
+  "ordem": 114,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#020805",
+    "#0b1f14",
+    "#d7ff6b",
+    "#fff3a0"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "vaga-lumes",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.15;vec3 c=mix(u_c0,u_c1,1.-uv.y);\n for(int i=0;i<40;i++){float fi=float(i);vec2 h=vec2(h21(vec2(fi,1.)),h21(vec2(fi,2.)));\n  vec2 o=(h-.5)*vec2(1.9,1.)+.08*vec2(sin(t*(1.+h.x)+fi),cos(t*(.8+h.y)+fi*1.7));\n  float pisca=pow(.5+.5*sin(T*(.8+h.x)+fi*3.),4.);float d=length(p-o);\n  c+=mix(u_c2,u_c3,h.y)*(exp(-d*d*9000.)*1.2+exp(-d*d*500.)*.35)*pisca;}\n return c;}\n"
+ },
+ {
+  "nome": "Óleo",
+  "familia": "Tecidos e líquidos",
+  "descricao": "Mancha de óleo sobre água escura, com o reflexo de arco-íris se mexendo devagar.",
+  "ordem": 115,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#0b0b0f",
+    "#2a1f4a",
+    "#1f4a4a",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "oleo",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.05;vec2 q=p*1.6;vec2 w=vec2(fbm(q+t),fbm(q-t+4.));float h=fbm(q*1.3+w*1.8);\n vec3 iri=.5+.5*cos(6.2832*(h*3.+t+vec3(0.,.33,.67)));\n vec3 c=mix(u_c0,iri*.8,.38*smoothstep(.3,.75,h));c=mix(c,mix(u_c1,u_c2,iri.r),.25);\n return c+u_c3*pow(smoothstep(.55,.8,h),3.)*.15;}\n"
+ },
+ {
+  "nome": "Campo magnético",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Linhas de força finas saindo de um polo e chegando no outro, correndo devagar como num ímã.",
+  "ordem": 116,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#05060c",
+    "#2a3a8a",
+    "#7fd0ff",
+    "#ffffff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "campo-magnetico",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*.2;vec2 a=vec2(.22+.03*sin(t),0.);vec2 nu=p-a,de=p+a;\n vec2 q=vec2(nu.x*de.x+nu.y*de.y,nu.y*de.x-nu.x*de.y);float th=atan(q.y,q.x);\n float s=th/6.2832*28.+t*.5;float w=min(fwidth(s),.3);float lin=1.-smoothstep(0.,w*1.3,.5-abs(fract(s)-.5));\n float fo=smoothstep(2.,10.,1./(length(nu)+.05)+1./(length(de)+.05));\n return u_c0+mix(u_c1,u_c2,fo)*lin*(.4+.3*fo)+u_c3*(exp(-dot(nu,nu)*900.)+exp(-dot(de,de)*900.));}\n"
+ },
+ {
+  "nome": "Ladrilho hidráulico",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Piso de ladrilho hidráulico brasileiro, com círculos, pétalas e cantos coloridos e a junta entre as peças.",
+  "ordem": 117,
+  "params": {
+   "grao": 0.01,
+   "cores": [
+    "#efe6d6",
+    "#2f5d62",
+    "#c9533b",
+    "#e8b04b"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "ladrilho-hidraulico",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){vec2 q=p*4.;vec2 f=fract(q)-.5;vec2 a=abs(f);float fw=fwidth(q.x)*1.2;vec3 c=u_c0;\n c=mix(c,u_c1,smoothstep(fw,-fw,abs(length(f)-.32)-.03));\n c=mix(c,u_c2,smoothstep(fw,-fw,length(vec2(a.x+a.y-.36,(a.x-a.y)*1.8))-.09));\n c=mix(c,u_c1,smoothstep(fw,-fw,length(a-.5)-.2));c=mix(c,u_c3,smoothstep(fw,-fw,length(a-.5)-.12));\n c=mix(c,u_c3,smoothstep(fw,-fw,length(f)-.08));c=mix(c,u_c2,smoothstep(fw,-fw,abs(a.x+a.y-.14)-.015));\n c=mix(c,c*.8,1.-smoothstep(0.,fw,.5-max(a.x,a.y)-.004));\n return c*(.96+.05*fbm(p*12.))*(.95+.08*smoothstep(-.5,.5,p.x+p.y+.2*sin(T*.05)));}\n"
+ },
+ {
+  "nome": "Cubos isométricos",
+  "familia": "Geométricos e técnicos",
+  "descricao": "Padrão de cubos empilhados em perspectiva isométrica, com as três faces em tons diferentes.",
+  "ordem": 118,
+  "params": {
+   "grao": 0.006,
+   "cores": [
+    "#1b1d24",
+    "#3d4f7a",
+    "#6e86c9",
+    "#e6ecff"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "cubos-isometricos",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec4 ci_hx(vec2 p){vec2 r=vec2(1.,1.7320508),h=r*.5;vec2 a=mod(p,r)-h,b=mod(p-h,r)-h;vec2 g=dot(a,a)<dot(b,b)?a:b;return vec4(g,p-g);}\nfloat ci_raio(vec2 g,float an){vec2 d=vec2(cos(an),sin(an));return dot(g,d)>0.?abs(g.x*d.y-g.y*d.x):9.;}\nvec3 fundo(vec2 uv,vec2 p){float t=T*.1;vec2 q=p*7.;vec4 H=ci_hx(q);vec2 g=H.xy;float a=atan(g.y,g.x);\n vec3 c=(a>.5236&&a<2.618)?u_c3:((a>=2.618||a<-1.5708)?u_c2:u_c1);\n c*=.9+.1*sin(t+H.z*.4+H.w*.3);\n float fw=fwidth(q.x);vec2 ag=abs(g);float borda=.5-max(dot(ag,vec2(.5,.8660254)),ag.x);\n float e=min(borda,min(ci_raio(g,.5236),min(ci_raio(g,2.618),ci_raio(g,-1.5708))));\n return mix(c,u_c0,1.-smoothstep(0.,fw*1.3+.008,e));}\n"
+ },
+ {
+  "nome": "Chuva",
+  "familia": "Luz e vidro",
+  "descricao": "Riscos de chuva caindo levemente inclinados em várias distâncias, sobre um céu escuro azulado.",
+  "ordem": 119,
+  "params": {
+   "grao": 0.012,
+   "cores": [
+    "#070b14",
+    "#1a2638",
+    "#8fb3d9",
+    "#dce9f7"
+   ],
+   "escala": 1,
+   "velocidade": 1
+  },
+  "slug": "chuva",
+  "modo": "tela",
+  "interativo": false,
+  "glsl": "vec3 fundo(vec2 uv,vec2 p){float t=T*1.2;vec3 c=mix(u_c0,u_c1,uv.y*.6);\n for(int k=0;k<3;k++){float fk=float(k);vec2 q=p+vec2(p.y*.12,0.);q*=vec2(40.+fk*30.,3.+fk*2.);q.y+=t*(2.+fk);\n  vec2 id=floor(q),f=fract(q);float h=h21(id+fk*13.);float xo=h21(id+5.)*.6+.2;\n  float go=smoothstep(fwidth(q.x)*1.2+.03,0.,abs(f.x-xo))*smoothstep(0.,.5,f.y)*smoothstep(1.,.6,f.y)*step(.7,h);\n  c+=mix(u_c2,u_c3,fk/2.)*go*(.25+.15*fk);}\n return c;}\n"
  }
 ]

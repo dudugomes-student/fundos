@@ -83,8 +83,3 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 - `estilos/gera.py`: gera `estilos/index.html` e o `.md` a partir de `dados.py`.
 - `estilos/contraste.py`: mede o contraste de cada texto dos estilos pelos pixels. Rode depois de mexer em `dados.py`; tem que dar 0 falhas.
 - `fundos/repo_lote.sh lote.json ordem "mensagem"`: põe um lote de fundos no catálogo, em `src/`, `capas/` e `tons.json`; `mksql.py` gera o INSERT do Supabase.
-- `montador/auditoria.py`: monta as plantas em código com várias marcas e fundos e confere contraste, textos que se batem, área de toque e erros.
-
-## Montador (`montador/`)
-
-Planta + estilo + fundo + cores da marca = tela pronta, com prévia no computador e no celular. "Copiar código" usa os arquivos da galeria; "Baixar página" leva tudo dentro de um arquivo só. `telas.js` guarda as plantas em código e `marcas.json` as marcas prontas.

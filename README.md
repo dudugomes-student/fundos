@@ -70,6 +70,10 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 - Degrau 2 (Safari, Firefox): WebGL sobre o que dá para ler atrás (fundos do `motor.js`, canvas, img e vídeo da mesma origem).
 - Degrau 3: desfoque, brilho e tom. Transparência reduzida: botão sólido.
 - Teste dos degraus: `?vidro=1`, `?vidro=2` ou `?vidro=3` no endereço.
+- Vidro 3: beirada nítida com contorno escuro fino, miolo difuso, espessura conforme o tamanho, sombra e tinta que reagem ao fundo, luz que nasce sob o dedo e chega aos vidros vizinhos, esticada de gel por molas.
+- `Vidro.mostrar(el)` e `Vidro.esconder(el)`: o vidro entra e sai pela lente (menus, painéis). O elemento começa com `hidden`; as duas devolvem uma promessa.
+- Não anime `opacity` nem `filter` no vidro ou em quem o contém: o navegador desliga a refração enquanto isso. Use as duas funções acima.
+- Peças com 120 px ou mais no menor lado guardam o tom em que nasceram e só reforçam a tinta.
 - `Vidro.ajustar({...})` muda os parâmetros; `Vidro.atualizar(el)` remonta um vidro que se mexe (arrastar, morph).
 
 ## Plantas e estilos

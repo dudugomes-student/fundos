@@ -35,6 +35,10 @@ section.bloco{padding:clamp(64px,8vw,120px) 0;border-top:1px solid rgba(255,255,
 .mesa .lente{position:absolute;left:12%;top:46%;width:240px;height:96px;border-radius:48px;cursor:grab}
 .gotas{position:absolute;left:52%;top:10%;width:300px;height:110px;border-radius:0;display:block}
 .gotas .gota{position:absolute;top:24px;width:62px;height:62px;border-radius:999px;cursor:grab;touch-action:none}
+.mesa .abre{position:absolute;right:28px;bottom:28px;height:52px;padding:0 24px;border-radius:999px;font:500 15px system-ui;cursor:pointer}
+.mesa .menu{position:absolute;right:28px;bottom:92px;width:250px;padding:10px;border-radius:30px;font:500 16px/1 system-ui}
+.menu button{display:block;width:100%;height:48px;padding:0 16px;border:0;border-radius:20px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.menu button:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
 .dica{margin-top:12px;font-size:14px;color:rgba(255,255,255,.6)}
 .ajustes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px 32px;margin-top:32px}
 .ajustes label{display:grid;gap:6px;font-size:14px;color:rgba(255,255,255,.8)}
@@ -68,12 +72,14 @@ pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:
 
 <section class="bloco" id="mesa"><div class="margem">
  <h2>Sobre qualquer coisa</h2>
- <p>Arraste a lente por cima do texto e da foto, e aproxime as duas gotas até elas se fundirem.</p>
+ <p>Arraste a lente por cima do texto e da foto, aproxime as duas gotas até elas se fundirem e abra o menu: a lente se forma no lugar.</p>
  <div class="mesa" id="mesa-area">
   <p class="txt">Escalas médicas sem caos. Cada plantão no seu lugar, com troca aprovada em minutos e o hospital sabendo quem está de turno agora. Nada de planilha nem ligação às três da manhã para descobrir quem cobre o pronto-socorro.</p>
   <img src="../capas/campo-de-flores.webp" alt="Campo de flores cor-de-rosa">
   <div class="vidro lente" id="lente" aria-hidden="true"></div>
   <div class="vidro-grupo gotas" id="gotas" data-vd-uniao="48" aria-hidden="true"><span class="vidro gota" style="left:30px"></span><span class="vidro gota" style="left:206px"></span></div>
+  <div class="vidro menu" id="menu" hidden><button type="button">Trocar plantão</button><button type="button">Ver a escala</button><button type="button">Avisar a equipe</button></div>
+  <button class="vidro abre" type="button" id="abre" aria-expanded="false" aria-controls="menu">Abrir menu</button>
  </div>
  <p class="dica" id="dica-degrau"></p>
 </div></section>
@@ -121,8 +127,14 @@ function arrasta(el,area,cb){let ox=0,oy=0,ativo=false;
 const mesa=document.getElementById("mesa-area"),lente=document.getElementById("lente"),gotas=document.getElementById("gotas");
 arrasta(lente,mesa,()=>Vidro.atualizar(lente));
 gotas.querySelectorAll(".gota").forEach(g=>arrasta(g,gotas,()=>Vidro.atualizar(gotas)));
+/* menu: entra e sai pela lente */
+const menu=document.getElementById("menu"),abre=document.getElementById("abre");
+const alterna=v=>{abre.setAttribute("aria-expanded",v);abre.textContent=v?"Fechar menu":"Abrir menu";v?Vidro.mostrar(menu):Vidro.esconder(menu)};
+abre.onclick=()=>alterna(abre.getAttribute("aria-expanded")!=="true");
+menu.onclick=e=>{if(e.target.closest("button")){alterna(false);abre.focus()}};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&abre.getAttribute("aria-expanded")==="true"){alterna(false);abre.focus()}});
 /* ajustes */
-const C=[["ior","Índice de refração",1.1,2.2,.01],["espessura","Espessura",.2,2.5,.05],["bisel","Largura do bisel",.2,1,.02],["croma","Dispersão de cor",0,.25,.01],["desfoque","Desfoque",0,10,.1],["saturacao","Saturação",.6,2.4,.05],["brilho","Brilho da beirada",0,2,.05]];
+const C=[["ior","Índice de refração",1.1,2.2,.01],["espessura","Espessura",.2,2.5,.05],["bisel","Largura do bisel",.2,1,.02],["croma","Dispersão de cor",0,.25,.01],["desfoque","Desfoque do miolo",0,20,.1],["saturacao","Saturação",.6,2.4,.05],["brilho","Brilho da beirada",0,2,.05],["contorno","Contorno escuro",0,.8,.02]];
 const val={...Vidro.PADRAO},box=document.getElementById("controles");
 for(const[k,n,a,b,s]of C){const l=document.createElement("label");l.innerHTML=`<span>${n} <output id="o-${k}">${val[k]}</output></span><input type="range" min="${a}" max="${b}" step="${s}" value="${val[k]}" id="r-${k}">`;box.appendChild(l);
   l.querySelector("input").addEventListener("input",e=>{val[k]=+e.target.value;document.getElementById("o-"+k).textContent=val[k];Vidro.ajustar({[k]:val[k]});previa()})}

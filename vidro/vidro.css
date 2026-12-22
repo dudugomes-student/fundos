@@ -1,56 +1,66 @@
-/* Vidro 2 — aparência. A óptica (refração, dispersão, brilho, forma) vem do vidro.js.
+/* Vidro 3 — aparência. A óptica (refração, dispersão, brilho, forma) vem do vidro.js.
    Sem borda nenhuma: a forma aparece pela luz e pela refração.
    .vidro            vidro claro (ação secundária, pílula da barra, filtros)
    .vidro.forte      vidro tingido de branco, texto escuro (ação principal)
    .vidro-grupo      os .vidro de dentro se fundem numa forma só, como gotas
    Estrutura criada pelo script dentro de cada vidro:
    .vd-camada  maior que o elemento (margem --vd-m), recortada na forma: é ela que refrata
+               ::before é a tinta, ::after é a luz do toque
    .vd-tela    (degrau 2) o vidro desenhado em WebGL
    .vd-sombra  (grupo) sombra da forma unida                                                  */
 .vidro,.vidro-grupo{
   --vd-tinta:rgba(255,255,255,.06);
   --vd-texto:#fff;
-  --vd-sombra:0 10px 30px -10px rgba(0,0,0,.5),0 2px 6px -2px rgba(0,0,0,.25);
+  /* --vd-s: força da sombra conforme o fundo · --vd-e: profundidade conforme o tamanho · --vd-p: presença na entrada */
+  --vd-sombra:0 calc(10px*var(--vd-e,1)) calc(30px*var(--vd-e,1)) -10px rgba(0,0,0,calc(.46*var(--vd-s,1)*var(--vd-p,1))),0 2px 6px -2px rgba(0,0,0,calc(.24*var(--vd-s,1)*var(--vd-p,1)));
   position:relative;isolation:isolate;border:0;color:var(--vd-texto);background:transparent;
   box-shadow:var(--vd-sombra);
   transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,color .3s;
-  -webkit-tap-highlight-color:transparent;
+  -webkit-tap-highlight-color:transparent;-webkit-user-drag:none;
 }
+.vidro[hidden],.vidro-grupo[hidden]{display:none!important}
 /* antes do script rodar (ou sem script): vidro simples */
-.vidro:not(.vd-vivo),.vidro-grupo:not(.vd-vivo){background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+.vidro:not(.vd-vivo),.vidro-grupo:not(.vd-vivo){background:rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}
 .vidro.forte:not(.vd-vivo){background:rgba(255,255,255,.9);color:#0a0a10}
 
 /* a camada e o brilho passam da caixa (margem); overflow: clip com margem deixa pintar sem criar rolagem lateral na página */
 .vd-vivo{overflow:clip;overflow-clip-margin:calc(var(--vd-m,0px) + 30px)}
-.vd-camada{position:absolute;inset:calc(-1 * var(--vd-m,0px));z-index:-1;pointer-events:none;background:var(--vd-tinta);transition:background .35s;
+.vd-camada{position:absolute;inset:calc(-1 * var(--vd-m,0px));z-index:-1;pointer-events:none;
   -webkit-mask:var(--vd-mascara) 0 0/100% 100% no-repeat;mask:var(--vd-mascara) 0 0/100% 100% no-repeat;
-  -webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}           /* degrau 3 */
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}           /* degrau 3 */
+.vd-camada::before{content:"";position:absolute;inset:0;background:var(--vd-tinta);opacity:var(--vd-p,1);transition:background .35s}
+.vd-camada::after{content:"";position:absolute;inset:0;opacity:var(--vd-g,0);
+  background:radial-gradient(circle var(--vd-r,1px) at var(--vd-x,50%) var(--vd-y,50%),rgba(255,255,255,.5),rgba(255,255,255,.2) 45%,transparent)}
 html[data-vidro="1"] .vd-camada{-webkit-backdrop-filter:var(--vd-filtro);backdrop-filter:var(--vd-filtro)} /* degrau 1: refração de tudo */
 html[data-vidro="2"] .vd-gl > .vd-camada{-webkit-backdrop-filter:none;backdrop-filter:none}               /* degrau 2: o canvas faz */
 .vd-tela{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:-2}
 /* brilho: reflexo de Fresnel na beirada, desenhado para a forma exata */
 .vd-vivo::after{content:"";position:absolute;inset:calc(-1 * var(--vd-m,0px));pointer-events:none;z-index:1;
-  background:var(--vd-brilho,none) 0 0/100% 100% no-repeat}
+  background:var(--vd-brilho,none) 0 0/100% 100% no-repeat;opacity:var(--vd-p,1)}
+/* entrada: o texto aparece quando a lente já se formou (nada de opacity no próprio vidro: isso apagaria a refração) */
+.vd-surge{transition:none;color:color-mix(in srgb,var(--vd-texto) calc((var(--vd-p,1) - .45)*182%),transparent)}
+.vd-surge > :not(.vd-camada,.vd-tela,.vd-sombra){opacity:clamp(0,(var(--vd-p,1) - .45)*1.82,1)}
 /* grupo */
 .vidro-grupo{display:inline-flex;box-shadow:none}
 .vidro-grupo.vd-vivo{overflow:visible}   /* no grupo o overflow: clip estraga a máscara da camada no Chrome; a sombra do grupo fica a 30 px */
-.vd-sombra{position:absolute;inset:calc(-30px - var(--vd-m,0px));z-index:-3;pointer-events:none;background:var(--vd-sombra-img) center/100% 100% no-repeat}
+.vd-sombra{position:absolute;inset:calc(-30px - var(--vd-m,0px));z-index:-3;pointer-events:none;opacity:calc(.8*var(--vd-s,1)*var(--vd-p,1));background:var(--vd-sombra-img) center/100% 100% no-repeat}
 .vidro-grupo > .vidro{background:none;box-shadow:none;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
 /* tom adaptativo: sobre fundo claro o vidro clareia e o texto escurece */
-.vidro[data-tom="claro"],.vidro-grupo[data-tom="claro"]{--vd-tinta:rgba(255,255,255,.3);--vd-texto:#0b0b12;--vd-sombra:0 10px 30px -12px rgba(20,20,40,.32),0 1px 3px rgba(20,20,40,.12)}
-.vidro[data-tom="escuro"],.vidro-grupo[data-tom="escuro"]{--vd-tinta:rgba(6,5,14,.3)}   /* escurece o que passa atrás: texto branco legível em qualquer ponto */
+.vidro[data-tom="claro"],.vidro-grupo[data-tom="claro"]{--vd-tinta:rgba(255,255,255,var(--vd-a,.34));--vd-texto:#0b0b12;
+  --vd-sombra:0 calc(10px*var(--vd-e,1)) calc(30px*var(--vd-e,1)) -12px rgba(20,20,40,calc(.36*var(--vd-s,1)*var(--vd-p,1))),0 1px 3px rgba(20,20,40,calc(.14*var(--vd-s,1)*var(--vd-p,1)))}
+.vidro[data-tom="escuro"],.vidro-grupo[data-tom="escuro"]{--vd-tinta:rgba(6,5,14,var(--vd-a,.3))}   /* escurece o que passa atrás: texto branco legível em qualquer ponto */
 /* principal: vidro tingido de branco */
 .vidro.forte,.vidro.forte[data-tom]{--vd-tinta:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.76));--vd-texto:#0a0a10}
 /* estados */
 .vidro:hover{--vd-tinta:rgba(255,255,255,.12)}
-.vidro[data-tom="escuro"]:hover{--vd-tinta:rgba(6,5,14,.18)}
-.vidro[data-tom="claro"]:hover{--vd-tinta:rgba(255,255,255,.44)}
+.vidro[data-tom="escuro"]:hover{--vd-tinta:rgba(6,5,14,calc(var(--vd-a,.3) - .07))}
+.vidro[data-tom="claro"]:hover{--vd-tinta:rgba(255,255,255,calc(var(--vd-a,.34) + .12))}
 .vidro.forte:hover{--vd-tinta:linear-gradient(180deg,#fff,rgba(255,255,255,.86))}
-.vidro.vd-aperto,.vidro-grupo > .vidro.vd-aperto{transform:scale(1.04)}
+/* pressionar e arrastar: o script estica a peça com scale/translate (molas), sem mexer no transform da página */
 .vidro:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 /* reservas */
 @media (prefers-reduced-transparency:reduce){
   .vidro,.vidro-grupo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#1d1b29!important;--vd-texto:#fff}
   .vidro.forte{background:#fff!important;--vd-texto:#0a0a10}
 }
-@media (prefers-reduced-motion:reduce){.vidro,.vidro-grupo{transition:none}.vidro.vd-aperto{transform:none}}
+@media (prefers-reduced-motion:reduce){.vidro,.vidro-grupo{transition:none}}

@@ -107,7 +107,7 @@ pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:
 <script src="../motor.js"></script>
 <script>
 fetch("../catalogo.json").then(r=>r.json()).then(c=>{const f=c.find(x=>x.slug==="seda");
-  Fundos.montar(document.getElementById("seda"),f,null,{fps:30,cursor:document.querySelector(".palco")});
+  Fundos.montar(document.getElementById("seda"),f,null,{fps:30});
   if(Fundos.erro)document.documentElement.classList.add("sem-webgl")});
 </script>
 <script src="vidro.js"></script>

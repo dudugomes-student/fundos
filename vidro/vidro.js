@@ -8,7 +8,7 @@
    - a luz atravessa de cima para baixo e entorta pela lei de Snell (índice 1,5) na superfície inclinada;
      o desvio vezes a altura do vidro naquele ponto dá o deslocamento do que aparece atrás;
    - cada cor entorta um pouco diferente (dispersão), o que dá a franja de prisma na beirada;
-   - brilho: reflexo de Fresnel na beirada, mais forte do lado da luz, com a luz seguindo o cursor;
+   - brilho: reflexo de Fresnel na beirada, mais forte do lado da luz. A luz fica parada: não persegue o cursor;
    - contorno: logo depois do brilho a beirada escurece (é o que separa o vidro do fundo);
    - difusão: a beirada é nítida e o miolo é bem mais desfocado, para o texto ler sobre qualquer coisa;
    - espessura: peça grande age como vidro grosso (mais lente, mais difusão, sombra mais funda);
@@ -25,13 +25,12 @@
 (function(){
 "use strict";
 const V=window.Vidro=window.Vidro||{};
-V.versao="3.0";
+V.versao="3.1";
 const PADRAO={ior:1.5,espessura:1,bisel:.62,croma:.07,desfoque:2.4,saturacao:1.45,brilho:1.1,contorno:.34,luz:-128};
 const opcoes=el=>{const o={...PADRAO,...(V.opcoes||{})};const d=el.dataset;
   for(const k of Object.keys(PADRAO))if(d["vd"+k[0].toUpperCase()+k.slice(1)]!=null)o[k]=parseFloat(d["vd"+k[0].toUpperCase()+k.slice(1)]);return o};
 const semTransp=matchMedia("(prefers-reduced-transparency: reduce)");
 const calmo=matchMedia("(prefers-reduced-motion: reduce)");
-const fino=matchMedia("(pointer: fine)");
 
 const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 const NITIDO=.28;   /* desfoque da beirada em relação ao do miolo */
@@ -317,10 +316,7 @@ class Vidro{
     const a=(novo==="escuro"?.26+.4*L:.3+.5*lim(1-L/.6,0,1)).toFixed(2);if(a!==this._a){this._a=a;st.setProperty("--vd-a",a)}}
   eventos(){const el=this.el;
     el.addEventListener("pointerdown",e=>{if(e.button)return;acende(e,this);if(calmo.matches)return;
-      const r=el.getBoundingClientRect();this.aperto={dx:e.clientX-r.left+this.tx.x,dy:e.clientY-r.top+this.ty.x,x:e.clientX,y:e.clientY};this.alvoForca=this.maxForca-.05;el.classList.add("vd-aperto");anima()});
-    el.addEventListener("pointermove",e=>{if(!fino.matches&&e.pointerType!=="touch")return;const r=el.getBoundingClientRect();
-      this.alvoLuz=Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;anima()});
-    el.addEventListener("pointerleave",()=>{this.alvoLuz=this.o.luz;anima()})}
+      const r=el.getBoundingClientRect();this.aperto={dx:e.clientX-r.left+this.tx.x,dy:e.clientY-r.top+this.ty.x,x:e.clientX,y:e.clientY};this.alvoForca=this.maxForca-.05;el.classList.add("vd-aperto");anima()});}
   solta(){if(!this.aperto)return;this.aperto=null;this.alvoForca=1;this.el.classList.remove("vd-aperto");anima()}
   /* o vidro está sendo arrastado pela página: a velocidade dele estica o gel */
   velocidade(){if(calmo.matches)return;const r=this.el.getBoundingClientRect(),t=performance.now(),x=r.left+r.width/2-this.tx.x,y=r.top+r.height/2-this.ty.x;

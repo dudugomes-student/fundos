@@ -65,7 +65,7 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 `vidro/` traz o vidro líquido para botões e controles (sem borda), com a galeria em `vidro/index.html`.
 
 - Uso: `vidro/vidro.css` + `vidro/vidro.js`, e as classes `.vidro`, `.vidro.forte` e `.vidro-grupo` (formas que se fundem).
-- Óptica: perfil de bisel convexo, refração pela lei de Snell (índice 1,5), dispersão por cor e reflexo de Fresnel com a luz seguindo o cursor. Os mesmos parâmetros valem nos dois motores.
+- Óptica: perfil de bisel convexo, refração pela lei de Snell (índice 1,5), dispersão por cor e reflexo de Fresnel com a luz parada (não segue o cursor). Os mesmos parâmetros valem nos dois motores.
 - Degrau 1 (Chrome, Edge, Android): `backdrop-filter` com filtro SVG gerado para a forma, refratando qualquer conteúdo.
 - Degrau 2 (Safari, Firefox): WebGL sobre o que dá para ler atrás (fundos do `motor.js`, canvas, img e vídeo da mesma origem).
 - Degrau 3: desfoque, brilho e tom. Transparência reduzida: botão sólido.

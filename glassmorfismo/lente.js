@@ -90,6 +90,7 @@ function montar(cv,fonte,op={}){
   zona.addEventListener("pointerdown",e=>{if(e.pointerType==="touch"){P.x=M(e.clientX);P.y=M(e.clientY)}cur.x=e.clientX;cur.y=e.clientY;cur.t=performance.now();cur.dentro=true},{passive:true});
   zona.addEventListener("pointerleave",()=>cur.dentro=false);addEventListener("pointerup",e=>{if(e.pointerType==="touch")cur.dentro=false});
   function fonteNova(f){fonte=f;viva=f instanceof HTMLVideoElement||f instanceof HTMLCanvasElement;sujo=true}
+  fonteNova(fonte);   /* fundo animado: relê a cada quadro */
   const lado=()=>[fonte.videoWidth||fonte.naturalWidth||fonte.width,fonte.videoHeight||fonte.naturalHeight||fonte.height];
   function sobe(){const[a]=lado();if(!a)return false;gl.bindTexture(gl.TEXTURE_2D,tf);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,fonte);gl.generateMipmap(gl.TEXTURE_2D);return true}
   const quad=(u,x0,y0,x1,y1)=>{gl.uniform4f(u,x0,y0,x1,y1);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)};

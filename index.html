@@ -195,7 +195,7 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
 
 <script src="config.js"></script>
 <script src="motor.js?v=5"></script>
-<script src="glassmorfismo/lente.js?v=1"></script>
+<script src="glassmorfismo/lente.js?v=2"></script>
 <script>
 (async function(){
 "use strict";
@@ -296,7 +296,7 @@ addEventListener("keydown",e=>{if(!palco.classList.contains("aberto"))return;
 /* 5. exportar */
 const def=()=>({slug:cat[atual].slug,modo:cat[atual].modo||"tela",interativo:!!cat[atual].interativo,glsl:cat[atual].glsl,params:aj});
 async function trecho(){const m=await motorTxt,d=def(),id="fundo-"+d.slug;let v1="",v2="";
- if(modoVidro){const[css,js]=await Promise.all(["css","js"].map(x=>fetch("glassmorfismo/lente."+x+"?v=1").then(r=>r.text())));
+ if(modoVidro){const[css,js]=await Promise.all(["css","js"].map(x=>fetch("glassmorfismo/lente."+x+"?v=2").then(r=>r.text())));
   v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>
 <a class="${modoVidro} botao-vidro" href="#">Como funciona</a>
 <style>

@@ -62,6 +62,12 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 
 ## Vidro
 
+`glassmorfismo/` traz o glassmorfismo real: vidro sem borda desenhado no mesmo shader do fundo, que dobra a imagem e reage à luz do cursor.
+
+- Uso: `glassmorfismo/lente.css` + `glassmorfismo/lente.js`, um `<canvas data-lente>` logo depois da fonte (`<canvas>`, `<img>` ou `<video>` do mesmo site) e as classes `.lente` ou `.lente.fosca`. `data-solta` deixa arrastar.
+- Na galeria, "Glassmorfismo real por cima" põe o vidro sobre qualquer fundo e o inclui no código copiado. `.../#seda+vidro` abre direto assim.
+- Sobre texto comum da página, use o `vidro/` abaixo. Até umas 6 lentes por tela.
+
 `vidro/` traz o vidro líquido para botões e controles (sem borda), com a galeria em `vidro/index.html`.
 
 - Uso: `vidro/vidro.css` + `vidro/vidro.js`, e as classes `.vidro`, `.vidro.forte` e `.vidro-grupo` (formas que se fundem).

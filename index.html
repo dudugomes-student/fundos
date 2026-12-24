@@ -116,15 +116,23 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
  .amostra strong{font-size:clamp(32px,9vw,48px)}.amostra span{font-size:16px}.amostra i{display:none}
 }
 @media (prefers-reduced-motion:reduce){.grade li{transform:none;transition:opacity .3s}.tela,.palco{transition:none}}
+.vista #vidro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pecas-vidro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,40px);pointer-events:none}
+.pecas-vidro[hidden],.vista #vidro[hidden]{display:none}
+.pecas-vidro .lente{pointer-events:auto;font:600 17px/1 "DM Sans",system-ui,sans-serif}
+.pecas-vidro .redonda{width:clamp(130px,min(22vw,32vh),260px);aspect-ratio:1;border-radius:50%}
+.pecas-vidro .botao{height:60px;padding:0 32px;border-radius:30px}
+.pecas-vidro .lente.escuro{color:#14161b;text-shadow:0 0 10px rgb(255 255 255/.7)}
 .link-vidro{margin-top:10px}.link-vidro a{color:inherit;text-underline-offset:3px}
 </style>
+<link rel="stylesheet" href="glassmorfismo/lente.css?v=1">
 </head>
 <body>
 <header>
  <div>
   <h1>Fundos</h1>
   <p>Fundos animados feitos aqui, para usar nos sites das nossas empresas. Os manipuláveis respondem ao cursor e ao toque. Abra um fundo para ajustar as cores e copiar o código.</p>
-  <p class="link-vidro"><a href="plantas/">Plantas de composição →</a> · <a href="estilos/">Estilos →</a> · <a href="vidro/">Vidro líquido →</a></p>
+  <p class="link-vidro"><a href="plantas/">Plantas de composição →</a> · <a href="estilos/">Estilos →</a> · <a href="glassmorfismo/">Glassmorfismo real →</a> · <a href="vidro/">Vidro líquido →</a></p>
  </div>
  <p class="conta" id="conta" aria-live="polite" style="visibility:hidden"><b id="n"></b>fundos</p>
 </header>
@@ -151,6 +159,8 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
  <div class="vista" id="vista">
   <canvas id="grande" aria-hidden="true"></canvas>
   <div class="amostra claro" id="amostra" hidden><strong>Escalas médicas sem caos</strong><span>Texto de teste para conferir se o fundo deixa ler o que vai por cima.</span><i>Como funciona</i></div>
+  <canvas id="vidro" aria-hidden="true" hidden></canvas>
+  <div class="pecas-vidro" id="pecas-vidro" hidden><button class="lente redonda" data-solta aria-label="Lente de vidro. Arraste ou use as setas.">Arraste</button><button class="lente botao" data-solta aria-label="Botão de vidro. Arraste ou use as setas.">Como funciona</button></div>
  </div>
  <div class="painel">
   <div class="topo">
@@ -170,6 +180,9 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
   <fieldset><legend>Texto de teste por cima</legend>
    <div class="opcoes" id="texto"><button data-v="" aria-pressed="true">Sem texto</button><button data-v="claro" aria-pressed="false">Texto claro</button><button data-v="escuro" aria-pressed="false">Texto escuro</button></div>
   </fieldset>
+  <fieldset><legend>Glassmorfismo real por cima</legend>
+   <div class="opcoes" id="ops-vidro"><button data-v="" aria-pressed="true">Sem vidro</button><button data-v="lente" aria-pressed="false">Transparente</button><button data-v="lente fosca" aria-pressed="false">Fosco</button></div>
+  </fieldset>
   <div class="acoes">
    <button class="btn prin" id="copiar">Copiar código</button>
    <button class="btn" id="baixar">Baixar página de exemplo</button>
@@ -182,6 +195,7 @@ legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
 
 <script src="config.js"></script>
 <script src="motor.js?v=5"></script>
+<script src="glassmorfismo/lente.js?v=1"></script>
 <script>
 (async function(){
 "use strict";
@@ -241,9 +255,9 @@ const ajustesDe=i=>JSON.parse(JSON.stringify(cat[i].params));
 function abre(i,de){atual=i;volta=de||volta;aj=ajustesDe(i);
  mini.forEach(m=>m.pausar(true));
  if(!grande)grande=Fundos.montar($("#grande"),cat[i],aj,{fps:30,cursor:$("#vista"),capa:capa(cat[i])});else grande.trocar(cat[i],aj,capa(cat[i]));
- grande.pausar(false);preenche();palco.classList.add("aberto");document.body.style.overflow="hidden";
+ grande.pausar(false);preenche();palco.classList.add("aberto");poeVidro(modoVidro);document.body.style.overflow="hidden";
  history.replaceState(null,"","#"+cat[i].slug);$("#fecha").focus()}
-function fecha(){palco.classList.remove("aberto");document.body.style.overflow="";if(grande)grande.pausar(true);mini.forEach(m=>m.pausar(false));
+function fecha(){palco.classList.remove("aberto");document.body.style.overflow="";if(grande)grande.pausar(true);if(vidro)vidro.pausar(true);clearInterval(relTom);mini.forEach(m=>m.pausar(false));
  history.replaceState(null,"",location.pathname+location.search);if(volta)volta.focus()}
 function preenche(){const f=cat[atual];$("#p-nome").textContent=f.nome;$("#p-fam").textContent=f.familia;$("#p-desc").textContent=f.descricao;$("#p-fam").textContent=(f.interativo?"Manipulável · ":"")+f.familia;$("#p-mexa").hidden=!f.interativo;
  $("#cores").innerHTML=aj.cores.map((c,i)=>`<label class="cor"><input type="color" value="${c}" data-i="${i}" aria-label="Cor ${i+1}"><span>${c.toUpperCase()}</span></label>`).join("");
@@ -254,6 +268,21 @@ for(const[k,id,d]of[["velocidade","vel",2],["grao","grao",3],["escala","esc",2]]
  $("#r-"+id).oninput=e=>{aj[k]=+e.target.value;$("#o-"+id).textContent=aj[k].toFixed(d);grande.ajustar({[k]:aj[k]})};
 $("#texto").onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("#texto").children)x.setAttribute("aria-pressed",x===b);
  const a=$("#amostra");a.hidden=!b.dataset.v;if(b.dataset.v)a.className="amostra "+b.dataset.v};
+/* vidro de verdade por cima do fundo aberto: refrata o próprio canvas do fundo */
+let vidro=null,modoVidro="",relTom=0;
+/* cor do texto de cada peça: mede a luz do fundo bem atrás dela, com folga para não piscar */
+const am=document.createElement("canvas").getContext("2d",{willReadFrequently:true});am.canvas.width=am.canvas.height=8;
+function tomPecas(){const g=$("#grande"),r=g.getBoundingClientRect();if(!r.width)return;
+ for(const b of $("#pecas-vidro").children){const q=b.getBoundingClientRect(),k=g.width/r.width,h=q.height*.5;
+  try{am.drawImage(g,(q.left-r.left+q.width*.15)*k,(q.top-r.top+h*.5)*k,q.width*.7*k,h*k,0,0,8,8);const d=am.getImageData(0,0,8,8).data;let l=0;for(let i=0;i<256;i+=4)l+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/16320;
+   b.classList.toggle("escuro",l>(b.classList.contains("escuro")?.56:.64))}catch(e){}}}
+function poeVidro(v){modoVidro=v;for(const x of $("#ops-vidro").children)x.setAttribute("aria-pressed",x.dataset.v===v);
+ $("#vidro").hidden=$("#pecas-vidro").hidden=!v;
+ for(const b of $("#pecas-vidro").children)b.classList.toggle("fosca",v.includes("fosca"));
+ if(v&&!vidro&&window.Lente)vidro=Lente.montar($("#vidro"),$("#grande"),{zona:$("#vista")});
+ clearInterval(relTom);if(v&&palco.classList.contains("aberto")){setTimeout(tomPecas,350);relTom=setInterval(tomPecas,600)}
+ if(vidro)vidro.pausar(!v||!palco.classList.contains("aberto"))}
+$("#ops-vidro").onclick=e=>{const b=e.target.closest("button");if(b)poeVidro(b.dataset.v)};
 $("#fecha").onclick=fecha;
 $("#ant").onclick=()=>abre((atual-1+cat.length)%cat.length);
 $("#prox").onclick=()=>abre((atual+1)%cat.length);
@@ -266,14 +295,24 @@ addEventListener("keydown",e=>{if(!palco.classList.contains("aberto"))return;
 
 /* 5. exportar */
 const def=()=>({slug:cat[atual].slug,modo:cat[atual].modo||"tela",interativo:!!cat[atual].interativo,glsl:cat[atual].glsl,params:aj});
-async function trecho(){const m=await motorTxt,d=def(),id="fundo-"+d.slug;
- return `<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>
+async function trecho(){const m=await motorTxt,d=def(),id="fundo-"+d.slug;let v1="",v2="";
+ if(modoVidro){const[css,js]=await Promise.all(["css","js"].map(x=>fetch("glassmorfismo/lente."+x+"?v=1").then(r=>r.text())));
+  v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>
+<a class="${modoVidro} botao-vidro" href="#">Como funciona</a>
+<style>
+${css}.botao-vidro{height:60px;padding:0 32px;margin:40px;border-radius:30px;font:600 17px system-ui,sans-serif${tomDe(cat[atual])==="claro"?";color:#14161b;text-shadow:0 0 10px rgb(255 255 255/.7)":""}}
+</style>
+`;v2=`
 <script>
+${js.trim()}
+<\/script>`}
+ return `<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>
+${v1}<script>
 ${m.trim()}
 <\/script>
 <script>
 Fundos.montar(document.getElementById("${id}"),${JSON.stringify(d)},null,{fps:30,cursor:document.body,capa:${JSON.stringify(new URL(capa(cat[atual]),location.href).href)}});
-<\/script>`}
+<\/script>${v2}`}
 function avisa(t){$("#aviso").textContent=t}
 async function copia(txt,ok){try{await navigator.clipboard.writeText(txt);avisa(ok)}catch(e){avisa("Não deu para copiar aqui. Use Baixar página de exemplo.")}}
 $("#copiar").onclick=async()=>copia(await trecho(),"Código copiado. Cole antes do fim do <body> do site.");
@@ -283,7 +322,7 @@ $("#baixar").onclick=async()=>{const t=await trecho(),f=cat[atual];
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="fundo-"+f.slug+".html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);avisa("Página baixada.")};
 
 /* abrir direto por endereço: .../#vidro-liquido */
-const h=location.hash.slice(1),k=cat.findIndex(f=>f.slug===h);if(k>=0)abre(k);
+const[h,hv]=location.hash.slice(1).split("+"),k=cat.findIndex(f=>f.slug===h);if(k>=0){if(hv==="vidro")modoVidro="lente";abre(k)}
 window.__pronto=1;
 })();
 </script>

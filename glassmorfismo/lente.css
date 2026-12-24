@@ -1,0 +1,9 @@
+/* Lente de vidro — só o elemento por cima. O vidro em si é desenhado pelo lente.js no canvas[data-lente]. Sem borda. */
+.lente{position:relative;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#fff;text-decoration:none;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 10px rgb(8 20 24/.45),0 0 2px rgb(8 20 24/.3)}
+.lente svg{filter:drop-shadow(0 1px 8px rgb(8 20 24/.35))}
+.lente[data-solta]{touch-action:none;cursor:grab}
+.lente:focus-visible{outline:3px solid #fff;outline-offset:5px}
+canvas[data-lente]{display:block;pointer-events:none}
+.sem-lente canvas[data-lente]{display:none}
+.sem-lente .lente{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);background:rgb(20 30 34/.28)}
+.sem-lente .lente.fosca{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glassmorfismo real · Fundos</title>
+<meta name="description" content="Vidro sem borda para sites: dobra a imagem que está atrás e reage à luz do cursor.">
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:"DM Sans";src:url(../dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font-family:"DM Sans Variable","DM Sans",system-ui,sans-serif;background:#6f94ad;color:#fff;-webkit-font-smoothing:antialiased;overflow:hidden}
+.cena{position:relative;height:100svh;min-height:560px;overflow:hidden}
+#tela,#seda{position:absolute;inset:0;width:100%;height:100%;display:block}#seda{visibility:hidden}
+.lente{position:relative;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:#fff;font:600 17px/1 "DM Sans Variable","DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;text-shadow:0 1px 10px rgba(8,30,20,.42),0 0 2px rgba(8,30,20,.25)}
+.lente:focus-visible{outline:3px solid #fff;outline-offset:6px}
+.lente[data-solta]{touch-action:none;cursor:grab}.lente[data-solta]:active{cursor:grabbing}
+.duas{position:absolute;left:0;right:0;top:43%;transform:translateY(-50%);display:flex;justify-content:center;gap:clamp(28px,5vw,72px)}
+.bola{width:var(--b);height:var(--b);border-radius:50%;flex-direction:column;gap:calc(var(--b)*.07);font-size:calc(var(--b)*.105);font-weight:550;--b:clamp(150px,min(24vw,40svh),300px)}
+.bola svg{width:calc(var(--b)*.32);height:auto;fill:#fff;filter:drop-shadow(0 2px 10px rgba(8,30,20,.25))}
+.acoes{position:absolute;left:0;right:0;bottom:clamp(104px,16svh,150px);display:flex;justify-content:center;gap:16px}
+.pilula{height:64px;padding:0 34px;border-radius:32px}
+.fundos{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:6px}
+.fundos button{height:44px;padding:0 16px;border:0;border-radius:22px;background:rgb(10 24 22/.0);color:#fff;font:500 15px "DM Sans Variable","DM Sans",system-ui,sans-serif;cursor:pointer;text-shadow:0 1px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5)}
+.fundos button[aria-pressed=true]{background:rgb(10 24 22/.55);text-shadow:none}.fundos button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sem-lente .cena{background:url(paisagem.webp) center/cover}.sem-lente #tela{display:none}.sem-lente .lente{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:rgb(255 255 255/.14)}.sem-lente .fosca{-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+@media(max-width:560px){.duas{gap:18px}.acoes{gap:10px}.pilula{height:58px;padding:0 24px;font-size:16px}}
+.topo{position:absolute;inset:20px max(16px,3vw) auto;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:9}
+.topo a,.topo h1,.topo button{display:flex;align-items:center;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:rgb(10 24 22/.62);color:#fff;font:500 15px "DM Sans",system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.topo button{cursor:pointer}.topo a:focus-visible,.topo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:560px){.topo h1{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}.fundos{gap:2px}.fundos button,.fundos a{padding:0 9px!important;font-size:13.5px!important;white-space:nowrap}}
+.fundos a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;font:500 15px "DM Sans",system-ui,sans-serif;text-underline-offset:4px;text-shadow:0 1px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5)}
+</style></head><body>
+<main class="cena" id="cena">
+ <div class="topo"><a href="../">← Fundos</a><h1>Glassmorfismo real</h1><button id="copia">Copiar código</button></div>
+ <canvas id="seda" aria-hidden="true"></canvas><canvas id="tela" aria-hidden="true"></canvas>
+ <div class="duas">
+  <button class="lente bola" data-solta><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22.3 3.7a2.6 2.6 0 0 1 3.4 0l17 14.6A4 4 0 0 1 44 21.300V42a3 3 0 0 1-3 3H32a2 2 0 0 1-2-2V31a1.500 1.500 0 0 0-1.500-1.500h-9A1.500 1.500 0 0 0 18 31v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V21.300a4 4 0 0 1 1.300-3z"/></svg>Início</button>
+  <button class="lente bola fosca" data-solta><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22.3 3.7a2.6 2.6 0 0 1 3.4 0l17 14.6A4 4 0 0 1 44 21.300V42a3 3 0 0 1-3 3H32a2 2 0 0 1-2-2V31a1.500 1.500 0 0 0-1.500-1.500h-9A1.500 1.500 0 0 0 18 31v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V21.300a4 4 0 0 1 1.300-3z"/></svg>Início</button>
+ </div>
+ <div class="acoes"><button class="lente pilula">Ver como funciona</button><button class="lente pilula fosca">Começar</button></div>
+ <div class="fundos" role="group" aria-label="Fundo"><button data-f="pais" aria-pressed="true">Paisagem</button><button data-f="seda" aria-pressed="false">Seda</button><button data-f="foto" aria-pressed="false">Usar minha foto</button><a href="../#seda+vidro">Outros fundos</a></div>
+ <input type="file" id="arq" accept="image/*" hidden>
+</main>
+<script src="../motor.js?v=5"></script><script src="lente.js"></script>
+<script>
+const SEDA={"nome": "Seda", "familia": "Tecidos e líquidos", "interativo": true, "descricao": "Uma dobra de seda que gira devagar no escuro. O cursor puxa o pano para perto.", "ordem": 14, "params": {"cores": ["#06050d", "#4b33b8", "#9a7fe8", "#ffffff"], "velocidade": 1, "grao": 0.022, "escala": 1}, "slug": "seda", "modo": "tela", "glsl": "vec3 fundo(vec2 uv,vec2 p){\n float t=T*.06;vec2 dm=p-u_mouse;p-=dm*.42*u_ativo*exp(-dot(dm,dm)*3.5);\n vec2 q=p+vec2(.2,0.);\n q+=.45*vec2(sin(q.y*1.6+t),cos(q.x*1.25-t*1.2));\n q+=.22*vec2(sin(q.y*2.8-t*.8+1.),cos(q.x*2.2+t+2.));\n float v=sin(q.x*1.35+q.y*.85+t*.5);\n float s=smoothstep(-.85,.95,v);\n vec3 c=mix(u_c0,u_c1,s);\n c=mix(c,u_c2,smoothstep(.55,1.,v)*.7);\n c+=u_c3*pow(1.-abs(v-.35),14.)*.22;\n c*=1.-.6*pow(max(-v,0.),1.5);\n return c;}\n"};
+const $=s=>document.querySelector(s),img=new Image();let L=null,seda=null;
+img.onload=()=>{L=Lente.montar($("#tela"),img,{zona:$("#cena")})};img.src="paisagem.webp";
+const marca=f=>document.querySelectorAll(".fundos button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+document.querySelectorAll(".fundos button").forEach(b=>b.onclick=async()=>{if(!L)return;const f=b.dataset.f;
+  if(f==="foto")return $("#arq").click();
+  if(f==="seda"){if(!seda){const d=SEDA;seda=Fundos.montar($("#seda"),d,null,{fps:60})}L.fonte($("#seda"))}else L.fonte(img);marca(f)});
+$("#arq").onchange=e=>{const a=e.target.files[0];if(!a)return;const i=new Image();i.onload=()=>{L.fonte(i);marca("foto")};i.src=URL.createObjectURL(a);e.target.value=""};
+$("#copia").onclick=async e=>{const b=e.currentTarget,[css,js]=await Promise.all(["lente.css","lente.js"].map(u=>fetch(u).then(r=>r.text()))),F="</scr"+"ipt>";
+  const t="<"+`!-- Glassmorfismo real. Troque sua-foto.jpg pela sua imagem (no mesmo site da página). -->
+<section class="area-vidro">
+ <img src="sua-foto.jpg" alt=""><canvas data-lente aria-hidden="true"></canvas>
+ <a class="lente" href="#">Transparente</a>
+ <a class="lente fosca" href="#">Fosco</a>
+</section>
+<style>
+.area-vidro{position:relative;min-height:100svh;overflow:hidden;display:flex;gap:16px;align-items:center;justify-content:center}
+.area-vidro>img,.area-vidro>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.area-vidro .lente{height:64px;padding:0 34px;border-radius:32px;font:600 17px system-ui,sans-serif}
+${css}</style>
+<script>
+${js}${F}
+`;try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(x){b.textContent="Não deu para copiar"}setTimeout(()=>b.textContent="Copiar código",1800)};
+</script></body></html>

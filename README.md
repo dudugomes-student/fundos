@@ -62,6 +62,12 @@ Primeiro abre com a cópia local (`catalogo.json`), na hora. Em seguida confere 
 
 ## Vidro
 
+## Visual do site
+
+- Identidade: Seda em azul e azul-marinho. Abertura na planta Diagonal ascendente; a coleção é uma plataforma branca que sobe por cima dela.
+- Equilíbrio: um vidro por tela (a seta, a lente da silhueta, a placa do Glassmorfismo). O resto é sólido; o neomorfismo aparece só na bandeja de controles, na busca e no menu da coleção.
+- `tema.css` e `tema.js` vestem as páginas internas. `.../#eclipse` abre a página já no fundo.
+
 `glassmorfismo/` traz o glassmorfismo real: vidro sem borda desenhado no mesmo shader do fundo, que dobra a imagem e reage à luz do cursor.
 
 - Uso: `glassmorfismo/lente.css` + `glassmorfismo/lente.js`, um `<canvas data-lente>` logo depois da fonte (`<canvas>`, `<img>` ou `<video>` do mesmo site) e as classes `.lente` ou `.lente.fosca`. `data-solta` deixa arrastar.

@@ -9,9 +9,9 @@ html{background:#020817!important;color:#f3f7ff}
 .cabecalho .legenda{color:#e2ebff;margin-top:26px}
 .barra-site{position:absolute;inset:max(20px,env(safe-area-inset-top)) clamp(20px,5vw,96px) auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
 .barra-site .marca{font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-decoration:none}
-.barra-site .menu{height:52px;border-radius:26px;padding:0 8px;cursor:default;font-weight:550}
+.barra-site .menu{display:flex;font-weight:550;margin-right:-16px}
 .barra-site .menu a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font-size:16px;color:#fff;text-decoration:none;transition:background .25s}
-.barra-site .menu a:hover{background:rgb(255 255 255/.14)}.barra-site .menu a[aria-current]{background:rgb(255 255 255/.18)}
+.barra-site .menu a:hover{background:rgb(255 255 255/.14)}.barra-site .menu a[aria-current]{background:#fff;color:#10131c}
 .barra-busca,.filtros{background:rgb(4 13 40/.9)!important;border:0!important}
 .barra-busca input,.filtros input{border:0!important;background:#0d1f52!important}
 .barra-busca input::placeholder,.filtros input::placeholder{color:#a9bbe0!important}

@@ -22,55 +22,58 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance}
 .area{position:relative;overflow:hidden;isolation:isolate}
 .area>canvas,.trava>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
 .lente{font-weight:550;white-space:nowrap}
-.bt{height:56px;padding:0 28px;border-radius:28px}
 
 /* 1. abertura: planta Diagonal ascendente. Título no triângulo de cima, controles no de baixo, a dobra da seda no meio */
 .abre{height:100svh;min-height:640px;background:var(--noite)}
 .topo{position:absolute;inset:max(20px,env(safe-area-inset-top)) var(--m) auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
 .marca{font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-shadow:0 0 18px rgb(2 8 23/.55)}
-.menu{height:52px;border-radius:26px;padding:0 8px;cursor:default}
+.menu{display:flex;color:#fff;font-weight:550;margin-right:-16px;transition:color .4s}.menu.escuro{color:#0c1226}
 .menu a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font-size:16px;transition:background .25s}
-.menu a:hover{background:rgb(255 255 255/.14)}
+.menu a{text-shadow:0 0 16px rgb(2 8 23/.4)}.menu.escuro a{text-shadow:none}.menu a:hover{background:rgb(128 150 200/.24)}
 #titulo{position:absolute;left:var(--m);top:17svh;width:min(62vw,1040px);background:none;border:0;padding:0 0 .1em;resize:none;overflow:hidden;font-weight:500;font-size:clamp(46px,7.3vw,124px);line-height:.97;letter-spacing:-.042em;color:#fff;caret-color:#fff;text-shadow:0 2px 40px rgb(2 8 23/.4);transition:color .4s;field-sizing:content}
 #titulo:focus{outline:0}
 #titulo::selection{background:rgb(255 255 255/.28)}
 #titulo.escuro{color:#0c1226;caret-color:#0c1226;text-shadow:0 2px 40px rgb(255 255 255/.5)}
 .disco{position:absolute;left:54%;top:51%;width:clamp(116px,12vw,176px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;z-index:2}
 .disco svg{width:30%}
-.marca,.nome{transition:color .4s}.marca.escuro,.nome.escuro{color:#0c1226;text-shadow:0 0 14px rgb(255 255 255/.7)}
+.marca{transition:color .4s}.marca.escuro{color:#0c1226;text-shadow:0 0 14px rgb(255 255 255/.7)}
 .lente.escuro{color:#0c1226;text-shadow:0 0 10px rgb(255 255 255/.6)}
 .base{position:absolute;right:var(--m);bottom:clamp(20px,4svh,40px);display:grid;justify-items:end;gap:14px;z-index:2;transition:opacity .4s,translate .6s var(--saida)}
-.linha{display:flex;gap:12px;align-items:center}
-.nome{font-size:17px;font-weight:550;color:#fff;text-shadow:0 1px 12px rgb(2 8 23/.7),0 0 3px rgb(2 8 23/.5);margin-right:8px}
-.doca{height:76px;border-radius:26px;padding:0 12px;cursor:default;max-width:calc(100vw - 2*var(--m))}
-.rolo{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;border-radius:14px}.rolo::-webkit-scrollbar{display:none}
-.rolo button{flex:none;width:52px;height:52px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#111;transition:scale .4s var(--saida),opacity .3s;opacity:.86}
-.rolo button:hover{scale:1.1;opacity:1}.rolo button[aria-pressed=true]{opacity:1;scale:1.1;box-shadow:0 0 0 2px #fff}
+/* bandeja de controles: o toque de neomorfismo. Tudo na mesma superfície, só luz e sombra */
+.base{--n:#e8ecf4;--cl:#fff;--es:#bcc6da;background:var(--n);color:#10131c;border-radius:34px;padding:14px;box-shadow:0 24px 60px rgb(1 6 24/.38);max-width:calc(100vw - 2*var(--m));justify-items:stretch}
+.linha{display:flex;gap:10px;align-items:center}.nome{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0 auto 0 12px}
+.bt{height:50px;padding:0 24px;border-radius:25px;border:0;font-weight:600;white-space:nowrap;transition:box-shadow .25s,scale .25s var(--saida),background .25s}.bt:active{scale:.97}
+.bt.neo{background:var(--n);box-shadow:5px 5px 12px var(--es),-5px -5px 12px var(--cl)}.bt.neo:hover{box-shadow:3px 3px 8px var(--es),-3px -3px 8px var(--cl)}.bt.neo:active{box-shadow:inset 4px 4px 9px var(--es),inset -4px -4px 9px var(--cl)}
+.bt.cheio{background:#10131c;color:#fff}.bt.cheio:hover{background:#2a3044}.bt.branco{background:#fff;color:#10131c;height:58px;padding:0 32px;border-radius:29px}.bt.branco:hover{background:#dfe9ff}
+.doca{border-radius:24px;padding:0 10px;box-shadow:inset 5px 5px 11px var(--es),inset -5px -5px 11px var(--cl);min-width:0}
+.rolo{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 2px}.rolo::-webkit-scrollbar{display:none}
+.rolo button{flex:none;width:50px;height:50px;border:0;padding:0;border-radius:15px;overflow:hidden;background:#111;transition:scale .4s var(--saida),border-radius .4s var(--saida)}
+.rolo button:hover{scale:1.08}.rolo button[aria-pressed=true]{scale:1.12;border-radius:25px}
 .rolo img,.rolo canvas{width:100%;height:100%;object-fit:cover;display:block}
-/* painel de ajustes: vidro fosco com película */
-.painel{position:absolute;right:var(--m);top:92px;bottom:28px;width:376px;border-radius:34px;flex-direction:column;justify-content:flex-start;align-items:stretch;white-space:normal;cursor:default;z-index:4;font-weight:400;text-shadow:none;user-select:auto}
+/* painel de ajustes: a mesma plataforma branca da coleção */
+.painel{position:absolute;right:var(--m);top:92px;bottom:28px;width:376px;border-radius:34px;z-index:4;background:#f6f7fa;color:#10131c;overflow:hidden;color-scheme:light;box-shadow:0 24px 70px rgb(1 6 24/.4);animation:entra .6s var(--saida)}.painel :focus-visible{outline-color:#1f5fe0}
 .painel[hidden]{display:none}
 .dentro{overflow-y:auto;padding:26px 26px 28px;display:grid;gap:26px;align-content:start;scrollbar-width:none;height:100%}
 .dentro>*{animation:entra .7s var(--saida) both}.dentro>:nth-child(2){animation-delay:60ms}.dentro>:nth-child(3){animation-delay:110ms}.dentro>:nth-child(4){animation-delay:160ms}
 @keyframes entra{from{opacity:0;translate:0 16px}}
 .cabe{display:flex;justify-content:space-between;align-items:start;gap:12px}.cabe h2{font-size:30px}
-.x{width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:rgb(255 255 255/.12);display:grid;place-items:center;flex:none;transition:background .2s}.x:hover{background:rgb(255 255 255/.24)}
+.x{width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:#e6e9f1;display:grid;place-items:center;flex:none;transition:background .2s}.x:hover{background:#d8ddea}
 .x svg{width:18px;filter:none}
 .dentro p{color:#cddaf6;font-size:16px}
 fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-bottom:12px}
 .cores{display:flex;gap:12px}.cores input{appearance:none;-webkit-appearance:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;overflow:hidden;background:none;cursor:pointer;transition:scale .3s var(--saida)}
-.cores input:hover{scale:1.08}.cores input::-webkit-color-swatch-wrapper{padding:0}.cores input::-webkit-color-swatch{border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.28)}.cores input::-moz-color-swatch{border:0;border-radius:50%}
-.faixa{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:16px}.faixa+.faixa{margin-top:10px}.faixa output{color:#cddaf6;font-variant-numeric:tabular-nums}
+.cores input:hover{scale:1.08}.cores input::-webkit-color-swatch-wrapper{padding:0}.cores input::-webkit-color-swatch{border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(16 19 28/.14)}.cores input::-moz-color-swatch{border:0;border-radius:50%}
+.faixa{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:16px}.faixa+.faixa{margin-top:10px}.faixa output{color:#545b6c;font-variant-numeric:tabular-nums}
 .faixa input{grid-column:1/-1;appearance:none;-webkit-appearance:none;background:none;height:32px;width:100%;cursor:pointer}
-.faixa input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--v,50%),rgb(255 255 255/.24) var(--v,50%))}
-.faixa input::-moz-range-track{height:6px;border-radius:3px;background:rgb(255 255 255/.24)}.faixa input::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
-.faixa input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+.faixa input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#1f5fe0 var(--v,50%),#d9deea var(--v,50%))}
+.faixa input::-moz-range-track{height:6px;border-radius:3px;background:#d9deea}.faixa input::-moz-range-progress{height:6px;border-radius:3px;background:#1f5fe0}
+.faixa input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 9px rgb(16 30 70/.32)}
 .faixa input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
-.chave{display:grid;grid-template-columns:repeat(3,1fr);background:rgb(255 255 255/.12);border-radius:24px;padding:4px;position:relative}
+.chave{display:grid;grid-template-columns:repeat(3,1fr);background:#e6e9f1;border-radius:24px;padding:4px;position:relative}
 .chave::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:20px;background:#fff;translate:calc(var(--i,0)*100%) 0;transition:translate .5s var(--saida)}
 .chave button{position:relative;border:0;background:none;height:44px;font-size:14.5px;font-weight:550;transition:color .3s;padding:0}.chave button[aria-pressed=true]{color:#0b1533}
-.acoes{display:grid;gap:8px}.acoes button{height:52px;border:0;border-radius:26px;background:rgb(255 255 255/.12);font-weight:600;transition:background .2s,scale .2s}.acoes button:hover{background:rgb(255 255 255/.22)}.acoes button:active{scale:.98}
-.acoes .forte{background:#fff;color:#0b1533}.acoes .forte:hover{background:#dfe9ff}
+.acoes{display:grid;gap:8px}.acoes button{height:52px;border:0;border-radius:26px;background:#e6e9f1;font-weight:600;transition:background .2s,scale .2s}.acoes button:hover{background:#d8ddea}.acoes button:active{scale:.98}
+.acoes .forte{background:#10131c;color:#fff}.acoes .forte:hover{background:#2a3044}
 .aberto .base,.aberto .menu{display:none}
 
 /* 2. silhueta: planta Rolagem presa. O objeto fica, o texto passa */
@@ -94,10 +97,10 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .pecas{padding:clamp(36px,4vw,64px) clamp(20px,3.4vw,60px) 64px}
 .col :focus-visible{outline-color:#1f5fe0}
 .pecas h2{font-size:clamp(40px,4.6vw,76px);margin-bottom:clamp(24px,2.6vw,40px)}
-.busca input{width:100%;height:52px;border:0;border-radius:26px;background:#fff;padding:0 20px;font-size:16px}.busca input::placeholder{color:#545b6c;opacity:1}
+.busca input{width:100%;height:52px;border:0;border-radius:26px;background:#e6e9f1;box-shadow:inset 4px 4px 9px #c0c9dc,inset -4px -4px 9px #fff;padding:0 20px;font-size:16px}.busca input::placeholder{color:#545b6c;opacity:1}
 .fam{display:grid;gap:2px}
 .fam button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;min-height:46px;padding:0 16px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap;text-align:left;transition:background .25s}.fam sup{font-size:14px;color:#545b6c;vertical-align:0;line-height:1;font-variant-numeric:tabular-nums}
-.fam button:hover{background:rgb(255 255 255/.5)}.fam button[aria-pressed=true]{background:#fff;font-weight:600}
+.fam button:hover{background:rgb(255 255 255/.5)}.fam button[aria-pressed=true]{background:#e6e9f1;box-shadow:4px 4px 10px #c0c9dc,-4px -4px 10px #fff;font-weight:600}
 .folha{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,24px)}
 .am{grid-column:span 3;border:0;padding:0;background:none;text-align:left;border-radius:22px;content-visibility:auto;contain-intrinsic-size:auto 240px}
 .am[hidden]{display:none}
@@ -118,6 +121,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .mar h2{font-size:clamp(44px,6.4vw,104px);max-width:11ch;text-shadow:0 2px 40px rgb(4 20 70/.4)}
 .placas{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(14px,1.8vw,28px)}
 .placa{min-height:clamp(210px,32svh,320px);border-radius:36px;padding:28px 30px;flex-direction:column;align-items:flex-start;justify-content:space-between;white-space:normal}
+.placa.solida{display:flex;background:#f6f7fa;color:#10131c;transition:translate .5s var(--saida)}.placa.solida:hover{translate:0 -6px}.placa.solida i{color:#454c5e}
 .placa b{font-size:clamp(26px,2.5vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.04}.placa i{font-style:normal;font-weight:450;font-size:17px;max-width:30ch;line-height:1.4}
 
 /* 5. fechamento: planta Retorno. A seda volta, nascendo da base */
@@ -129,10 +133,10 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 @media(max-width:1180px){.col{grid-template-columns:240px 1fr}.fam button{font-size:15px;padding:0 12px}}
 @media(max-width:1000px){.am,.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}.placas{grid-template-columns:1fr 1fr}.placa:first-child{grid-column:1/-1}}
 @media(max-width:760px){
- .menu a:not(:first-child){display:none}
+ .menu a:nth-child(n+3){display:none}.menu a{padding:0 12px}
  #titulo{width:auto;right:var(--m);top:14svh;font-size:clamp(46px,14.5vw,72px)}
  .disco{left:auto;right:calc(var(--m) - 4px);top:52%;translate:0 -50%;width:112px}
- .base{left:var(--m);justify-items:stretch}.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nome{grid-column:1/-1}.bt{padding:0 12px}
+ .base{left:10px;right:10px;bottom:10px;max-width:none;border-radius:30px;padding:12px}.nome{font-size:17px;margin-left:8px}.bt{padding:0 16px;font-size:15px}
  .painel{left:10px;right:10px;width:auto;top:auto;bottom:10px;height:min(62svh,560px)}.aberto .disco{visibility:hidden}
  .quem{display:block}.trava{height:58svh;z-index:1;background:var(--noite)}.passos{padding:0 var(--m)}.passos div{min-height:62svh;justify-content:flex-start;padding-top:28px}.paletas{padding:0!important}
  .trava>canvas{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}.lupa{width:130px}.passo3 .lupa{width:190px}
@@ -148,14 +152,14 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 <section class="area abre" id="abre">
  <canvas id="fundo" aria-hidden="true"></canvas><canvas id="vidro" aria-hidden="true"></canvas>
  <h1 class="sr">Fundos animados e vidro para sites</h1>
- <div class="topo"><a class="marca" href="index.html">Fundos</a><nav class="lente fosca menu" data-pelicula=".42" aria-label="Principal"><a href="#colecao">Coleção</a><a href="plantas/index.html">Plantas</a><a href="estilos/index.html">Estilos</a><a href="glassmorfismo/index.html">Glassmorfismo</a></nav></div>
+ <div class="topo"><a class="marca" href="index.html">Fundos</a><nav class="menu" aria-label="Principal"><a href="#colecao">Coleção</a><a href="plantas/index.html">Plantas</a><a href="estilos/index.html">Estilos</a><a href="glassmorfismo/index.html">Glassmorfismo</a></nav></div>
  <textarea id="titulo" rows="1" maxlength="60" spellcheck="false" aria-label="Escreva o seu título">Escreva o seu título aqui</textarea>
  <button class="lente disco" id="prox" data-solta aria-label="Próximo fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
  <div class="base">
-  <div class="linha"><span class="nome" id="nome" aria-live="polite">Seda</span><button class="lente fosca bt" id="ajustar" data-pelicula=".42">Ajustar</button><button class="lente fosca bt" id="copiar" data-pelicula=".42">Copiar código</button></div>
-  <div class="lente fosca doca" data-pelicula=".5"><div class="rolo" id="rolo" role="group" aria-label="Fundos em destaque"></div></div>
+  <div class="linha"><span class="nome" id="nome" aria-live="polite">Seda</span><button class="bt neo" id="ajustar">Ajustar</button><button class="bt cheio" id="copiar">Copiar código</button></div>
+  <div class="doca"><div class="rolo" id="rolo" role="group" aria-label="Fundos em destaque"></div></div>
  </div>
- <aside class="lente fosca painel" id="painel" data-pelicula=".74" data-bisel="26" hidden aria-label="Ajustes do fundo"><div class="dentro">
+ <aside class="painel" id="painel" hidden aria-label="Ajustes do fundo"><div class="dentro">
   <div class="cabe"><div><h2 id="p-nome"></h2></div><button class="x" id="fecha" aria-label="Fechar ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <fieldset><legend>Cores</legend><div class="cores" id="cores"></div></fieldset>
   <fieldset><legend>Movimento</legend>
@@ -187,14 +191,14 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
  <h2>Também na biblioteca</h2>
  <div class="placas">
   <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="glassmorfismo/index.html"><b>Glassmorfismo real</b><i>O vidro desta página, para usar sobre foto, vídeo ou fundo.</i></a>
-  <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="plantas/index.html"><b>Plantas de composição</b><i>48 desenhos de tela, com as medidas.</i></a>
-  <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="estilos/index.html"><b>Estilos</b><i>31 estilos de interface com exemplo vivo e CSS.</i></a>
+  <a class="placa solida" href="plantas/index.html"><b>Plantas de composição</b><i>48 desenhos de tela, com as medidas.</i></a>
+  <a class="placa solida" href="estilos/index.html"><b>Estilos</b><i>31 estilos de interface com exemplo vivo e CSS.</i></a>
  </div>
 </section>
 
 <section class="area fim" id="fim">
- <canvas id="fundo2" aria-hidden="true"></canvas><canvas id="vidro4" aria-hidden="true"></canvas>
- <div><h2>Agora com o seu título</h2><button class="lente fosca bt" id="volta" data-pelicula=".3">Escrever o meu</button></div>
+ <canvas id="fundo2" aria-hidden="true"></canvas>
+ <div><h2>Agora com o seu título</h2><button class="bt branco" id="volta">Escrever o meu</button></div>
  <p class="pe"><span>Fundos</span><a href="vidro/index.html">Vidro para texto comum</a></p>
 </section>
 
@@ -248,9 +252,7 @@ abre.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouche
 const am=document.createElement("canvas").getContext("2d",{willReadFrequently:true});am.canvas.width=am.canvas.height=8;
 const brilho=(el,k,r)=>{const q=el.getBoundingClientRect();if(!q.width)return null;am.drawImage(fundo,(q.left-r.left)*k,(q.top-r.top)*k,q.width*k,q.height*k,0,0,8,8);const d=am.getImageData(0,0,8,8).data;let l=0;for(let i=0;i<256;i+=4)l+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/16320;return l};
 function mede(){if(scrollY>innerHeight||!fundo.width)return;const r=fundo.getBoundingClientRect(),k=fundo.width/r.width;
- for(const el of[titulo,$("#prox"),$(".marca"),$("#nome")]){const l=brilho(el,k,r);if(l!==null)el.classList.toggle("escuro",l>(el.classList.contains("escuro")?.52:.6))}
- /* vidro com texto branco: a película engrossa conforme o fundo clareia */
- for(const el of abre.querySelectorAll(".menu,.bt,.doca")){const l=brilho(el,k,r);if(l!==null)el.dataset.pelicula=(.42+.36*Math.max(0,Math.min(1,(l-.3)/.45))).toFixed(2)}}
+ for(const el of[titulo,$("#prox"),$(".marca"),$(".menu")]){const l=brilho(el,k,r);if(l!==null)el.classList.toggle("escuro",l>(el.classList.contains("escuro")?.52:.6))}}
 setInterval(mede,1500);
 
 /* título: vale para a coleção inteira */
@@ -307,7 +309,7 @@ PAL.forEach((c,i)=>{const b=document.createElement("button");b.style.background=
 perto($("#quem"),()=>{corpo=Fundos.montar($("#corpo"),peca("silhueta"),{cores:["#020817",...PAL[0]],pontos:toque?45000:90000},{fps:30,ss:1,cursor:false});if(comGL)Lente.montar($("#vidro2"),$("#corpo"),{zona:$("#trava"),res:RES,passo:15})});
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)$("#quem").className="quem passo"+e.target.dataset.p},{rootMargin:"-45% 0px -45% 0px"});document.querySelectorAll(".passos>[data-p]").forEach(d=>io.observe(d));
 perto($("#mar"),()=>{Fundos.montar($("#agua"),por.mar,{cores:AZUL.mar},{fps:30,ss:1,inicio:6});if(comGL)Lente.montar($("#vidro3"),$("#agua"),{zona:$("#mar"),res:RES})});
-perto($("#fim"),()=>{Fundos.montar($("#fundo2"),{...peca("seda"),glsl:muda(por.seda.glsl,...calma,["vec2 q=p+vec2(.2,0.);","p=vec2(length((p-vec2(0.,-1.02))*vec2(.8,1.))*1.75-1.42,p.x*.2+.02*sin(T*.3));vec2 q=p+vec2(.2,0.);"])},{cores:AZUL.seda},{fps:30,ss:1,inicio:9});if(comGL)Lente.montar($("#vidro4"),$("#fundo2"),{zona:$("#fim"),res:RES})});
+perto($("#fim"),()=>{Fundos.montar($("#fundo2"),{...peca("seda"),glsl:muda(por.seda.glsl,...calma,["vec2 q=p+vec2(.2,0.);","p=vec2(length((p-vec2(0.,-1.02))*vec2(.8,1.))*1.75-1.42,p.x*.2+.02*sin(T*.3));vec2 q=p+vec2(.2,0.);"])},{cores:AZUL.seda},{fps:30,ss:1,inicio:9});});
 $("#volta").onclick=()=>{scrollTo({top:0,behavior:calmo?"auto":"smooth"});setTimeout(()=>titulo.focus({preventScroll:true}),calmo?0:700)};
 
 const h=location.hash.slice(1).split("+")[0];marcaRolo();preenche();escreve();if(por[h]&&h!=="seda")troca(h);mede();window.__pronto=1;

@@ -471,12 +471,14 @@ a{color:inherit}
 .est-mix-papel-clay .am-campo input::placeholder{color:color-mix(in srgb,currentColor 80%,transparent);opacity:1}
 /* /est */
 </style>
+<link rel="stylesheet" href="../glassmorfismo/lente.css?v=2">
+<link rel="stylesheet" href="../tema.css?v=1">
 </head>
 <body>
 <header class="topo">
- <a class="volta" href="../">← Fundos</a>
+ <a class="volta" href="../index.html">← Fundos</a>
  <h1>Estilos <em>vivos</em></h1>
- <p>24 estilos de interface e 7 misturas, cada um com componentes de verdade (card, botões, campo, interruptor, ícone) para você clicar, comparar e copiar. Escolha o estilo, combine com uma planta de composição e um fundo da biblioteca.</p>
+ <p>24 estilos e 7 misturas para clicar, comparar e copiar.</p>
 </header>
 <div class="filtros"><div><button type="button" aria-pressed="true" data-f="">Todos</button><button type="button" aria-pressed="false" data-f="Luz e vidro">Luz e vidro</button><button type="button" aria-pressed="false" data-f="Superfícies macias">Superfícies macias</button><button type="button" aria-pressed="false" data-f="Planos e limpos">Planos e limpos</button><button type="button" aria-pressed="false" data-f="Tipográficos">Tipográficos</button><button type="button" aria-pressed="false" data-f="Crus e ousados">Crus e ousados</button><button type="button" aria-pressed="false" data-f="Gradientes vivos">Gradientes vivos</button><button type="button" aria-pressed="false" data-f="Técnicos">Técnicos</button><button type="button" aria-pressed="false" data-f="Táteis">Táteis</button><button type="button" aria-pressed="false" data-f="Misturas">Misturas</button><input id="q" type="search" placeholder="Buscar: vidro, macio, luxo, saúde…" aria-label="Buscar estilos"></div></div>
 <main class="lista">
@@ -933,5 +935,7 @@ document.getElementById("q").addEventListener("input",aplica);
 document.querySelectorAll(".filtros button").forEach(b=>b.addEventListener("click",()=>{fam=b.dataset.f;document.querySelectorAll(".filtros button").forEach(x=>x.setAttribute("aria-pressed",x===b));aplica()}));
 </script>
 <script src="../vidro/vidro.js"></script>
+<script src="../glassmorfismo/lente.js?v=2"></script>
+<script src="../tema.js?v=1"></script>
 </body>
 </html>

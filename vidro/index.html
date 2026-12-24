@@ -53,11 +53,14 @@ pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:
 .degraus p{color:rgba(255,255,255,.74);font-size:15px}
 @media (max-width:720px){.mesa img{width:100%;height:40%}.gotas{left:8%;top:auto;bottom:44%}.mesa .lente{top:30%;left:8%}}
 </style>
+<style>@font-face{font-family:"DM Sans";src:url(../dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}</style>
+<link rel="stylesheet" href="../glassmorfismo/lente.css?v=2">
+<link rel="stylesheet" href="../tema.css?v=1">
 </head>
 <body>
 <section class="palco">
  <canvas id="seda" aria-hidden="true"></canvas>
- <div class="topo"><a class="volta" href="../">← Fundos</a><a class="pilula vidro" href="#codigo">Copiar código</a></div>
+ <div class="topo"><a class="volta" href="../index.html">← Fundos</a><a class="pilula vidro" href="#codigo">Copiar código</a></div>
  <div class="centro">
   <h1>Vidro de verdade</h1>
   <p>Refração, dispersão de cor e brilho calculados para a forma de cada botão. Sem borda: a forma aparece pela luz.</p>
@@ -107,7 +110,7 @@ pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:
 <script src="../motor.js"></script>
 <script>
 fetch("../catalogo.json").then(r=>r.json()).then(c=>{const f=c.find(x=>x.slug==="seda");
-  Fundos.montar(document.getElementById("seda"),f,null,{fps:30});
+  Fundos.montar(document.getElementById("seda"),f,{cores:["#030c2b","#0a2a80","#2f78f6","#eaf3ff"]},{fps:30});
   if(Fundos.erro)document.documentElement.classList.add("sem-webgl")});
 </script>
 <script src="vidro.js"></script>

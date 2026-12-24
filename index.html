@@ -1,329 +1,307 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fundos: biblioteca de fundos animados</title>
-<meta name="description" content="Biblioteca própria de fundos animados em WebGL, para os sites das nossas empresas.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#f2f3f6">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fundos</title>
+<meta name="description" content="Fundos animados e vidro de verdade para sites. Escreva o seu título, veja em 132 fundos e leve o código.">
+<meta name="theme-color" content="#020817">
+<link rel="icon" href="favicon.svg">
 <link rel="preload" href="dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="glassmorfismo/lente.css?v=2">
 <style>
 @font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-:root{
- --chao:#f2f3f6;--sup:#ffffff;--sup2:#e8eaef;--tinta:#16181d;--tinta2:#4a4f5c;--acento:#ff7a1a;--acento-tinta:#16181d;
- --m:clamp(20px,4vw,64px);--raio:12px;
- --t1:clamp(40px,6vw,88px);--t2:clamp(22px,2.2vw,28px);--t3:18px;--t4:15px;
- --saida:cubic-bezier(.16,1,.3,1)}
+:root{--noite:#020817;--fundo2:#071338;--sup:#0d1f52;--texto:#f3f7ff;--suave:#a9bbe0;--m:clamp(20px,5vw,96px);--saida:cubic-bezier(.16,1,.3,1);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{background:var(--chao);color:var(--tinta);font:400 var(--t3)/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-body{min-height:100vh}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html{background:var(--noite);color:var(--texto);font:400 17px/1.5 "DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance}
+.area{position:relative;overflow:hidden;isolation:isolate}
+.area>canvas,.trava>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+.lente{font-weight:550;white-space:nowrap}
+.bt{height:56px;padding:0 28px;border-radius:28px}
 
-header{padding:clamp(48px,8vw,128px) var(--m) clamp(32px,4vw,64px);display:grid;grid-template-columns:1fr auto;gap:24px 48px;align-items:end;max-width:1600px;margin:0 auto}
-h1{font-size:var(--t1);font-weight:400;letter-spacing:-.045em;line-height:.95}
-header p{max-width:38ch;color:var(--tinta2);margin-top:16px}
-.conta{color:var(--tinta2);font-variant-numeric:tabular-nums;text-align:right}
-.conta b{display:block;font-size:var(--t2);font-weight:500;color:var(--tinta);letter-spacing:-.02em}
+/* 1. abertura: planta Diagonal ascendente. Título no triângulo de cima, controles no de baixo, a dobra da seda no meio */
+.abre{height:100svh;min-height:640px;background:var(--noite)}
+.topo{position:absolute;inset:max(20px,env(safe-area-inset-top)) var(--m) auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.marca{font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-shadow:0 0 18px rgb(2 8 23/.55)}
+.menu{height:52px;border-radius:26px;padding:0 8px;cursor:default}
+.menu a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font-size:16px;transition:background .25s}
+.menu a:hover{background:rgb(255 255 255/.14)}
+#titulo{position:absolute;left:var(--m);top:17svh;width:min(62vw,1040px);background:none;border:0;padding:0 0 .1em;resize:none;overflow:hidden;font-weight:500;font-size:clamp(46px,7.3vw,124px);line-height:.97;letter-spacing:-.042em;color:#fff;caret-color:#fff;text-shadow:0 2px 40px rgb(2 8 23/.4);transition:color .4s;field-sizing:content}
+#titulo:focus{outline:0}
+#titulo::selection{background:rgb(255 255 255/.28)}
+#titulo.escuro{color:#0c1226;caret-color:#0c1226;text-shadow:0 2px 40px rgb(255 255 255/.5)}
+.disco{position:absolute;left:54%;top:51%;width:clamp(116px,12vw,176px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;z-index:2}
+.disco svg{width:30%}
+.marca,.nome{transition:color .4s}.marca.escuro,.nome.escuro{color:#0c1226;text-shadow:0 0 14px rgb(255 255 255/.7)}
+.lente.escuro{color:#0c1226;text-shadow:0 0 10px rgb(255 255 255/.6)}
+.base{position:absolute;right:var(--m);bottom:clamp(20px,4svh,40px);display:grid;justify-items:end;gap:14px;z-index:2;transition:opacity .4s,translate .6s var(--saida)}
+.linha{display:flex;gap:12px;align-items:center}
+.nome{font-size:17px;font-weight:550;color:#fff;text-shadow:0 1px 12px rgb(2 8 23/.7),0 0 3px rgb(2 8 23/.5);margin-right:8px}
+.doca{height:76px;border-radius:26px;padding:0 12px;cursor:default;max-width:calc(100vw - 2*var(--m))}
+.rolo{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;border-radius:14px}.rolo::-webkit-scrollbar{display:none}
+.rolo button{flex:none;width:52px;height:52px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#111;transition:scale .4s var(--saida),opacity .3s;opacity:.86}
+.rolo button:hover{scale:1.1;opacity:1}.rolo button[aria-pressed=true]{opacity:1;scale:1.1;box-shadow:0 0 0 2px #fff}
+.rolo img,.rolo canvas{width:100%;height:100%;object-fit:cover;display:block}
+/* painel de ajustes: vidro fosco com película */
+.painel{position:absolute;right:var(--m);top:92px;bottom:28px;width:376px;border-radius:34px;flex-direction:column;justify-content:flex-start;align-items:stretch;white-space:normal;cursor:default;z-index:4;font-weight:400;text-shadow:none;user-select:auto}
+.painel[hidden]{display:none}
+.dentro{overflow-y:auto;padding:26px 26px 28px;display:grid;gap:26px;align-content:start;scrollbar-width:none;height:100%}
+.dentro>*{animation:entra .7s var(--saida) both}.dentro>:nth-child(2){animation-delay:60ms}.dentro>:nth-child(3){animation-delay:110ms}.dentro>:nth-child(4){animation-delay:160ms}
+@keyframes entra{from{opacity:0;translate:0 16px}}
+.cabe{display:flex;justify-content:space-between;align-items:start;gap:12px}.cabe h2{font-size:30px}
+.x{width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:rgb(255 255 255/.12);display:grid;place-items:center;flex:none;transition:background .2s}.x:hover{background:rgb(255 255 255/.24)}
+.x svg{width:18px;filter:none}
+.dentro p{color:#cddaf6;font-size:16px}
+fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-bottom:12px}
+.cores{display:flex;gap:12px}.cores input{appearance:none;-webkit-appearance:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;overflow:hidden;background:none;cursor:pointer;transition:scale .3s var(--saida)}
+.cores input:hover{scale:1.08}.cores input::-webkit-color-swatch-wrapper{padding:0}.cores input::-webkit-color-swatch{border:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(255 255 255/.28)}.cores input::-moz-color-swatch{border:0;border-radius:50%}
+.faixa{display:grid;grid-template-columns:1fr auto;gap:2px;font-size:16px}.faixa+.faixa{margin-top:10px}.faixa output{color:#cddaf6;font-variant-numeric:tabular-nums}
+.faixa input{grid-column:1/-1;appearance:none;-webkit-appearance:none;background:none;height:32px;width:100%;cursor:pointer}
+.faixa input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--v,50%),rgb(255 255 255/.24) var(--v,50%))}
+.faixa input::-moz-range-track{height:6px;border-radius:3px;background:rgb(255 255 255/.24)}.faixa input::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+.faixa input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+.faixa input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+.chave{display:grid;grid-template-columns:repeat(3,1fr);background:rgb(255 255 255/.12);border-radius:24px;padding:4px;position:relative}
+.chave::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/3);border-radius:20px;background:#fff;translate:calc(var(--i,0)*100%) 0;transition:translate .5s var(--saida)}
+.chave button{position:relative;border:0;background:none;height:44px;font-size:14.5px;font-weight:550;transition:color .3s;padding:0}.chave button[aria-pressed=true]{color:#0b1533}
+.acoes{display:grid;gap:8px}.acoes button{height:52px;border:0;border-radius:26px;background:rgb(255 255 255/.12);font-weight:600;transition:background .2s,scale .2s}.acoes button:hover{background:rgb(255 255 255/.22)}.acoes button:active{scale:.98}
+.acoes .forte{background:#fff;color:#0b1533}.acoes .forte:hover{background:#dfe9ff}
+.aberto .base,.aberto .menu{display:none}
 
-.busca{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;padding:0 var(--m);max-width:1600px;margin:0 auto 12px}
-.campo{position:relative;flex:1 1 280px;max-width:420px}
-.campo svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--tinta2);pointer-events:none}
-.campo input{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--sup);padding:12px 44px 12px 42px;font-size:16px;box-shadow:inset 0 0 0 1px var(--sup2)}
-.campo input::placeholder{color:var(--tinta2)}
-.campo input::-webkit-search-cancel-button{display:none}
-.limpa{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--tinta2);display:grid;place-items:center}
-.limpa[hidden]{display:none}.limpa:hover{color:var(--tinta);background:var(--sup2)}
-.tons{display:flex;gap:4px;background:var(--sup2);border-radius:12px;padding:4px}
-.tons button{border:0;background:none;border-radius:8px;min-height:40px;padding:8px 14px;cursor:pointer;font-size:var(--t4);color:var(--tinta2);display:flex;align-items:center;gap:8px}
-.tons button[aria-pressed=true]{background:var(--sup);color:var(--tinta);box-shadow:0 1px 2px rgba(22,24,29,.12)}
-.tons i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(22,24,29,.25)}
-.vazio{padding:48px 0;color:var(--tinta2)}
-.vazio[hidden]{display:none}
-nav.filtro{display:flex;flex-wrap:wrap;gap:8px 28px;padding:0 var(--m);max-width:1600px;margin:0 auto 32px}
-nav.filtro button{background:none;border:0;padding:10px 0;cursor:pointer;color:var(--tinta2);font-size:var(--t4);position:relative;min-height:44px}
-nav.filtro button::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:var(--tinta);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--saida)}
-nav.filtro button[aria-pressed=true]{color:var(--tinta)}
-nav.filtro button[aria-pressed=true]::after{transform:scaleX(1)}
-nav.filtro button:hover{color:var(--tinta)}
+/* 2. silhueta: planta Rolagem presa. O objeto fica, o texto passa */
+.quem{display:grid;grid-template-columns:7fr 5fr;background:var(--noite)}
+.trava{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.com-lente #corpo{visibility:hidden}
+.trava>canvas{-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
+.lupa{position:absolute;width:clamp(150px,19vw,280px);aspect-ratio:1;border-radius:50%;translate:-50% -50%;left:50%;top:27%;transition:left 1.2s var(--saida),top 1.2s var(--saida),width 1.2s var(--saida)}
+.passo2 .lupa{left:38%;top:66%}.passo3 .lupa{left:55%;top:50%;width:clamp(200px,28vw,420px)}
+.passos{padding-right:var(--m)}
+.passos div{min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.passos h2{font-size:clamp(38px,4.4vw,72px)}.passos p{color:var(--suave);font-size:19px;max-width:34ch}
+.paletas{display:flex;gap:12px;flex-wrap:wrap;flex-direction:row!important;min-height:0!important;justify-content:flex-start!important}
+.paletas button{width:60px;height:60px;border:0;border-radius:50%;padding:0;transition:scale .35s var(--saida)}.paletas button:hover{scale:1.1}.paletas button[aria-pressed=true]{box-shadow:0 0 0 3px var(--noite),0 0 0 5px #fff}
 
-main{padding:0 var(--m) 128px;max-width:1600px;margin:0 auto}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 32px;list-style:none;padding:0}
-@media (max-width:1100px){.grade{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.grade{grid-template-columns:1fr;gap:40px}}
-.grade li{opacity:0;transform:translateY(16px);transition:opacity .5s var(--saida),transform .5s var(--saida)}
-.grade li.ve{opacity:1;transform:none}
-.grade li[hidden]{display:none}
-.peca{display:block;width:100%;background:none;border:0;padding:0;text-align:left;cursor:pointer}
-.tela{position:relative;aspect-ratio:16/10;border-radius:var(--raio);overflow:hidden;background:var(--sup2) center/cover no-repeat;transition:transform .4s var(--saida)}
-.tela canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.peca:hover .tela{transform:scale(.985)}
-.peca:active .tela{transform:scale(.97)}
-.legenda{display:flex;justify-content:space-between;gap:16px;margin-top:14px;align-items:baseline}
-.legenda b{font-weight:500;font-size:var(--t3);letter-spacing:-.01em}
-.legenda span{color:var(--tinta2);font-size:var(--t4)}
-.origem{margin-top:64px;color:var(--tinta2);font-size:var(--t4);max-width:60ch}
+/* 3. coleção */
+.col{padding:clamp(72px,10vw,150px) var(--m);background:linear-gradient(var(--noite),var(--fundo2) 340px)}
+.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
+.cab h2{font-size:clamp(46px,7vw,112px)}
+.busca{flex:0 1 380px;position:relative}.busca input{width:100%;height:56px;border:0;border-radius:28px;background:var(--sup);padding:0 24px;font-size:17px;transition:background .25s}.busca input::placeholder{color:var(--suave)}.busca input:hover{background:#122968}
+.fam{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:36px calc(-1*var(--m)) 28px;padding:0 var(--m)}
+.fam button{flex:none;border:0;background:none;height:48px;padding:0 18px;border-radius:24px;color:var(--suave);transition:background .3s,color .3s}.fam button:first-child{margin-left:-18px}
+.fam button:hover{color:#fff}.fam button[aria-pressed=true]{background:#fff;color:#0b1533;font-weight:600}.fam button:first-child[aria-pressed=true]{margin-left:0}
+.folha{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,24px)}
+.am{grid-column:span 3;border:0;padding:0;background:none;text-align:left;border-radius:22px;content-visibility:auto;contain-intrinsic-size:auto 240px}
+.am[hidden]{display:none}
+.am>div{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--sup);container-type:inline-size;transition:border-radius .5s var(--saida)}
+.am:hover>div{border-radius:38px}
+.am img,.am canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.am>div::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgb(2 8 23/.62))}.am.claro>div::after{background:linear-gradient(transparent,rgb(255 255 255/.55))}
+.am em{z-index:1;position:absolute;inset:auto 7cqw 7cqw;font-style:normal;font-weight:500;font-size:10.5cqw;line-height:1;letter-spacing:-.04em;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.08em;text-shadow:0 1px 14px rgb(2 8 23/.45)}
+.am.claro em{color:#0c1226;text-shadow:0 1px 14px rgb(255 255 255/.5)}
+.am span{display:block;margin:12px 4px 10px;font-size:16px;color:#d5e0f8}
+.folha:not(.filtrada) .am:nth-child(1){grid-column:span 7;grid-row:span 2}.folha:not(.filtrada) .am:nth-child(1)>div{aspect-ratio:auto;height:calc(100% - 46px)}
+.folha:not(.filtrada) .am:nth-child(2),.folha:not(.filtrada) .am:nth-child(3){grid-column:span 5}.folha:not(.filtrada) .am:nth-child(-n+3):nth-child(n+2)>div{aspect-ratio:16/9}
+.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}
+.nada{color:var(--suave);padding:40px 0}
 
-/* tela cheia */
-.palco{position:fixed;inset:0;z-index:10;display:grid;grid-template-columns:1fr 360px;background:#000;opacity:0;visibility:hidden;transition:opacity .35s var(--saida),visibility 0s .35s}
-.palco.aberto{opacity:1;visibility:visible;transition:opacity .35s var(--saida)}
-.vista{position:relative;overflow:hidden}
-.vista canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.amostra{position:absolute;left:clamp(24px,6vw,96px);top:50%;transform:translateY(-50%);max-width:min(560px,70%);pointer-events:none;transition:opacity .3s}
-.amostra[hidden]{display:block;opacity:0}
-.amostra strong{display:block;font-size:clamp(40px,6vw,84px);font-weight:400;letter-spacing:-.045em;line-height:.98}
-.amostra span{display:block;margin-top:20px;font-size:19px;max-width:34ch}
-.amostra.claro{color:#fff}
-.amostra.escuro{color:#16181d}
-.amostra i{display:inline-block;margin-top:28px;font-style:normal;background:var(--acento);color:var(--acento-tinta);padding:14px 22px;border-radius:10px;font-weight:500;font-size:17px;box-shadow:0 4px 0 #16181d}
-.painel{background:var(--sup);overflow:auto;padding:28px 28px 40px;display:flex;flex-direction:column;gap:28px}
-.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.topo .nav{display:flex;gap:4px}
-.ic{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:10px;background:var(--sup2);cursor:pointer;transition:background .2s}
-.ic:hover{background:#dcdfe6}
-.ic svg{width:18px;height:18px}
-.painel h2{font-size:var(--t2);font-weight:500;letter-spacing:-.02em;line-height:1.15}
-.painel .fam{color:var(--tinta2);font-size:var(--t4);margin-top:6px}
-.painel .desc{margin-top:12px;color:var(--tinta2);font-size:16px}
-.painel .mexa{margin-top:12px;font-size:var(--t4);font-weight:500;color:var(--tinta)}
-.painel .mexa::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acento);margin-right:8px;vertical-align:1px}
-fieldset{border:0;padding:0;display:grid;gap:14px}
-legend{font-size:var(--t4);font-weight:500;margin-bottom:12px}
-.cores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.cor{display:grid;gap:6px;font-size:13px;color:var(--tinta2);font-variant-numeric:tabular-nums}
-.cor input{width:100%;height:44px;border:0;border-radius:10px;padding:0;background:none;cursor:pointer}
-.cor input::-webkit-color-swatch-wrapper{padding:0}.cor input::-webkit-color-swatch{border:0;border-radius:10px}.cor input::-moz-color-swatch{border:0;border-radius:10px}
-.faixa{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:var(--t4)}
-.faixa output{color:var(--tinta2);font-variant-numeric:tabular-nums}
-.faixa input{grid-column:1/-1;width:100%;accent-color:var(--tinta);height:28px}
-.opcoes{display:flex;gap:8px;flex-wrap:wrap}
-.opcoes button{border:0;background:var(--sup2);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;font-size:var(--t4)}
-.opcoes button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.acoes{display:grid;gap:10px;margin-top:auto}
-.btn{border:0;border-radius:10px;min-height:48px;padding:12px 18px;cursor:pointer;font-weight:500;font-size:16px;background:var(--sup2);transition:transform .12s,background .2s}
-.btn:active{transform:translateY(2px)}
-.btn.prin{background:var(--acento);color:var(--acento-tinta);box-shadow:0 4px 0 #16181d}
-.btn.prin:active{box-shadow:0 2px 0 #16181d}
-.btn:not(.prin):hover{background:#dcdfe6}
-.aviso{min-height:1.5em;font-size:var(--t4);color:var(--tinta2)}
-@media (max-width:640px){header{grid-template-columns:1fr}.conta{text-align:left;display:flex;gap:8px;align-items:baseline}.conta b{display:inline;font-size:var(--t3)}}
-@media (max-width:820px){
- .palco{grid-template-columns:1fr;grid-template-rows:minmax(42vh,1fr) auto}
- .painel{max-height:58vh;padding:20px var(--m) 32px;gap:22px}
- .amostra strong{font-size:clamp(32px,9vw,48px)}.amostra span{font-size:16px}.amostra i{display:none}
+/* 4. mar: planta Horizonte. As outras partes da biblioteca em placas de vidro */
+.mar{min-height:100svh;background:var(--noite);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(72px,11svh,130px) var(--m) clamp(28px,6svh,64px)}
+.mar h2{font-size:clamp(44px,6.4vw,104px);max-width:11ch;text-shadow:0 2px 40px rgb(4 20 70/.4)}
+.placas{display:grid;grid-template-columns:5fr 4fr 4fr;gap:clamp(14px,1.8vw,28px)}
+.placa{min-height:clamp(210px,32svh,320px);border-radius:36px;padding:28px 30px;flex-direction:column;align-items:flex-start;justify-content:space-between;white-space:normal}
+.placa b{font-size:clamp(26px,2.5vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.04}.placa i{font-style:normal;font-weight:450;font-size:17px;max-width:30ch;line-height:1.4}
+
+/* 5. fechamento: planta Retorno. A seda volta, nascendo da base */
+.fim{height:100svh;min-height:600px;background:var(--noite);text-align:center}
+.fim>div{position:absolute;inset:20svh var(--m) auto;display:grid;justify-items:center;gap:36px}
+.fim h2{font-size:clamp(46px,7.3vw,124px);max-width:12ch}
+.pe{position:absolute;inset:auto var(--m) 28px;display:flex;justify-content:space-between;gap:20px;font-size:16px;text-shadow:0 0 10px rgb(2 8 23/.6)}
+
+@media(max-width:1000px){.am,.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}.placas{grid-template-columns:1fr 1fr}.placa:first-child{grid-column:1/-1}}
+@media(max-width:760px){
+ .menu a:not(:first-child){display:none}
+ #titulo{width:auto;right:var(--m);top:14svh;font-size:clamp(46px,14.5vw,72px)}
+ .disco{left:auto;right:calc(var(--m) - 4px);top:52%;translate:0 -50%;width:112px}
+ .base{left:var(--m);justify-items:stretch}.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nome{grid-column:1/-1}.bt{padding:0 12px}
+ .painel{left:10px;right:10px;width:auto;top:auto;bottom:10px;height:min(62svh,560px)}.aberto .disco{visibility:hidden}
+ .quem{display:block}.trava{height:58svh;z-index:1;background:var(--noite)}.passos{padding:0 var(--m)}.passos div{min-height:62svh;justify-content:flex-start;padding-top:28px}.paletas{padding:0!important}
+ .trava>canvas{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}.lupa{width:130px}.passo3 .lupa{width:190px}
+ .folha{gap:12px}.folha .am,.folha:not(.filtrada) .am:nth-child(n),.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 6;grid-row:auto}.folha:not(.filtrada) .am:first-child{grid-column:1/-1}.folha:not(.filtrada) .am:nth-child(n)>div{aspect-ratio:4/3;height:auto}
+ .placas{grid-template-columns:1fr}.placa{min-height:132px;padding:22px 24px}
 }
-@media (prefers-reduced-motion:reduce){.grade li{transform:none;transition:opacity .3s}.tela,.palco{transition:none}}
-.vista #vidro{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pecas-vidro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,4vh,40px);pointer-events:none}
-.pecas-vidro[hidden],.vista #vidro[hidden]{display:none}
-.pecas-vidro .lente{pointer-events:auto;font:600 17px/1 "DM Sans",system-ui,sans-serif}
-.pecas-vidro .redonda{width:clamp(130px,min(22vw,32vh),260px);aspect-ratio:1;border-radius:50%}
-.pecas-vidro .botao{height:60px;padding:0 32px;border-radius:30px}
-.pecas-vidro .lente.escuro{color:#14161b;text-shadow:0 0 10px rgb(255 255 255/.7)}
-.link-vidro{margin-top:10px}.link-vidro a{color:inherit;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="glassmorfismo/lente.css?v=1">
 </head>
 <body>
-<header>
- <div>
-  <h1>Fundos</h1>
-  <p>Fundos animados feitos aqui, para usar nos sites das nossas empresas. Os manipuláveis respondem ao cursor e ao toque. Abra um fundo para ajustar as cores e copiar o código.</p>
-  <p class="link-vidro"><a href="plantas/">Plantas de composição →</a> · <a href="estilos/">Estilos →</a> · <a href="glassmorfismo/">Glassmorfismo real →</a> · <a href="vidro/">Vidro líquido →</a></p>
+<section class="area abre" id="abre">
+ <canvas id="fundo" aria-hidden="true"></canvas><canvas id="vidro" aria-hidden="true"></canvas>
+ <h1 class="sr">Fundos animados e vidro para sites</h1>
+ <div class="topo"><a class="marca" href="index.html">Fundos</a><nav class="lente fosca menu" data-pelicula=".42" aria-label="Principal"><a href="#colecao">Coleção</a><a href="plantas/index.html">Plantas</a><a href="estilos/index.html">Estilos</a><a href="glassmorfismo/index.html">Glassmorfismo</a></nav></div>
+ <textarea id="titulo" rows="1" maxlength="60" spellcheck="false" aria-label="Escreva o seu título">Escreva o seu título aqui</textarea>
+ <button class="lente disco" id="prox" data-solta aria-label="Próximo fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+ <div class="base">
+  <div class="linha"><span class="nome" id="nome" aria-live="polite">Seda</span><button class="lente fosca bt" id="ajustar" data-pelicula=".42">Ajustar</button><button class="lente fosca bt" id="copiar" data-pelicula=".42">Copiar código</button></div>
+  <div class="lente fosca doca" data-pelicula=".5"><div class="rolo" id="rolo" role="group" aria-label="Fundos em destaque"></div></div>
  </div>
- <p class="conta" id="conta" aria-live="polite" style="visibility:hidden"><b id="n"></b>fundos</p>
-</header>
-<div class="busca">
- <label class="campo"><span class="sr">Buscar fundo</span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-  <input type="search" id="q" placeholder="Buscar: vidro, estrelas, ondas…" autocomplete="off" spellcheck="false">
-  <button type="button" class="limpa" id="limpa" aria-label="Limpar busca" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
- </label>
- <div class="tons" id="tons" role="group" aria-label="Tom do fundo">
-  <button data-t="" aria-pressed="true">Todos</button>
-  <button data-t="claro" aria-pressed="false"><i style="background:#fff"></i>Claros</button>
-  <button data-t="escuro" aria-pressed="false"><i style="background:#16181d"></i>Escuros</button>
+ <aside class="lente fosca painel" id="painel" data-pelicula=".74" data-bisel="26" hidden aria-label="Ajustes do fundo"><div class="dentro">
+  <div class="cabe"><div><h2 id="p-nome"></h2></div><button class="x" id="fecha" aria-label="Fechar ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <fieldset><legend>Cores</legend><div class="cores" id="cores"></div></fieldset>
+  <fieldset><legend>Movimento</legend>
+   <label class="faixa">Velocidade <output></output><input type="range" data-k="velocidade" min="0" max="3" step=".05"></label>
+   <label class="faixa">Escala <output></output><input type="range" data-k="escala" min=".4" max="3" step=".05"></label>
+   <label class="faixa">Grão <output></output><input type="range" data-k="grao" min="0" max=".08" step=".002"></label></fieldset>
+  <fieldset><legend>Botão de vidro no código</legend><div class="chave" id="chave"><button data-v="" aria-pressed="true">Sem</button><button data-v="lente" aria-pressed="false">Transparente</button><button data-v="lente fosca" aria-pressed="false">Fosco</button></div></fieldset>
+  <div class="acoes"><button class="forte" id="copiar2">Copiar código</button><button id="baixar">Baixar página pronta</button><button id="original">Voltar às cores originais</button></div>
+ </div></aside>
+</section>
+
+<section class="quem" id="quem" aria-label="Como funciona">
+ <div class="trava" id="trava"><canvas id="corpo" aria-hidden="true"></canvas><canvas id="vidro2" aria-hidden="true"></canvas><button class="lente lupa" data-solta aria-label="Lente de vidro. Arraste ou use as setas."></button></div>
+ <div class="passos">
+  <div data-p="1"><h2>As suas palavras primeiro</h2><p>O título que você escreveu na abertura aparece em todos os fundos da coleção.</p></div>
+  <div data-p="2"><h2>A cor é da sua marca</h2><p>São quatro cores por fundo. Troque aqui e veja na silhueta.</p><div class="paletas" id="paletas" role="group" aria-label="Paletas da silhueta"></div></div>
+  <div data-p="3"><h2>Vidro que dobra a imagem</h2><p>Arraste a lente pelo corpo. Ela refrata cada ponto e acende com a luz do cursor.</p></div>
  </div>
-</div>
-<nav class="filtro" aria-label="Famílias" id="filtro"></nav>
-<main>
- <ul class="grade" id="grade"></ul>
- <p class="vazio" id="vazio" hidden>Nenhum fundo com esse filtro. Tente outra palavra ou limpe a busca.</p>
- <p class="origem" id="origem"></p>
+</section>
+
+<main class="col" id="colecao">
+ <div class="cab"><h2>Coleção</h2><label class="busca"><span class="sr">Buscar fundo</span><input id="q" type="search" placeholder="Buscar: água, neon, papel" autocomplete="off" spellcheck="false"></label></div>
+ <div class="fam" id="fam" role="group" aria-label="Famílias"></div>
+ <div class="folha" id="folha"></div><p class="nada" id="nada" hidden>Nada com essas palavras. Tente uma cor, um material ou um lugar.</p>
 </main>
 
-<div class="palco" id="palco" role="dialog" aria-modal="true" aria-labelledby="p-nome">
- <div class="vista" id="vista">
-  <canvas id="grande" aria-hidden="true"></canvas>
-  <div class="amostra claro" id="amostra" hidden><strong>Escalas médicas sem caos</strong><span>Texto de teste para conferir se o fundo deixa ler o que vai por cima.</span><i>Como funciona</i></div>
-  <canvas id="vidro" aria-hidden="true" hidden></canvas>
-  <div class="pecas-vidro" id="pecas-vidro" hidden><button class="lente redonda" data-solta aria-label="Lente de vidro. Arraste ou use as setas.">Arraste</button><button class="lente botao" data-solta aria-label="Botão de vidro. Arraste ou use as setas.">Como funciona</button></div>
+<section class="area mar" id="mar">
+ <canvas id="agua" aria-hidden="true"></canvas><canvas id="vidro3" aria-hidden="true"></canvas>
+ <h2>Também na biblioteca</h2>
+ <div class="placas">
+  <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="glassmorfismo/index.html"><b>Glassmorfismo real</b><i>O vidro desta página, para usar sobre foto, vídeo ou fundo.</i></a>
+  <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="plantas/index.html"><b>Plantas de composição</b><i>48 desenhos de tela, com as medidas.</i></a>
+  <a class="lente fosca placa" data-pelicula=".34" data-bisel="30" href="estilos/index.html"><b>Estilos</b><i>31 estilos de interface com exemplo vivo e CSS.</i></a>
  </div>
- <div class="painel">
-  <div class="topo">
-   <div class="nav">
-    <button class="ic" id="ant" aria-label="Fundo anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <button class="ic" id="prox" aria-label="Próximo fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-   </div>
-   <button class="ic" id="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  </div>
-  <div><h2 id="p-nome"></h2><p class="fam" id="p-fam"></p><p class="desc" id="p-desc"></p><p class="mexa" id="p-mexa" hidden>Mexa o cursor sobre o fundo ou toque nele.</p></div>
-  <fieldset><legend>Cores</legend><div class="cores" id="cores"></div></fieldset>
-  <fieldset><legend>Movimento e textura</legend>
-   <label class="faixa">Velocidade <output id="o-vel"></output><input type="range" id="r-vel" min="0" max="3" step=".05"></label>
-   <label class="faixa">Grão <output id="o-grao"></output><input type="range" id="r-grao" min="0" max=".08" step=".002"></label>
-   <label class="faixa">Escala <output id="o-esc"></output><input type="range" id="r-esc" min=".4" max="3" step=".05"></label>
-  </fieldset>
-  <fieldset><legend>Texto de teste por cima</legend>
-   <div class="opcoes" id="texto"><button data-v="" aria-pressed="true">Sem texto</button><button data-v="claro" aria-pressed="false">Texto claro</button><button data-v="escuro" aria-pressed="false">Texto escuro</button></div>
-  </fieldset>
-  <fieldset><legend>Glassmorfismo real por cima</legend>
-   <div class="opcoes" id="ops-vidro"><button data-v="" aria-pressed="true">Sem vidro</button><button data-v="lente" aria-pressed="false">Transparente</button><button data-v="lente fosca" aria-pressed="false">Fosco</button></div>
-  </fieldset>
-  <div class="acoes">
-   <button class="btn prin" id="copiar">Copiar código</button>
-   <button class="btn" id="baixar">Baixar página de exemplo</button>
-   <button class="btn" id="ajustes">Copiar ajustes</button>
-   <button class="btn" id="volta">Voltar ao original</button>
-   <p class="aviso" id="aviso" role="status"></p>
-  </div>
- </div>
-</div>
+</section>
 
-<script src="config.js"></script>
+<section class="area fim" id="fim">
+ <canvas id="fundo2" aria-hidden="true"></canvas><canvas id="vidro4" aria-hidden="true"></canvas>
+ <div><h2>Agora com o seu título</h2><button class="lente fosca bt" id="volta" data-pelicula=".3">Escrever o meu</button></div>
+ <p class="pe"><span>Fundos</span><a href="vidro/index.html">Vidro para texto comum</a></p>
+</section>
+
 <script src="motor.js?v=5"></script>
-<script src="glassmorfismo/lente.js?v=1"></script>
+<script src="glassmorfismo/lente.js?v=2"></script>
 <script>
-(async function(){
-"use strict";
-const $=s=>document.querySelector(s),grade=$("#grade"),palco=$("#palco"),calmo=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let cat=[],mini=[];
-const C=window.CONFIG||{},mob=innerWidth<640,capa=f=>"capas/"+f.slug+".webp";
-const motorTxt=fetch("motor.js?v=5").then(r=>r.text());
-const filtro={fam:"Todos",tom:"",q:""};
-const norm=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/"/g,"");
-/* tom: luz média da capa (tons.json); fundo novo sem capa usa a luz da primeira cor */
-let tons={};try{tons=await (await fetch("tons.json?v=1")).json()}catch(e){}
-const luz=h=>{const[r,g,b]=Fundos.rgb(h);return .2126*r+.7152*g+.0722*b};
-const tomDe=f=>((tons[f.slug]??luz(f.params.cores[0]))>=.5?"claro":"escuro");
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("ve");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
-/* 1. monta a grade com um catálogo */
-function monta(lista,origem){
- cat=lista;mini.forEach(m=>m.parar());mini=[];
- $("#origem").textContent=origem+" Código próprio, sem bibliotecas de terceiros.";
- $("#n").textContent=cat.length;$("#conta").style.visibility="";
- const fams=["Todos","Manipuláveis",...new Set(cat.map(f=>f.familia))];if(!fams.includes(filtro.fam))filtro.fam="Todos";
- $("#filtro").innerHTML=fams.map(f=>`<button aria-pressed="${f===filtro.fam}" data-f="${f}">${f}</button>`).join("");
- grade.innerHTML=cat.map((f,i)=>`<li data-f="${f.familia}" data-m="${f.interativo?1:0}" data-t="${tomDe(f)}" data-b="${norm([f.nome,f.descricao,f.slug,f.interativo?"manipulavel cursor toque":""].join(" "))}"><button class="peca" data-i="${i}" aria-label="${f.nome}, ${f.familia}${f.interativo?", manipulável":""}. Abrir"><div class="tela" style="background-image:url(${capa(f)})"><canvas aria-hidden="true"></canvas></div><div class="legenda"><b>${f.nome}</b><span>${f.interativo?"Manipulável · ":""}${f.familia}</span></div></button></li>`).join("");
- [...grade.querySelectorAll("canvas")].forEach((k,i)=>mini.push(Fundos.montar(k,cat[i],null,{fps:mob?15:20,res:1,inicio:i*7,capa:capa(cat[i]),cursor:cat[i].interativo?k.closest(".peca"):null})));
- [...grade.children].forEach((li,i)=>{li.style.transitionDelay=(i%3)*70+"ms";io.observe(li)});
- aplica();
- if(palco.classList.contains("aberto"))mini.forEach(m=>m.pausar(true))}
-/* 3. filtros: família, tom (claro ou escuro, pela luz média da capa) e busca por palavra, sem acento */
-function aplica(){const termos=norm(filtro.q).split(/\s+/).filter(Boolean);let k=0;
- for(const li of grade.children){const fa=filtro.fam==="Todos"||li.dataset.f===filtro.fam||(filtro.fam==="Manipuláveis"&&li.dataset.m==="1");
-  const v=fa&&(!filtro.tom||li.dataset.t===filtro.tom)&&termos.every(t=>li.dataset.b.includes(t));li.hidden=!v;if(v)k++}
- $("#n").textContent=k;$("#vazio").hidden=k>0;$("#limpa").hidden=!filtro.q}
-$("#filtro").onclick=e=>{const b=e.target.closest("button");if(!b)return;filtro.fam=b.dataset.f;
- for(const x of $("#filtro").children)x.setAttribute("aria-pressed",x===b);aplica()};
-$("#tons").onclick=e=>{const b=e.target.closest("button");if(!b)return;filtro.tom=b.dataset.t;
- for(const x of $("#tons").children)x.setAttribute("aria-pressed",x===b);aplica()};
-$("#q").oninput=e=>{filtro.q=e.target.value;aplica()};
-$("#limpa").onclick=()=>{$("#q").value="";filtro.q="";aplica();$("#q").focus()};
-addEventListener("keydown",e=>{if(e.key==="/"&&!palco.classList.contains("aberto")&&document.activeElement.tagName!=="INPUT"){e.preventDefault();$("#q").focus()}});
-grade.onclick=e=>{const b=e.target.closest(".peca");if(b)abre(+b.dataset.i,b)};
-/* 2. primeiro a cópia local, que abre na hora; depois o Supabase, que é a fonte oficial */
-const ord=o=>Array.isArray(o)?o.map(ord):o&&typeof o==="object"?Object.fromEntries(Object.keys(o).sort().map(k=>[k,ord(o[k])])):o;
-const chave=l=>JSON.stringify(l.map(f=>[f.slug,f.nome,f.familia,f.descricao,f.glsl.trim(),ord(f.params),f.modo||"tela",!!f.interativo]));
-const local=await (await fetch("catalogo.json?v=5")).json();
-monta(local,"Catálogo carregado do arquivo local.");
-if(C.url&&C.chave){(async()=>{try{
- const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),8000);
- const r=await fetch(C.url+"/rest/v1/fundos?select=slug,nome,familia,descricao,glsl,params,ordem,modo,interativo&order=ordem",{headers:{apikey:C.chave},signal:ctl.signal});clearTimeout(tm);
- if(!r.ok)return;const l=await r.json();if(!l.length)return;
- if(chave(l)!==chave(cat)){const aberto=palco.classList.contains("aberto")?cat[atual].slug:null;monta(l,"Catálogo carregado do Supabase.");
-  if(aberto){const k=cat.findIndex(f=>f.slug===aberto);if(k>=0)abre(k)}}
- else $("#origem").textContent="Catálogo conferido com o Supabase. Código próprio, sem bibliotecas de terceiros.";
-}catch(e){}})()}
+(async()=>{"use strict";
+const $=s=>document.querySelector(s),calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,toque=matchMedia("(pointer:coarse)").matches;
+const pega=(u,t="json")=>fetch(u).then(r=>r[t]());
+const [cat,tons]=await Promise.all([pega("catalogo.json?v=6"),pega("tons.json?v=1")]);
+const por=Object.fromEntries(cat.map(f=>[f.slug,f])),capa=f=>`capas/${f.slug}.webp`;
+/* identidade do site: os fundos da frente em azul e azul-marinho. "Voltar às cores originais" traz as do catálogo */
+const AZUL={seda:["#030c2b","#0a2a80","#2f78f6","#eaf3ff"],silhueta:["#020817","#7fb0ff","#ffffff","#2a66ff"],mar:["#03081a","#0c2a6b","#3f7ae0","#d6e6ff"],cetim:["#0a1c4a","#143a8c","#3f7ae0","#bcd8ff"],"funil-de-fios":["#03081a","#123a8c","#7fb0ff","#ffffff"],"globo-de-pontos":["#03081a","#123a8c","#7fb0ff","#ffffff"]};
+const frente=["seda","silhueta","mar","cetim","funil-de-fios","globo-de-pontos","causticas","eclipse","vidro-canelado","dunas","nanquim","marmore-classico"].filter(s=>por[s]);
+/* na abertura a dobra da seda sobe da esquerda para a direita (planta Diagonal ascendente) */
+const muda=(g,...p)=>p.reduce((x,[a,b])=>{if(!x.includes(a))console.warn("fundo mudou:",a);return x.replace(a,b)},g);
+const calma=[["float t=T*.06;","float t=.54+.17*sin(T*.13);"],["1.-.6*pow","1.-.38*pow"]];   /* ondula em volta do desenho, sem girar até apagar */
+const peca=s=>{const f=por[s];
+ if(s==="seda")return{...f,interativo:false,glsl:muda(f.glsl,...calma,["vec2 q=p+vec2(.2,0.);","p.x=-p.x;p+=vec2(.26,0.)+.022*vec2(sin(p.y*3.+T*.42),cos(p.x*2.6-T*.36));vec2 q=p+vec2(.2,0.);"])};
+ if(s==="silhueta")return{...f,glsl:muda(f.glsl,["tam=mix(1.,2.4,s*s)","tam=mix(1.5,3.4,s*s)"],["mix(.3,1.,borda)","mix(.5,1.,borda)"],["(.35+.65*borda)","(.5+.5*borda)"])};
+ return f};
+const ajustes=s=>{const a=JSON.parse(JSON.stringify(por[s].params));if(AZUL[s])a.cores=[...AZUL[s]];if(s==="seda")a.escala=1.4;return a};
+const luz=h=>{const[r,g,b]=Fundos.rgb(h);return .2126*r+.7152*g+.0722*b},claro=s=>AZUL[s]?false:(tons[s]??luz(por[s].params.cores[0]))>=.5;
+const RES=toque?1.5:1.75,comGL=!!window.Lente;
 
-/* 4. tela cheia com ajustes */
-let atual=0,grande=null,volta=null,aj=null;
-const ajustesDe=i=>JSON.parse(JSON.stringify(cat[i].params));
-function abre(i,de){atual=i;volta=de||volta;aj=ajustesDe(i);
- mini.forEach(m=>m.pausar(true));
- if(!grande)grande=Fundos.montar($("#grande"),cat[i],aj,{fps:30,cursor:$("#vista"),capa:capa(cat[i])});else grande.trocar(cat[i],aj,capa(cat[i]));
- grande.pausar(false);preenche();palco.classList.add("aberto");poeVidro(modoVidro);document.body.style.overflow="hidden";
- history.replaceState(null,"","#"+cat[i].slug);$("#fecha").focus()}
-function fecha(){palco.classList.remove("aberto");document.body.style.overflow="";if(grande)grande.pausar(true);if(vidro)vidro.pausar(true);clearInterval(relTom);mini.forEach(m=>m.pausar(false));
- history.replaceState(null,"",location.pathname+location.search);if(volta)volta.focus()}
-function preenche(){const f=cat[atual];$("#p-nome").textContent=f.nome;$("#p-fam").textContent=f.familia;$("#p-desc").textContent=f.descricao;$("#p-fam").textContent=(f.interativo?"Manipulável · ":"")+f.familia;$("#p-mexa").hidden=!f.interativo;
- $("#cores").innerHTML=aj.cores.map((c,i)=>`<label class="cor"><input type="color" value="${c}" data-i="${i}" aria-label="Cor ${i+1}"><span>${c.toUpperCase()}</span></label>`).join("");
- for(const[k,id,d]of[["velocidade","vel",2],["grao","grao",3],["escala","esc",2]]){$("#r-"+id).value=aj[k];$("#o-"+id).textContent=(+aj[k]).toFixed(d)}
- $("#aviso").textContent=""}
-$("#cores").oninput=e=>{const t=e.target;if(t.type!=="color")return;aj.cores[t.dataset.i]=t.value;t.nextElementSibling.textContent=t.value.toUpperCase();grande.ajustar({cores:aj.cores})};
-for(const[k,id,d]of[["velocidade","vel",2],["grao","grao",3],["escala","esc",2]])
- $("#r-"+id).oninput=e=>{aj[k]=+e.target.value;$("#o-"+id).textContent=aj[k].toFixed(d);grande.ajustar({[k]:aj[k]})};
-$("#texto").onclick=e=>{const b=e.target.closest("button");if(!b)return;for(const x of $("#texto").children)x.setAttribute("aria-pressed",x===b);
- const a=$("#amostra");a.hidden=!b.dataset.v;if(b.dataset.v)a.className="amostra "+b.dataset.v};
-/* vidro de verdade por cima do fundo aberto: refrata o próprio canvas do fundo */
-let vidro=null,modoVidro="",relTom=0;
-/* cor do texto de cada peça: mede a luz do fundo bem atrás dela, com folga para não piscar */
+/* ---------- abertura ---------- */
+const abre=$("#abre"),fundo=$("#fundo"),titulo=$("#titulo");
+let atual="seda",aj=ajustes(atual),modoVidro="";
+const motor=Fundos.montar(fundo,peca(atual),aj,{fps:30,inicio:9,ss:1.1,capa:capa(por.seda)});
+const lente=comGL?Lente.montar($("#vidro"),fundo,{zona:abre,res:RES}):null;
+/* troca: o fundo novo abre num círculo a partir do ponto tocado, já por trás do vidro */
+const mesa=document.createElement("canvas"),mc=mesa.getContext("2d",{alpha:false}),antes=document.createElement("canvas");let vez=0;
+function revela(x,y){const r=fundo.getBoundingClientRect(),w=fundo.width,h=fundo.height,k=w/r.width,cx=(x-r.left)*k,cy=(y-r.top)*k,R=Math.hypot(Math.max(cx,w-cx),Math.max(cy,h-cy)),v=++vez,t0=performance.now();
+ mesa.width=w;mesa.height=h;mc.drawImage(antes,0,0,w,h);lente.fonte(mesa);
+ const f=()=>{if(v!==vez)return;const p=Math.min(1,(performance.now()-t0)/950),e=1-Math.pow(1-p,3);
+  mc.drawImage(fundo,0,0,w,h);if(p<1){mc.save();mc.beginPath();mc.rect(0,0,w,h);mc.arc(cx,cy,Math.max(1,R*e),0,7,true);mc.clip("evenodd");mc.drawImage(antes,0,0,w,h);mc.restore();requestAnimationFrame(f)}else lente.fonte(fundo)};f()}
+function troca(s,ev){if(!por[s])return;const mesmo=s===atual;atual=s;aj=ajustes(s);
+ if(!mesmo){const anima=lente&&!calmo&&fundo.width>1;if(anima){antes.width=fundo.width;antes.height=fundo.height;antes.getContext("2d").drawImage(fundo,0,0)}
+  motor.trocar(peca(s),aj,capa(por[s]));if(anima){const r=abre.getBoundingClientRect();revela(ev&&ev.clientX?ev.clientX:r.left+r.width*.54,ev&&ev.clientX?ev.clientY:r.top+r.height*.5)}}
+ $("#nome").textContent=por[s].nome;marcaRolo();preenche();history.replaceState(null,"",s==="seda"?location.pathname:"#"+s);setTimeout(mede,500);setTimeout(mede,1100)}
+function figura(s,dentro){if(!AZUL[s]){const i=new Image();i.alt="";i.loading="lazy";i.decoding="async";i.src=capa(por[s]);return i}
+ const c=document.createElement("canvas");c.width=dentro?960:200;c.height=dentro?720:200;Fundos.desenha(c,peca(s),ajustes(s),9);return c}
+for(const s of frente){const b=document.createElement("button");b.dataset.s=s;b.setAttribute("aria-label",por[s].nome);b.append(figura(s));b.onclick=e=>troca(s,e);$("#rolo").append(b)}
+const marcaRolo=()=>{const R=$("#rolo");for(const b of R.children){const m=b.dataset.s===atual;b.setAttribute("aria-pressed",m);if(m)R.scrollTo({left:b.offsetLeft-R.clientWidth/2+26,behavior:calmo?"auto":"smooth"})}};
+const passo=(d,e)=>{const i=frente.indexOf(atual);troca(frente[(i+d+frente.length)%frente.length],e)};
+$("#prox").onclick=e=>passo(1,e);
+/* deslizar no celular */
+let x0=null,y0=0;abre.addEventListener("touchstart",e=>{x0=e.target.closest(".lente")?null:e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+abre.addEventListener("touchend",e=>{if(x0===null)return;const t=e.changedTouches[0],dx=t.clientX-x0;if(Math.abs(dx)>60&&Math.abs(dx)>1.6*Math.abs(t.clientY-y0))passo(dx<0?1:-1,t);x0=null});
+/* cor do título e do disco: mede a luz do fundo bem atrás */
 const am=document.createElement("canvas").getContext("2d",{willReadFrequently:true});am.canvas.width=am.canvas.height=8;
-function tomPecas(){const g=$("#grande"),r=g.getBoundingClientRect();if(!r.width)return;
- for(const b of $("#pecas-vidro").children){const q=b.getBoundingClientRect(),k=g.width/r.width,h=q.height*.5;
-  try{am.drawImage(g,(q.left-r.left+q.width*.15)*k,(q.top-r.top+h*.5)*k,q.width*.7*k,h*k,0,0,8,8);const d=am.getImageData(0,0,8,8).data;let l=0;for(let i=0;i<256;i+=4)l+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/16320;
-   b.classList.toggle("escuro",l>(b.classList.contains("escuro")?.56:.64))}catch(e){}}}
-function poeVidro(v){modoVidro=v;for(const x of $("#ops-vidro").children)x.setAttribute("aria-pressed",x.dataset.v===v);
- $("#vidro").hidden=$("#pecas-vidro").hidden=!v;
- for(const b of $("#pecas-vidro").children)b.classList.toggle("fosca",v.includes("fosca"));
- if(v&&!vidro&&window.Lente)vidro=Lente.montar($("#vidro"),$("#grande"),{zona:$("#vista")});
- clearInterval(relTom);if(v&&palco.classList.contains("aberto")){setTimeout(tomPecas,350);relTom=setInterval(tomPecas,600)}
- if(vidro)vidro.pausar(!v||!palco.classList.contains("aberto"))}
-$("#ops-vidro").onclick=e=>{const b=e.target.closest("button");if(b)poeVidro(b.dataset.v)};
-$("#fecha").onclick=fecha;
-$("#ant").onclick=()=>abre((atual-1+cat.length)%cat.length);
-$("#prox").onclick=()=>abre((atual+1)%cat.length);
-$("#volta").onclick=()=>{aj=ajustesDe(atual);grande.trocar(cat[atual],aj);preenche();$("#aviso").textContent="Ajustes originais de volta."};
-addEventListener("keydown",e=>{if(!palco.classList.contains("aberto"))return;
- if(e.key==="Escape")fecha();if(e.target.type==="range")return;
- if(e.key==="ArrowRight")$("#prox").click();if(e.key==="ArrowLeft")$("#ant").click();
- if(e.key==="Tab"){const fs=[...palco.querySelectorAll("button,input")],a=fs[0],z=fs[fs.length-1];
-  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+const brilho=(el,k,r)=>{const q=el.getBoundingClientRect();if(!q.width)return null;am.drawImage(fundo,(q.left-r.left)*k,(q.top-r.top)*k,q.width*k,q.height*k,0,0,8,8);const d=am.getImageData(0,0,8,8).data;let l=0;for(let i=0;i<256;i+=4)l+=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/16320;return l};
+function mede(){if(scrollY>innerHeight||!fundo.width)return;const r=fundo.getBoundingClientRect(),k=fundo.width/r.width;
+ for(const el of[titulo,$("#prox"),$(".marca"),$("#nome")]){const l=brilho(el,k,r);if(l!==null)el.classList.toggle("escuro",l>(el.classList.contains("escuro")?.52:.6))}
+ /* vidro com texto branco: a película engrossa conforme o fundo clareia */
+ for(const el of abre.querySelectorAll(".menu,.bt,.doca")){const l=brilho(el,k,r);if(l!==null)el.dataset.pelicula=(.42+.36*Math.max(0,Math.min(1,(l-.3)/.45))).toFixed(2)}}
+setInterval(mede,1500);
 
-/* 5. exportar */
-const def=()=>({slug:cat[atual].slug,modo:cat[atual].modo||"tela",interativo:!!cat[atual].interativo,glsl:cat[atual].glsl,params:aj});
-async function trecho(){const m=await motorTxt,d=def(),id="fundo-"+d.slug;let v1="",v2="";
- if(modoVidro){const[css,js]=await Promise.all(["css","js"].map(x=>fetch("glassmorfismo/lente."+x+"?v=1").then(r=>r.text())));
-  v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>
-<a class="${modoVidro} botao-vidro" href="#">Como funciona</a>
-<style>
-${css}.botao-vidro{height:60px;padding:0 32px;margin:40px;border-radius:30px;font:600 17px system-ui,sans-serif${tomDe(cat[atual])==="claro"?";color:#14161b;text-shadow:0 0 10px rgb(255 255 255/.7)":""}}
-</style>
-`;v2=`
-<script>
-${js.trim()}
-<\/script>`}
- return `<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>
-${v1}<script>
-${m.trim()}
-<\/script>
-<script>
-Fundos.montar(document.getElementById("${id}"),${JSON.stringify(d)},null,{fps:30,cursor:document.body,capa:${JSON.stringify(new URL(capa(cat[atual]),location.href).href)}});
-<\/script>${v2}`}
-function avisa(t){$("#aviso").textContent=t}
-async function copia(txt,ok){try{await navigator.clipboard.writeText(txt);avisa(ok)}catch(e){avisa("Não deu para copiar aqui. Use Baixar página de exemplo.")}}
-$("#copiar").onclick=async()=>copia(await trecho(),"Código copiado. Cole antes do fim do <body> do site.");
-$("#ajustes").onclick=()=>copia(JSON.stringify({slug:cat[atual].slug,...aj}),"Ajustes copiados. Mande para o Claude salvar como variação.");
-$("#baixar").onclick=async()=>{const t=await trecho(),f=cat[atual];
- const html=`<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${f.nome}</title>\n<style>html,body{margin:0;min-height:100vh;font-family:system-ui,sans-serif}</style>\n</head>\n<body>\n${t}\n</body>\n</html>\n`;
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([html],{type:"text/html"}));a.download="fundo-"+f.slug+".html";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);avisa("Página baixada.")};
+/* título: vale para a coleção inteira */
+const PADRAO=titulo.value;
+const escreve=()=>{titulo.style.height="auto";titulo.style.height=titulo.scrollHeight+"px";const t=titulo.value.trim()||PADRAO;for(const e of document.querySelectorAll(".am em"))e.textContent=t};
+titulo.oninput=escreve;titulo.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();titulo.blur()}};titulo.onfocus=()=>{if(titulo.value===PADRAO)titulo.select()};titulo.onblur=()=>{if(!titulo.value.trim()){titulo.value=PADRAO;escreve()}};
+addEventListener("resize",escreve);document.fonts.ready.then(escreve);
 
-/* abrir direto por endereço: .../#vidro-liquido */
-const[h,hv]=location.hash.slice(1).split("+"),k=cat.findIndex(f=>f.slug===h);if(k>=0){if(hv==="vidro")modoVidro="lente";abre(k)}
-window.__pronto=1;
+/* ---------- ajustes ---------- */
+const painel=$("#painel");
+function preenche(){$("#p-nome").textContent=por[atual].nome;
+ $("#cores").replaceChildren(...aj.cores.map((c,i)=>{const n=document.createElement("input");n.type="color";n.value=c;n.setAttribute("aria-label","Cor "+(i+1));n.oninput=()=>{aj.cores[i]=n.value;motor.ajustar({cores:aj.cores});mede()};return n}));
+ for(const r of painel.querySelectorAll("[data-k]")){r.value=aj[r.dataset.k];rot(r)}}
+const rot=r=>{r.previousElementSibling.textContent=(+r.value).toLocaleString("pt-BR",{maximumFractionDigits:3});r.style.setProperty("--v",(r.value-r.min)/(r.max-r.min)*100+"%")};
+painel.oninput=e=>{const r=e.target;if(!r.dataset.k)return;aj[r.dataset.k]=+r.value;rot(r);motor.ajustar({[r.dataset.k]:aj[r.dataset.k]})};
+const abrePainel=v=>{painel.hidden=!v;abre.classList.toggle("aberto",v);(v?$("#fecha"):$("#ajustar")).focus({preventScroll:true})};
+$("#ajustar").onclick=()=>abrePainel(true);$("#fecha").onclick=()=>abrePainel(false);addEventListener("keydown",e=>{if(e.key==="Escape"&&!painel.hidden)abrePainel(false)});
+$("#chave").onclick=e=>{const b=e.target.closest("button");if(!b)return;modoVidro=b.dataset.v;[...$("#chave").children].forEach((x,i)=>{x.setAttribute("aria-pressed",x===b);if(x===b)$("#chave").style.setProperty("--i",i)})};
+$("#original").onclick=()=>{aj=JSON.parse(JSON.stringify(por[atual].params));motor.ajustar(aj);preenche();mede()};
+
+/* ---------- código ---------- */
+async function trecho(){const f=peca(atual),d={slug:f.slug,modo:f.modo||"tela",interativo:!!f.interativo,glsl:f.glsl,params:aj},id="fundo-"+f.slug,F="</scr"+"ipt>",A="<scr"+"ipt>",js=await pega("motor.js?v=5","text");let v1="",v2="";
+ if(modoVidro){const[css,l]=await Promise.all([pega("glassmorfismo/lente.css?v=2","text"),pega("glassmorfismo/lente.js?v=2","text")]);
+  v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>\n<a class="${modoVidro} botao-vidro" href="#">Começar</a>\n<style>\n${css}.botao-vidro{height:60px;padding:0 32px;margin:40px;border-radius:30px;font:600 17px system-ui,sans-serif${titulo.classList.contains("escuro")?";color:#0c1226;text-shadow:0 0 10px rgb(255 255 255/.6)":""}}\n</style>\n`;v2=`\n${A}\n${l.trim()}\n${F}`}
+ return`<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>\n${v1}${A}\n${js.trim()}\n${F}\n${A}\nFundos.montar(document.getElementById("${id}"),${JSON.stringify(d)},null,{fps:30});\n${F}${v2}`}
+const diz=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1900)};
+const copia=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(await trecho());diz(b,"Copiado")}catch(x){diz(b,"Não copiou")}};
+$("#copiar").onclick=copia;$("#copiar2").onclick=copia;
+$("#baixar").onclick=async e=>{const b=e.currentTarget,t=document.createElement("i");t.textContent=titulo.value.trim();const esc=titulo.classList.contains("escuro");
+ const h=`<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${t.innerHTML}</title>\n<style>body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:${esc?"#0c1226":"#fff"}}h1{font-size:clamp(46px,7.3vw,124px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:9em;margin:0;padding:14vh 5vw 0}</style>\n</head>\n<body>\n<h1>${t.innerHTML}</h1>\n${await trecho()}\n</body>\n</html>\n`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download=`fundo-${atual}.html`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);diz(b,"Baixada")};
+
+/* ---------- coleção ---------- */
+const ordem=[...["seda","causticas","silhueta","eclipse","mar","vidro-canelado"],...frente].filter((s,i,a)=>por[s]&&a.indexOf(s)===i);const todos=[...ordem,...cat.map(f=>f.slug).filter(s=>!ordem.includes(s))];
+const sem=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();let viva=null;
+for(const s of todos){const f=por[s],b=document.createElement("button"),d=document.createElement("div"),em=document.createElement("em"),n=document.createElement("span");b.className="am"+(claro(s)?" claro":"");b.dataset.b=sem([f.nome,f.descricao,f.familia].join(" "));b.dataset.f=f.familia;b.setAttribute("aria-label",f.nome+". Abrir na tela inteira");
+ d.append(figura(s,1),em);n.textContent=f.nome;b.append(d,n);
+ b.onclick=()=>{para();troca(s);scrollTo({top:0,behavior:calmo?"auto":"smooth"})};
+ /* só a peça sob o cursor se mexe */
+ if(!toque&&!calmo){b.onpointerenter=()=>{para();const k=document.createElement("canvas");d.insertBefore(k,em);viva={k,m:Fundos.montar(k,peca(s),ajustes(s),{fps:30,ss:1,inicio:9})}};b.onpointerleave=para}
+ $("#folha").append(b)}
+function para(){if(viva){viva.m.parar();viva.k.remove();viva=null}}
+let fam="Todos";const filtra=()=>{const t=sem($("#q").value).split(/\s+/).filter(Boolean);let k=0;for(const b of $("#folha").children){const v=(fam==="Todos"||b.dataset.f===fam)&&t.every(x=>b.dataset.b.includes(x));b.hidden=!v;k+=v}$("#folha").classList.toggle("filtrada",fam!=="Todos"||t.length>0);$("#nada").hidden=k>0};
+for(const n of["Todos",...new Set(cat.map(f=>f.familia))]){const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==="Todos");b.onclick=()=>{fam=n;for(const x of $("#fam").children)x.setAttribute("aria-pressed",x===b);filtra()};$("#fam").append(b)}
+$("#q").oninput=filtra;
+
+/* ---------- silhueta, mar e fechamento: só nascem perto da tela ---------- */
+const perto=(el,f)=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:"60% 0px"}).observe(el);
+const PAL=[["#7fb0ff","#ffffff","#2a66ff"],["#ff9d6e","#fff0e2","#ff5a2a"],["#7fe3b4","#f0fff6","#14b87a"],["#e6a6ff","#fff2ff","#b04bff"]];
+let corpo=null;
+PAL.forEach((c,i)=>{const b=document.createElement("button");b.style.background=`radial-gradient(circle at 34% 28%,${c[1]},${c[0]} 45%,${c[2]})`;b.setAttribute("aria-label",["Azul","Laranja","Verde","Lilás"][i]);b.setAttribute("aria-pressed",!i);b.onclick=()=>{for(const x of $("#paletas").children)x.setAttribute("aria-pressed",x===b);if(corpo)corpo.ajustar({cores:["#020817",...c]})};$("#paletas").append(b)});
+perto($("#quem"),()=>{corpo=Fundos.montar($("#corpo"),peca("silhueta"),{cores:["#020817",...PAL[0]],pontos:toque?45000:90000},{fps:30,ss:1,cursor:false});if(comGL)Lente.montar($("#vidro2"),$("#corpo"),{zona:$("#trava"),res:RES,passo:15})});
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)$("#quem").className="quem passo"+e.target.dataset.p},{rootMargin:"-45% 0px -45% 0px"});document.querySelectorAll(".passos>[data-p]").forEach(d=>io.observe(d));
+perto($("#mar"),()=>{Fundos.montar($("#agua"),por.mar,{cores:AZUL.mar},{fps:30,ss:1,inicio:6});if(comGL)Lente.montar($("#vidro3"),$("#agua"),{zona:$("#mar"),res:RES})});
+perto($("#fim"),()=>{Fundos.montar($("#fundo2"),{...peca("seda"),glsl:muda(por.seda.glsl,...calma,["vec2 q=p+vec2(.2,0.);","p=vec2(length((p-vec2(0.,-1.02))*vec2(.8,1.))*1.75-1.42,p.x*.2+.02*sin(T*.3));vec2 q=p+vec2(.2,0.);"])},{cores:AZUL.seda},{fps:30,ss:1,inicio:9});if(comGL)Lente.montar($("#vidro4"),$("#fundo2"),{zona:$("#fim"),res:RES})});
+$("#volta").onclick=()=>{scrollTo({top:0,behavior:calmo?"auto":"smooth"});setTimeout(()=>titulo.focus({preventScroll:true}),calmo?0:700)};
+
+const h=location.hash.slice(1).split("+")[0];marcaRolo();preenche();escreve();if(por[h]&&h!=="seda")troca(h);mede();window.__pronto=1;
 })();
 </script>
 </body>

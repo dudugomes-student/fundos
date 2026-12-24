@@ -1,0 +1,28 @@
+/* identidade das páginas internas: marinho, cabeçalho de Seda azul e menu de vidro */
+html{background:#020817!important;color:#f3f7ff}
+.topo.cabecalho{position:relative;isolation:isolate;overflow:hidden;max-width:none;margin:0;min-height:min(74svh,720px);display:flex;flex-direction:column;justify-content:flex-end;padding:120px clamp(20px,5vw,96px) clamp(36px,6svh,64px);background:#020817}
+.cabecalho>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1}
+.cabecalho .volta{display:none}
+.cabecalho h1{margin:0;font-weight:500;letter-spacing:-.04em;font-size:clamp(46px,7.3vw,124px);line-height:.98;text-shadow:0 2px 40px rgb(2 8 23/.4)}
+.cabecalho h1 em{font:inherit;letter-spacing:inherit;color:inherit}
+.cabecalho p{color:#e2ebff;margin-top:22px;max-width:52ch;text-shadow:0 1px 16px rgb(2 8 23/.6)}
+.cabecalho .legenda{color:#e2ebff;margin-top:26px}
+.barra-site{position:absolute;inset:max(20px,env(safe-area-inset-top)) clamp(20px,5vw,96px) auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.barra-site .marca{font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-decoration:none}
+.barra-site .menu{height:52px;border-radius:26px;padding:0 8px;cursor:default;font-weight:550}
+.barra-site .menu a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font-size:16px;color:#fff;text-decoration:none;transition:background .25s}
+.barra-site .menu a:hover{background:rgb(255 255 255/.14)}.barra-site .menu a[aria-current]{background:rgb(255 255 255/.18)}
+.barra-busca,.filtros{background:rgb(4 13 40/.9)!important;border:0!important}
+.barra-busca input,.filtros input{border:0!important;background:#0d1f52!important}
+.barra-busca input::placeholder,.filtros input::placeholder{color:#a9bbe0!important}
+.cats button:not([aria-pressed=true]),.filtros button:not([aria-pressed=true]){background:none;color:#a9bbe0}
+.cats button:hover:not([aria-pressed=true]),.filtros button:hover:not([aria-pressed=true]){color:#fff}
+:root{--lilas:#8fb8ff!important}
+.txt .n,.n{color:#8fb8ff!important}
+.planta,.estilo{border-color:rgb(143 184 255/.14)!important}
+.texto h2,.txt h2,.bloco h2{font-weight:500!important}
+.fund li{border:0!important;background:#0d1f52}
+figure svg{border-radius:22px!important}
+.bloco{border-color:rgb(143 184 255/.14)!important}.ajustes input{accent-color:#3f86ff!important}pre{background:#071338!important}
+.palco~.bloco,.palco{font-family:"DM Sans",system-ui,sans-serif}
+@media(max-width:760px){.barra-site .menu a:not([href*=colecao]){display:none}.topo.cabecalho{min-height:64svh}}

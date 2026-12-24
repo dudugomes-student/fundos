@@ -203,12 +203,12 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 </section>
 
 <script src="motor.js?v=5"></script>
-<script src="glassmorfismo/lente.js?v=2"></script>
+<script src="glassmorfismo/lente.js?v=3"></script>
 <script>
 (async()=>{"use strict";
 const $=s=>document.querySelector(s),calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,toque=matchMedia("(pointer:coarse)").matches;
 const pega=(u,t="json")=>fetch(u).then(r=>r[t]());
-const [cat,tons]=await Promise.all([pega("catalogo.json?v=6"),pega("tons.json?v=1")]);
+const [cat,tons]=await Promise.all([pega("catalogo.json?v=7"),pega("tons.json?v=1")]);
 const por=Object.fromEntries(cat.map(f=>[f.slug,f])),capa=f=>`capas/${f.slug}.webp`;
 /* identidade do site: os fundos da frente em azul e azul-marinho. "Voltar às cores originais" traz as do catálogo */
 const AZUL={seda:["#030c2b","#0a2a80","#2f78f6","#eaf3ff"],silhueta:["#020817","#7fb0ff","#ffffff","#2a66ff"],mar:["#03081a","#0c2a6b","#3f7ae0","#d6e6ff"],cetim:["#0a1c4a","#143a8c","#3f7ae0","#bcd8ff"],"funil-de-fios":["#03081a","#123a8c","#7fb0ff","#ffffff"],"globo-de-pontos":["#03081a","#123a8c","#7fb0ff","#ffffff"]};
@@ -275,7 +275,7 @@ $("#original").onclick=()=>{aj=JSON.parse(JSON.stringify(por[atual].params));mot
 
 /* ---------- código ---------- */
 async function trecho(){const f=peca(atual),d={slug:f.slug,modo:f.modo||"tela",interativo:!!f.interativo,glsl:f.glsl,params:aj},id="fundo-"+f.slug,F="</scr"+"ipt>",A="<scr"+"ipt>",js=await pega("motor.js?v=5","text");let v1="",v2="";
- if(modoVidro){const[css,l]=await Promise.all([pega("glassmorfismo/lente.css?v=2","text"),pega("glassmorfismo/lente.js?v=2","text")]);
+ if(modoVidro){const[css,l]=await Promise.all([pega("glassmorfismo/lente.css?v=2","text"),pega("glassmorfismo/lente.js?v=3","text")]);
   v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>\n<a class="${modoVidro} botao-vidro" href="#">Começar</a>\n<style>\n${css}.botao-vidro{height:60px;padding:0 32px;margin:40px;border-radius:30px;font:600 17px system-ui,sans-serif${titulo.classList.contains("escuro")?";color:#0c1226;text-shadow:0 0 10px rgb(255 255 255/.6)":""}}\n</style>\n`;v2=`\n${A}\n${l.trim()}\n${F}`}
  return`<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>\n${v1}${A}\n${js.trim()}\n${F}\n${A}\nFundos.montar(document.getElementById("${id}"),${JSON.stringify(d)},null,{fps:30});\n${F}${v2}`}
 const diz=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1900)};

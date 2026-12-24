@@ -86,28 +86,32 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .paletas{display:flex;gap:12px;flex-wrap:wrap;flex-direction:row!important;min-height:0!important;justify-content:flex-start!important}
 .paletas button{width:60px;height:60px;border:0;border-radius:50%;padding:0;transition:scale .35s var(--saida)}.paletas button:hover{scale:1.1}.paletas button[aria-pressed=true]{box-shadow:0 0 0 3px var(--noite),0 0 0 5px #fff}
 
-/* 3. coleção */
-.col{padding:clamp(72px,10vw,150px) var(--m);background:linear-gradient(var(--noite),var(--fundo2) 340px)}
-.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}
-.cab h2{font-size:clamp(46px,7vw,112px)}
-.busca{flex:0 1 380px;position:relative}.busca input{width:100%;height:56px;border:0;border-radius:28px;background:var(--sup);padding:0 24px;font-size:17px;transition:background .25s}.busca input::placeholder{color:var(--suave)}.busca input:hover{background:#122968}
-.fam{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:36px calc(-1*var(--m)) 28px;padding:0 var(--m)}
-.fam button{flex:none;border:0;background:none;height:48px;padding:0 18px;border-radius:24px;color:var(--suave);transition:background .3s,color .3s}.fam button:first-child{margin-left:-18px}
-.fam button:hover{color:#fff}.fam button[aria-pressed=true]{background:#fff;color:#0b1533;font-weight:600}.fam button:first-child[aria-pressed=true]{margin-left:0}
+/* 3. coleção: plataforma */
+.palco{position:relative;padding-bottom:14px;background:var(--noite)}.abre{position:sticky!important;top:0}
+/* plataforma branca: sobe por cima da seda, que fica de moldura */
+.col{position:relative;z-index:5;margin:0 14px;border-radius:clamp(32px,3.6vw,54px);overflow:clip;background:#f6f7fa;color:#10131c;color-scheme:light;display:grid;grid-template-columns:282px 1fr;box-shadow:0 -14px 70px rgb(1 6 24/.4)}
+.lado{background:#e6e9f1;padding:30px 16px}.lado>div{position:sticky;top:24px;display:grid;gap:20px}
+.pecas{padding:clamp(36px,4vw,64px) clamp(20px,3.4vw,60px) 64px}
+.col :focus-visible{outline-color:#1f5fe0}
+.pecas h2{font-size:clamp(40px,4.6vw,76px);margin-bottom:clamp(24px,2.6vw,40px)}
+.busca input{width:100%;height:52px;border:0;border-radius:26px;background:#fff;padding:0 20px;font-size:16px}.busca input::placeholder{color:#545b6c;opacity:1}
+.fam{display:grid;gap:2px}
+.fam button{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;background:none;min-height:46px;padding:0 16px;border-radius:17px;font-size:16px;font-weight:500;white-space:nowrap;text-align:left;transition:background .25s}.fam sup{font-size:14px;color:#545b6c;vertical-align:0;line-height:1;font-variant-numeric:tabular-nums}
+.fam button:hover{background:rgb(255 255 255/.5)}.fam button[aria-pressed=true]{background:#fff;font-weight:600}
 .folha{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(12px,1.4vw,24px)}
 .am{grid-column:span 3;border:0;padding:0;background:none;text-align:left;border-radius:22px;content-visibility:auto;contain-intrinsic-size:auto 240px}
 .am[hidden]{display:none}
-.am>div{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:var(--sup);container-type:inline-size;transition:border-radius .5s var(--saida)}
+.am>div{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#dfe4ee;container-type:inline-size;transition:border-radius .5s var(--saida)}
 .am:hover>div{border-radius:38px}
 .am img,.am canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .am>div::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgb(2 8 23/.62))}.am.claro>div::after{background:linear-gradient(transparent,rgb(255 255 255/.55))}
 .am em{z-index:1;position:absolute;inset:auto 7cqw 7cqw;font-style:normal;font-weight:500;font-size:10.5cqw;line-height:1;letter-spacing:-.04em;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.08em;text-shadow:0 1px 14px rgb(2 8 23/.45)}
 .am.claro em{color:#0c1226;text-shadow:0 1px 14px rgb(255 255 255/.5)}
-.am span{display:block;margin:12px 4px 10px;font-size:16px;color:#d5e0f8}
+.am span{display:block;margin:12px 6px 10px;font-size:16px;font-weight:550;color:#10131c}
 .folha:not(.filtrada) .am:nth-child(1){grid-column:span 7;grid-row:span 2}.folha:not(.filtrada) .am:nth-child(1)>div{aspect-ratio:auto;height:calc(100% - 46px)}
 .folha:not(.filtrada) .am:nth-child(2),.folha:not(.filtrada) .am:nth-child(3){grid-column:span 5}.folha:not(.filtrada) .am:nth-child(-n+3):nth-child(n+2)>div{aspect-ratio:16/9}
 .folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}
-.nada{color:var(--suave);padding:40px 0}
+.nada{color:#545b6c;padding:40px 0}
 
 /* 4. mar: planta Horizonte. As outras partes da biblioteca em placas de vidro */
 .mar{min-height:100svh;background:var(--noite);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(72px,11svh,130px) var(--m) clamp(28px,6svh,64px)}
@@ -122,6 +126,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .fim h2{font-size:clamp(46px,7.3vw,124px);max-width:12ch}
 .pe{position:absolute;inset:auto var(--m) 28px;display:flex;justify-content:space-between;gap:20px;font-size:16px;text-shadow:0 0 10px rgb(2 8 23/.6)}
 
+@media(max-width:1180px){.col{grid-template-columns:240px 1fr}.fam button{font-size:15px;padding:0 12px}}
 @media(max-width:1000px){.am,.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}.placas{grid-template-columns:1fr 1fr}.placa:first-child{grid-column:1/-1}}
 @media(max-width:760px){
  .menu a:not(:first-child){display:none}
@@ -132,12 +137,14 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
  .quem{display:block}.trava{height:58svh;z-index:1;background:var(--noite)}.passos{padding:0 var(--m)}.passos div{min-height:62svh;justify-content:flex-start;padding-top:28px}.paletas{padding:0!important}
  .trava>canvas{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}.lupa{width:130px}.passo3 .lupa{width:190px}
  .folha{gap:12px}.folha .am,.folha:not(.filtrada) .am:nth-child(n),.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 6;grid-row:auto}.folha:not(.filtrada) .am:first-child{grid-column:1/-1}.folha:not(.filtrada) .am:nth-child(n)>div{aspect-ratio:4/3;height:auto}
+ .col{margin:0 8px;display:block}.lado{padding:16px 0 14px}.lado>div{position:static;gap:12px}.busca{margin:0 16px}.fam{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}.fam button{flex:none;min-height:44px}.pecas{padding:28px 16px 40px}
  .placas{grid-template-columns:1fr}.placa{min-height:132px;padding:22px 24px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div class="palco">
 <section class="area abre" id="abre">
  <canvas id="fundo" aria-hidden="true"></canvas><canvas id="vidro" aria-hidden="true"></canvas>
  <h1 class="sr">Fundos animados e vidro para sites</h1>
@@ -160,6 +167,12 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
  </div></aside>
 </section>
 
+<main class="col" id="colecao">
+ <div class="lado"><div><label class="busca"><span class="sr">Buscar fundo</span><input id="q" type="search" placeholder="Buscar: água, neon, papel" autocomplete="off" spellcheck="false"></label><div class="fam" id="fam" role="group" aria-label="Famílias"></div></div></div>
+ <div class="pecas"><h2>Coleção</h2><div class="folha" id="folha"></div><p class="nada" id="nada" hidden>Nada com essas palavras. Tente uma cor, um material ou um lugar.</p></div>
+</main>
+</div>
+
 <section class="quem" id="quem" aria-label="Como funciona">
  <div class="trava" id="trava"><canvas id="corpo" aria-hidden="true"></canvas><canvas id="vidro2" aria-hidden="true"></canvas><button class="lente lupa" data-solta aria-label="Lente de vidro. Arraste ou use as setas."></button></div>
  <div class="passos">
@@ -168,12 +181,6 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
   <div data-p="3"><h2>Vidro que dobra a imagem</h2><p>Arraste a lente pelo corpo. Ela refrata cada ponto e acende com a luz do cursor.</p></div>
  </div>
 </section>
-
-<main class="col" id="colecao">
- <div class="cab"><h2>Coleção</h2><label class="busca"><span class="sr">Buscar fundo</span><input id="q" type="search" placeholder="Buscar: água, neon, papel" autocomplete="off" spellcheck="false"></label></div>
- <div class="fam" id="fam" role="group" aria-label="Famílias"></div>
- <div class="folha" id="folha"></div><p class="nada" id="nada" hidden>Nada com essas palavras. Tente uma cor, um material ou um lugar.</p>
-</main>
 
 <section class="area mar" id="mar">
  <canvas id="agua" aria-hidden="true"></canvas><canvas id="vidro3" aria-hidden="true"></canvas>
@@ -287,8 +294,10 @@ for(const s of todos){const f=por[s],b=document.createElement("button"),d=docume
  $("#folha").append(b)}
 function para(){if(viva){viva.m.parar();viva.k.remove();viva=null}}
 let fam="Todos";const filtra=()=>{const t=sem($("#q").value).split(/\s+/).filter(Boolean);let k=0;for(const b of $("#folha").children){const v=(fam==="Todos"||b.dataset.f===fam)&&t.every(x=>b.dataset.b.includes(x));b.hidden=!v;k+=v}$("#folha").classList.toggle("filtrada",fam!=="Todos"||t.length>0);$("#nada").hidden=k>0};
-for(const n of["Todos",...new Set(cat.map(f=>f.familia))]){const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed",n==="Todos");b.onclick=()=>{fam=n;for(const x of $("#fam").children)x.setAttribute("aria-pressed",x===b);filtra()};$("#fam").append(b)}
+for(const n of["Todos",...new Set(cat.map(f=>f.familia))]){const b=document.createElement("button"),q=document.createElement("sup");q.textContent=n==="Todos"?cat.length:cat.filter(f=>f.familia===n).length;b.append(n,q);b.setAttribute("aria-pressed",n==="Todos");b.onclick=()=>{fam=n;for(const x of $("#fam").children)x.setAttribute("aria-pressed",x===b);filtra()};$("#fam").append(b)}
 $("#q").oninput=filtra;
+/* coberta pela plataforma, a abertura descansa */
+let coberta=false;const cobre=()=>{const c=$("#colecao").getBoundingClientRect().top<=0;if(c!==coberta){coberta=c;motor.pausar(c);if(lente)lente.pausar(c)}};addEventListener("scroll",cobre,{passive:true});
 
 /* ---------- silhueta, mar e fechamento: só nascem perto da tela ---------- */
 const perto=(el,f)=>new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){o.disconnect();f()}},{rootMargin:"60% 0px"}).observe(el);

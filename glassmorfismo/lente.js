@@ -108,7 +108,9 @@ function montar(cv,fonte,op={}){
     /* cena */
     const[fw,fh]=lado(),der=!viva&&op.deriva!==false&&!calmo.matches,z=der?1.07:1,k=Math.max(w/fw,h/fh)*z,uw=w/(fw*k),uh=h/(fh*k),s=der?1:0,mx=(1-uw)/2,my=(1-uh)/2,fx=op.foco?op.foco[0]:.5;
     const ox=lim(lim(fx-uw/2,0,1-uw)+s*Math.sin(relogio*.11)*.022,0,1-uw),oy=lim(my+s*Math.cos(relogio*.083)*.014,0,1-uh);
-    gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,tf);gl.uniform4f(C.u.u_uv,ox,oy,uw,uh);gl.bindFramebuffer(gl.FRAMEBUFFER,cena.f);gl.viewport(0,0,w,h);quad(C.u.u_q,-1,-1,1,1);
+    gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,tf);
+    if(op.recorte){const q=fonte.getBoundingClientRect();gl.uniform4f(C.u.u_uv,(r.left-q.left)/q.width,(r.top-q.top)/q.height,r.width/q.width,r.height/q.height)}   /* canvas menor que a fonte: mostra só o pedaço certo */
+    else gl.uniform4f(C.u.u_uv,ox,oy,uw,uh);gl.bindFramebuffer(gl.FRAMEBUFFER,cena.f);gl.viewport(0,0,w,h);quad(C.u.u_q,-1,-1,1,1);
     gl.bindFramebuffer(gl.FRAMEBUFFER,b1.f);gl.viewport(0,0,bw,bh);quad(C.u.u_q,-1,-1,1,1);
     gl.useProgram(Bl.p);const db=(op.desfoque||15)/20;   /* px de tela por passo, em texels do quadro de 1/5 */
     for(const[de,pa,x,y]of[[b1,b2,db/bw,0],[b2,b1,0,db/bh]]){gl.bindTexture(gl.TEXTURE_2D,de.t);gl.bindFramebuffer(gl.FRAMEBUFFER,pa.f);gl.uniform2f(Bl.u.u_d,x,y);quad(Bl.u.u_q,-1,-1,1,1)}
@@ -140,7 +142,7 @@ function montar(cv,fonte,op={}){
   cv.addEventListener("webglcontextlost",()=>{morto=true;document.documentElement.classList.add("sem-lente")});
   document.documentElement.classList.add("com-lente");requestAnimationFrame(a=>{ult=a;quadro(a)});
   return{fonte:fonteNova,pausar(p){pausa=!!p;parado=false;des=0;sujo=true},desmontar(){morto=true;mo.disconnect()},op}}
-window.Lente={montar,versao:"1.4"};
+window.Lente={montar,versao:"1.5"};
 /* montagem pela marcação: <canvas data-lente> logo depois da fonte (canvas, img ou video) */
 document.querySelectorAll("canvas[data-lente]").forEach(c=>{const f=c.previousElementSibling,vai=()=>c._lente=montar(c,f,{zona:c.parentElement});
   f instanceof HTMLImageElement&&!f.complete?f.addEventListener("load",vai,{once:true}):vai()});

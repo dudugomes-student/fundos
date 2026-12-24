@@ -60,7 +60,7 @@ figcaption{margin-top:8px;font-size:12px;color:var(--t3)}
 @media (max-width:1023px){.planta{grid-template-columns:1fr}}
 @media (max-width:560px){.desenhos{grid-template-columns:1fr}.desenhos .m{max-width:58%;margin:0 auto}}
 </style>
-<link rel="stylesheet" href="../tema.css?v=2">
+<link rel="stylesheet" href="../tema.css?v=3">
 </head>
 <body>
 <header class="topo">
@@ -718,7 +718,7 @@ function aplica(){const q=norm(document.getElementById("q").value.trim());let n=
 document.getElementById("q").addEventListener("input",aplica);
 document.querySelectorAll("#cats button").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.c;document.querySelectorAll("#cats button").forEach(x=>x.setAttribute("aria-pressed",x===b));aplica()}));
 </script>
-<script src="../motor.js?v=5"></script>
+<script src="../motor.js?v=6"></script>
 <script src="../tema.js?v=2"></script>
 </body>
 </html>

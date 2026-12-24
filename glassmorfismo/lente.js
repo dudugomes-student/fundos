@@ -10,7 +10,12 @@ const VQ=`#version 300 es
 uniform vec4 u_q;out vec2 v;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1);v=p;gl_Position=vec4(mix(u_q.xy,u_q.zw,p),0.,1.);}`;
 /* fonte → cena, cobrindo a área, com deriva lenta */
 const FC=`#version 300 es
-precision highp float;uniform sampler2D u_t;uniform vec4 u_uv;in vec2 v;out vec4 c;void main(){c=vec4(texture(u_t,u_uv.xy+vec2(v.x,1.-v.y)*u_uv.zw).rgb,1.);}`;
+precision highp float;uniform sampler2D u_t,u_an;uniform vec4 u_uv,u_tr;in vec2 v;out vec4 c;
+/* u_tr = centro (x, y), raio e proporção; raio negativo = sem troca. A cena nova chega numa onda larga que dobra a imagem, como vidro */
+void main(){vec2 s=vec2(v.x,1.-v.y);if(u_tr.z<0.){c=vec4(texture(u_t,u_uv.xy+s*u_uv.zw).rgb,1.);return;}
+  vec2 pr=vec2(u_tr.w,1.),d=(s-u_tr.xy)*pr;float l=length(d),x=clamp((u_tr.z-l)/.62,0.,1.),o=sin(x*3.14159);vec2 n=d/max(l,1e-4)/pr;
+  vec3 novo=texture(u_t,u_uv.xy+(s-n*o*.085)*u_uv.zw).rgb;vec2 a=s+n*o*.05;vec3 velho=texture(u_an,vec2(a.x,1.-a.y)).rgb;
+  c=vec4(mix(velho,novo,smoothstep(.12,.88,x)),1.);c.rgb+=(1.-c.rgb)*c.rgb*o*o*.35;}`;
 /* desfoque gaussiano separável */
 const FB=`#version 300 es
 precision highp float;uniform sampler2D u_t;uniform vec2 u_d;in vec2 v;out vec4 c;
@@ -75,12 +80,12 @@ function montar(cv,fonte,op={}){
   const alvo=()=>({t:tex(),f:gl.createFramebuffer(),w:0,h:0});
   const tam=(a,w,h)=>{if(a.w===w&&a.h===h)return;a.w=w;a.h=h;gl.bindTexture(gl.TEXTURE_2D,a.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,a.f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,a.t,0)};
   let C,Bl,L;try{C=prog(FC);Bl=prog(FB);L=prog(FL)}catch(x){console.error(x);document.documentElement.classList.add("sem-lente");return null}
-  const cena=alvo(),tela=alvo(),b1=alvo(),b2=alvo();gl.bindVertexArray(gl.createVertexArray());
+  const cena=alvo(),tela=alvo(),b1=alvo(),b2=alvo(),antes=alvo();let tr=null;gl.bindVertexArray(gl.createVertexArray());
   let tf=tex(gl.LINEAR_MIPMAP_LINEAR),viva=false,sujo=true,morto=false,vis=true,pausa=false,parado=false,des=0,ult=0,relogio=0,W=0,H=0,dpr=1;
   const zona=op.zona||cv.parentElement,cur={x:0,y:0,dentro:false},P={x:M(0),y:M(0),l:M(0)};
   let topo=1;const E=new Map(),liga=el=>{if(E.has(el))return;const o={el,t:M(0),dx:M(0),dy:M(0),ax:0,ay:0,seg:null};E.set(el,o);
-    el.addEventListener("pointerdown",ev=>{o.ap=true;cur.dentro=true;if("solta"in el.dataset){o.seg={x:ev.clientX-o.ax,y:ev.clientY-o.ay};el.setPointerCapture(ev.pointerId);E.delete(el);E.set(el,o);el.style.zIndex=++topo}});
-    el.addEventListener("pointermove",ev=>{if(o.seg){const z=zona.getBoundingClientRect(),x=ev.clientX-o.seg.x,y=ev.clientY-o.seg.y;if(Math.hypot(x-o.ax,y-o.ay)>4)o.andou=true;
+    el.addEventListener("pointerdown",ev=>{o.ap=true;o.andou=false;o.ini={x:ev.clientX,y:ev.clientY};cur.dentro=true;if("solta"in el.dataset){o.seg={x:ev.clientX-o.ax,y:ev.clientY-o.ay};el.setPointerCapture(ev.pointerId);E.delete(el);E.set(el,o);el.style.zIndex=++topo}});
+    el.addEventListener("pointermove",ev=>{if(o.seg){const z=zona.getBoundingClientRect(),x=ev.clientX-o.seg.x,y=ev.clientY-o.seg.y;if(!o.andou){if(Math.hypot(ev.clientX-o.ini.x,ev.clientY-o.ini.y)<12)return;o.andou=true}
       o.ax=lim(x,z.left-o.b.x+12,z.right-o.b.x-o.b.w-12);o.ay=lim(y,z.top-o.b.y+12,z.bottom-o.b.y-o.b.h-12)}});
     for(const n of["pointerup","pointercancel","lostpointercapture"])el.addEventListener(n,()=>{o.ap=false;o.seg=null});
     el.addEventListener("click",ev=>{if(o.andou){ev.preventDefault();ev.stopPropagation();o.andou=false}},true);
@@ -108,7 +113,11 @@ function montar(cv,fonte,op={}){
     /* cena */
     const[fw,fh]=lado(),der=!viva&&op.deriva!==false&&!calmo.matches,z=der?1.07:1,k=Math.max(w/fw,h/fh)*z,uw=w/(fw*k),uh=h/(fh*k),s=der?1:0,mx=(1-uw)/2,my=(1-uh)/2,fx=op.foco?op.foco[0]:.5;
     const ox=lim(lim(fx-uw/2,0,1-uw)+s*Math.sin(relogio*.11)*.022,0,1-uw),oy=lim(my+s*Math.cos(relogio*.083)*.014,0,1-uh);
-    gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,tf);
+    gl.useProgram(C.p);gl.uniform1i(C.u.u_t,0);gl.uniform1i(C.u.u_an,2);
+    if(tr){const p=Math.min(1,(performance.now()-tr.t)/1250),e=p<.5?2*p*p:1-Math.pow(2-2*p,2)/2,q=w/h,far=Math.hypot(Math.max(tr.x,1-tr.x)*q,Math.max(tr.y,1-tr.y));
+      gl.uniform4f(C.u.u_tr,tr.x,tr.y,e*(far+.62),q);gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,antes.t);gl.activeTexture(gl.TEXTURE0);if(p>=1)tr=null}
+    else gl.uniform4f(C.u.u_tr,0,0,-1,1);
+    gl.bindTexture(gl.TEXTURE_2D,tf);
     if(op.recorte){const q=fonte.getBoundingClientRect();gl.uniform4f(C.u.u_uv,(r.left-q.left)/q.width,(r.top-q.top)/q.height,r.width/q.width,r.height/q.height)}   /* canvas menor que a fonte: mostra só o pedaço certo */
     else gl.uniform4f(C.u.u_uv,ox,oy,uw,uh);gl.bindFramebuffer(gl.FRAMEBUFFER,cena.f);gl.viewport(0,0,w,h);quad(C.u.u_q,-1,-1,1,1);
     gl.bindFramebuffer(gl.FRAMEBUFFER,b1.f);gl.viewport(0,0,bw,bh);quad(C.u.u_q,-1,-1,1,1);
@@ -130,19 +139,22 @@ function montar(cv,fonte,op={}){
       gl.uniform2f(U.u_c,cx,cy);gl.uniform2f(U.u_m,mx,my);gl.uniform1f(U.u_r,raio(el,R));gl.uniform1f(U.u_pad,pad);gl.uniform1f(U.u_bis,(+el.dataset.bisel||0)*dpr);gl.uniform1f(U.u_pel,+el.dataset.pelicula||0);gl.uniform1f(U.u_fosco,el.classList.contains("fosca")?1:0);
       gl.uniform1f(U.u_toque,lim(t,0,1.2));gl.uniform1f(U.u_forca,1+.12*t);gl.uniform1f(U.u_zoom,.80);gl.uniform2f(U.u_cur,cxr,cyr);gl.uniform1f(U.u_luz,P.l.x*lim(1-dist/150,0,1)*(.75+.35*t));
       quad(U.u_q,(cx-mx-pad)/w*2-1,1-(cy-my-pad)/h*2,(cx+mx+pad)/w*2-1,1-(cy+my+pad)/h*2)}
-    gl.disable(gl.BLEND);gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,tela.t);gl.uniform4f(C.u.u_uv,0,1,1,-1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);quad(C.u.u_q,-1,-1,1,1);
+    gl.disable(gl.BLEND);gl.useProgram(C.p);gl.bindTexture(gl.TEXTURE_2D,tela.t);gl.uniform4f(C.u.u_tr,0,0,-1,1);gl.uniform4f(C.u.u_uv,0,1,1,-1);gl.bindFramebuffer(gl.FRAMEBUFFER,null);quad(C.u.u_q,-1,-1,1,1);
   }
   function quadro(a){if(morto)return;requestAnimationFrame(quadro);if(!vis||pausa||document.hidden){ult=a;return}let dt=Math.min((a-ult)/1000,.05);ult=a;relogio+=dt;for(;dt>0;dt-=1/240)passo(Math.min(dt,1/240));
     /* economia: sem ninguém mexendo, desenha a 30 quadros por segundo; com fonte parada e sem deriva, nem desenha */
-    const mola1=o=>Math.abs(o.v)>.5,ativo=sujo||cur.dentro&&a-cur.t<900||P.l.x>.01&&!cur.dentro||[...E.values()].some(o=>o.ap||Math.abs(o.t.v)>.01||mola1(o.dx)||mola1(o.dy));
+    const mola1=o=>Math.abs(o.v)>.5,ativo=sujo||tr||cur.dentro&&a-cur.t<900||P.l.x>.01&&!cur.dentro||[...E.values()].some(o=>o.ap||Math.abs(o.t.v)>.01||mola1(o.dx)||mola1(o.dy));
     if(!ativo){if(!viva&&(calmo.matches||op.deriva===false)){if(parado)return;parado=true}else if(a-des<(op.passo||31))return}else parado=false;
     des=a;desenha()}
   new ResizeObserver(()=>{parado=false;des=0}).observe(cv);
   new IntersectionObserver(l=>vis=l[0].isIntersecting).observe(cv);
   cv.addEventListener("webglcontextlost",()=>{morto=true;document.documentElement.classList.add("sem-lente")});
   document.documentElement.classList.add("com-lente");requestAnimationFrame(a=>{ult=a;quadro(a)});
-  return{fonte:fonteNova,pausar(p){pausa=!!p;parado=false;des=0;sujo=true},desmontar(){morto=true;mo.disconnect()},op}}
-window.Lente={montar,versao:"1.5"};
+  return{fonte:fonteNova,
+    /* guarda a cena atual; a próxima chega numa onda a partir de (x, y), em px da janela */
+    troca(x,y){if(!cena.w||calmo.matches)return;const r=cv.getBoundingClientRect();tam(antes,cena.w,cena.h);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,cena.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,antes.f);gl.blitFramebuffer(0,0,cena.w,cena.h,0,0,cena.w,cena.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+      tr={x:(x-r.left)/r.width,y:(y-r.top)/r.height,t:performance.now()}},pausar(p){pausa=!!p;parado=false;des=0;sujo=true},desmontar(){morto=true;mo.disconnect()},op}}
+window.Lente={montar,versao:"1.6"};
 /* montagem pela marcação: <canvas data-lente> logo depois da fonte (canvas, img ou video) */
 document.querySelectorAll("canvas[data-lente]").forEach(c=>{const f=c.previousElementSibling,vai=()=>c._lente=montar(c,f,{zona:c.parentElement});
   f instanceof HTMLImageElement&&!f.complete?f.addEventListener("load",vai,{once:true}):vai()});

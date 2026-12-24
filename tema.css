@@ -26,3 +26,4 @@ figure svg{border-radius:22px!important}
 .bloco{border-color:rgb(143 184 255/.14)!important}.ajustes input{accent-color:#3f86ff!important}pre{background:#071338!important}
 .palco~.bloco,.palco{font-family:"DM Sans",system-ui,sans-serif}
 @media(max-width:760px){.barra-site .menu a:not([href*=colecao]){display:none}.topo.cabecalho{min-height:64svh}}
+@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}

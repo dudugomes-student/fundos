@@ -37,20 +37,25 @@ const UN=["u_res","u_mouse","u_puxa","u_clique","u_t","u_vel","u_grao","u_esc","
 let cv,gl,progs=new Map();const F=window.Fundos={erro:""};
 function contexto(){
  if(gl&&!gl.isContextLost())return gl;
- if(!cv){cv=document.createElement("canvas");cv.addEventListener("webglcontextlost",e=>{e.preventDefault();progs.clear()})}
+ if(!cv){cv=document.createElement("canvas");cv.addEventListener("webglcontextlost",e=>{e.preventDefault();progs.clear();fila.clear()})}
  gl=cv.getContext("webgl2",{antialias:false,alpha:false,depth:false,premultipliedAlpha:false});
  if(!gl){F.erro="sem webgl2";return null}
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
  gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);progs.clear();return gl}
-function programa(f){
- const pontos=f.modo==="pontos",k=(pontos?"p:":"t:")+f.slug+"\n"+f.glsl;if(progs.has(k))return progs.get(k);
- const p=gl.createProgram();let ok=true;
+const chaveDe=f=>(f.modo==="pontos"?"p:":"t:")+f.slug+"\n"+f.glsl,fila=new Map();
+function comeca(f){const pontos=f.modo==="pontos",p=gl.createProgram(),os=[];
  const fontes=pontos?[[gl.VERTEX_SHADER,PONTO_VS+f.glsl],[gl.FRAGMENT_SHADER,PONTO_FS]]:[[gl.VERTEX_SHADER,TELA_VS],[gl.FRAGMENT_SHADER,TELA_FS+f.glsl]];
- for(const[t,s]of fontes){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);
-  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){F.erro=f.slug+": "+gl.getShaderInfoLog(o);console.error(F.erro);ok=false}gl.attachShader(p,o)}
- gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);
+ for(const[t,s]of fontes){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o);os.push(o)}
+ gl.bindAttribLocation(p,0,"a");gl.linkProgram(p);return{p,os,pontos}}
+function programa(f){const k=chaveDe(f);if(progs.has(k))return progs.get(k);
+ const{p,os,pontos}=fila.get(k)||comeca(f);fila.delete(k);let ok=true;
+ for(const o of os)if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){F.erro=f.slug+": "+gl.getShaderInfoLog(o);console.error(F.erro);ok=false}
  const r=ok&&gl.getProgramParameter(p,gl.LINK_STATUS)?{p,pontos,u:Object.fromEntries(UN.map(n=>[n,gl.getUniformLocation(p,n)]))}:null;
  progs.set(k,r);return r}
+/* prepara um fundo antes de mostrar, sem travar a página (compilação em paralelo quando o navegador tem) */
+F.aquece=f=>new Promise(fim=>{if(!contexto())return fim();const k=chaveDe(f);if(progs.has(k))return fim();if(!fila.has(k))fila.set(k,comeca(f));
+ const x=gl.getExtension("KHR_parallel_shader_compile"),t0=performance.now(),ve=()=>{const e=fila.get(k);if(!e)return fim();
+  if(!x||gl.isContextLost()||performance.now()-t0>4000||gl.getProgramParameter(e.p,x.COMPLETION_STATUS_KHR)){programa(f);fim()}else setTimeout(ve,12)};setTimeout(ve,0)});
 const rgb=h=>{h=h.replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");const n=parseInt(h,16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
 F.rgb=rgb;
 const PARADO={x:0,y:0,ativo:0,vx:0,vy:0,cx:0,cy:0,ct:99};

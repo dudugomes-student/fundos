@@ -254,7 +254,9 @@ async function janela(b,s){if(abrindo)return;abrindo=true;const cx=b.firstChild,
    await abre.animate([{clipPath:de},{clipPath:"inset(0px 0px 0px 0px round 0px)"}],{duration:780,easing:"cubic-bezier(.7,0,.15,1)",fill:"both"}).finished}
   scrollTo({top:0,behavior:"instant"})}
  finally{abre.getAnimations().forEach(a=>a.cancel());abre.classList.remove("janela");$("#palco").style.paddingTop="";b.classList.remove("abrindo");abrindo=false;cobre();mede()}}
-function figura(s,dentro){if(!AZUL[s]){const i=new Image();i.alt="";i.loading="lazy";i.decoding="async";i.src=capa(por[s]);return i}
+/* sem WebGL2 não há como desenhar em azul: entra a foto da capa */
+const temGL=!!document.createElement("canvas").getContext("webgl2");
+function figura(s,dentro){if(!AZUL[s]||!temGL){const i=new Image();i.alt="";i.loading="lazy";i.decoding="async";i.src=capa(por[s]);return i}
  const c=document.createElement("canvas");c.width=dentro?960:200;c.height=dentro?720:200;Fundos.desenha(c,peca(s),ajustes(s),9);return c}
 for(const s of frente){const b=document.createElement("button");b.dataset.s=s;b.setAttribute("aria-label",por[s].nome);b.append(figura(s));b.onclick=e=>troca(s,e);$("#rolo").append(b)}
 const marcaRolo=()=>{const R=$("#rolo");for(const b of R.children){const m=b.dataset.s===atual;b.setAttribute("aria-pressed",m);if(m)R.scrollTo({left:b.offsetLeft-R.clientWidth/2+26,behavior:calmo?"auto":"smooth"})}};

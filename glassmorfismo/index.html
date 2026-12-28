@@ -25,6 +25,9 @@
 .topo button{cursor:pointer}.topo a:focus-visible,.topo button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:560px){.topo h1{position:absolute;width:1px;height:1px;min-height:0;padding:0;overflow:hidden;clip-path:inset(50%)}.fundos{gap:2px}.fundos button,.fundos a{padding:0 9px!important;font-size:13.5px!important;white-space:nowrap}}
 .fundos a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#fff;font:500 15px "DM Sans",system-ui,sans-serif;text-underline-offset:4px;text-shadow:0 1px 6px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5)}
+@media(max-width:350px){.fundos{gap:0}.fundos button,.fundos a{padding:0 5px!important;font-size:12.5px!important}}
+@media(max-height:559px){html,body{height:auto}body{overflow:hidden auto}}
+.sem-lente.com-seda #seda{visibility:visible}
 @view-transition{navigation:auto}
 </style></head><body>
 <main class="cena" id="cena">
@@ -38,17 +41,23 @@
  <div class="fundos" role="group" aria-label="Fundo"><button data-f="pais" aria-pressed="true">Paisagem</button><button data-f="seda" aria-pressed="false">Seda</button><button data-f="foto" aria-pressed="false">Usar minha foto</button><a href="../index.html">Outros fundos</a></div>
  <input type="file" id="arq" accept="image/*" hidden>
 </main>
-<script src="../motor.js?v=6"></script><script src="lente.js?v=4"></script>
+<script src="../motor.js?v=7"></script><script src="lente.js?v=5"></script>
 <script>
 const SEDA={"nome": "Seda", "familia": "Tecidos e líquidos", "interativo": true, "descricao": "Uma dobra de seda que gira devagar no escuro. O cursor puxa o pano para perto.", "ordem": 14, "params": {"cores": ["#06050d", "#4b33b8", "#9a7fe8", "#ffffff"], "velocidade": 1, "grao": 0.022, "escala": 1}, "slug": "seda", "modo": "tela", "glsl": "vec3 fundo(vec2 uv,vec2 p){\n float t=T*.06;vec2 dm=p-u_mouse;p-=dm*.42*u_ativo*exp(-dot(dm,dm)*3.5);\n vec2 q=p+vec2(.2,0.);\n q+=.45*vec2(sin(q.y*1.6+t),cos(q.x*1.25-t*1.2));\n q+=.22*vec2(sin(q.y*2.8-t*.8+1.),cos(q.x*2.2+t+2.));\n float v=sin(q.x*1.35+q.y*.85+t*.5);\n float s=smoothstep(-.85,.95,v);\n vec3 c=mix(u_c0,u_c1,s);\n c=mix(c,u_c2,smoothstep(.55,1.,v)*.7);\n c+=u_c3*pow(1.-abs(v-.35),14.)*.22;\n c*=1.-.6*pow(max(-v,0.),1.5);\n return c;}\n"};
 const $=s=>document.querySelector(s),img=new Image();let L=null,seda=null;
 img.onload=()=>{L=Lente.montar($("#tela"),img,{zona:$("#cena")})};img.src="paisagem.webp";
 const marca=f=>document.querySelectorAll(".fundos button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
-document.querySelectorAll(".fundos button").forEach(b=>b.onclick=async()=>{if(!L)return;const f=b.dataset.f;
+document.querySelectorAll(".fundos button").forEach(b=>b.onclick=()=>{const f=b.dataset.f;
   if(f==="foto")return $("#arq").click();
-  if(f==="seda"){if(!seda){const d=SEDA;seda=Fundos.montar($("#seda"),d,null,{fps:60})}L.fonte($("#seda"))}else L.fonte(img);marca(f)});
-$("#arq").onchange=e=>{const a=e.target.files[0];if(!a)return;const i=new Image();i.onload=()=>{L.fonte(i);marca("foto")};i.src=URL.createObjectURL(a);e.target.value=""};
-$("#copia").onclick=async e=>{const b=e.currentTarget,[css,js]=await Promise.all(["lente.css","lente.js"].map(u=>fetch(u).then(r=>r.text()))),F="</scr"+"ipt>";
+  if(f==="seda"){if(!seda)seda=Fundos.montar($("#seda"),SEDA,null,{fps:60});seda.pausar(false);if(L)L.fonte($("#seda"))}else usa(img);
+  document.documentElement.classList.toggle("com-seda",f==="seda");marca(f)});
+/* foto ou paisagem: no vidro, ou direto atrás dos botões quando não há WebGL2 */
+function usa(i){if(seda)seda.pausar(true);document.documentElement.classList.remove("com-seda");$("#cena").style.backgroundImage=`url(${i.src})`;if(L)L.fonte(i)}
+$("#arq").onchange=e=>{const a=e.target.files[0];if(!a)return;const i=new Image();i.onload=()=>{usa(i);marca("foto")};i.onerror=()=>{const b=$("[data-f=foto]");b.textContent="Formato não aceito";setTimeout(()=>b.textContent="Usar minha foto",2400)};i.src=URL.createObjectURL(a);e.target.value=""};
+/* arquivos já em mãos antes do toque: o Safari recusa a cópia se houver espera de rede no meio */
+const busca=()=>Promise.all(["lente.css?v=2","lente.js?v=5"].map(u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.text()}))).catch(()=>null);let arq=busca();
+const diz=(b,t)=>{b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent="Copiar código",1800)};
+$("#copia").onclick=async e=>{const b=e.currentTarget;let a=await arq;if(!a){arq=busca();a=await arq}if(!a)return diz(b,"Não deu para copiar");const[css,js]=a,F="</scr"+"ipt>";
   const t="<"+`!-- Glassmorfismo real. Troque sua-foto.jpg pela sua imagem (no mesmo site da página). -->
 <section class="area-vidro">
  <img src="sua-foto.jpg" alt=""><canvas data-lente aria-hidden="true"></canvas>
@@ -62,5 +71,5 @@ $("#copia").onclick=async e=>{const b=e.currentTarget,[css,js]=await Promise.all
 ${css}</style>
 <script>
 ${js}${F}
-`;try{await navigator.clipboard.writeText(t);b.textContent="Copiado"}catch(x){b.textContent="Não deu para copiar"}setTimeout(()=>b.textContent="Copiar código",1800)};
+`;try{await navigator.clipboard.writeText(t);diz(b,"Copiado")}catch(x){diz(b,"Não deu para copiar")}};
 </script></body></html>

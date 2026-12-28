@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vidro · Fundos</title>
 <meta name="description" content="Vidro líquido para a web: refração de verdade, dispersão e brilho, sem borda.">
+<link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="vidro.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -106,7 +107,7 @@ pre{margin-top:24px;background:#111118;border-radius:16px;padding:20px;overflow:
  </div>
 </div></section>
 
-<script src="../motor.js"></script>
+<script src="../motor.js?v=7"></script>
 <script>
 fetch("../catalogo.json").then(r=>r.json()).then(c=>{const f=c.find(x=>x.slug==="seda");
   Fundos.montar(document.getElementById("seda"),f,{cores:["#030c2b","#0a2a80","#2f78f6","#eaf3ff"]},{fps:30});
@@ -151,9 +152,12 @@ ${Object.keys(o).length?`<script>window.Vidro={opcoes:${JSON.stringify(o)}}<\/sc
 <a class="vidro" href="#">Ação secundária</a>
 <div class="vidro-grupo"><a class="vidro" href="#">‹</a><a class="vidro" href="#">›</a></div>`};
 function previa(){document.getElementById("previa").textContent=curto()}previa();
-async function copia(txt,bt){try{await navigator.clipboard.writeText(txt);const t=bt.textContent;bt.textContent="Copiado";setTimeout(()=>bt.textContent=t,1600)}catch(e){bt.textContent="Não deu para copiar"}}
+const diz=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1600)};
+async function copia(txt,bt){try{await navigator.clipboard.writeText(txt);diz(bt,"Copiado")}catch(e){diz(bt,"Não deu para copiar")}}
+/* já em mãos antes do toque: o Safari recusa a cópia se houver espera de rede no meio */
+const le=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.text()}),busca=()=>Promise.all([le("vidro.css"),le("vidro.js")]);let arq=busca().catch(()=>null);
 document.getElementById("copia-curto").onclick=e=>copia(curto(),e.currentTarget);
-document.getElementById("copia-completo").onclick=async e=>{const bt=e.currentTarget;const[css,js]=await Promise.all([fetch("vidro.css").then(r=>r.text()),fetch("vidro.js").then(r=>r.text())]);
+document.getElementById("copia-completo").onclick=async e=>{const bt=e.currentTarget;let a=await arq;if(!a){arq=busca().catch(()=>null);a=await arq}if(!a)return diz(bt,"Não deu para copiar");const[css,js]=a;
   const o=muda();copia(`<style>\n${css}</style>\n${Object.keys(o).length?`<script>window.Vidro={opcoes:${JSON.stringify(o)}}<\/script>\n`:""}<script>\n${js}<\/script>`,bt)};
 })();
 </script>

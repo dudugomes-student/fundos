@@ -85,11 +85,11 @@ function montar(cv,fonte,op={}){
   const zona=op.zona||cv.parentElement,cur={x:0,y:0,dentro:false},P={x:M(0),y:M(0),l:M(0)};
   let topo=1;const E=new Map(),liga=el=>{if(E.has(el))return;const o={el,t:M(0),dx:M(0),dy:M(0),ax:0,ay:0,seg:null};E.set(el,o);
     el.addEventListener("pointerdown",ev=>{o.ap=true;o.andou=false;o.ini={x:ev.clientX,y:ev.clientY};cur.dentro=true;if("solta"in el.dataset){o.seg={x:ev.clientX-o.ax,y:ev.clientY-o.ay};el.setPointerCapture(ev.pointerId);E.delete(el);E.set(el,o);el.style.zIndex=++topo}});
-    el.addEventListener("pointermove",ev=>{if(o.seg){const z=zona.getBoundingClientRect(),x=ev.clientX-o.seg.x,y=ev.clientY-o.seg.y;if(!o.andou){if(Math.hypot(ev.clientX-o.ini.x,ev.clientY-o.ini.y)<12)return;o.andou=true}
+    el.addEventListener("pointermove",ev=>{if(o.seg&&o.b){const z=zona.getBoundingClientRect(),x=ev.clientX-o.seg.x,y=ev.clientY-o.seg.y;if(!o.andou){if(Math.hypot(ev.clientX-o.ini.x,ev.clientY-o.ini.y)<12)return;o.andou=true}
       o.ax=lim(x,z.left-o.b.x+12,z.right-o.b.x-o.b.w-12);o.ay=lim(y,z.top-o.b.y+12,z.bottom-o.b.y-o.b.h-12)}});
     for(const n of["pointerup","pointercancel","lostpointercapture"])el.addEventListener(n,()=>{o.ap=false;o.seg=null});
     el.addEventListener("click",ev=>{if(o.andou){ev.preventDefault();ev.stopPropagation();o.andou=false}},true);
-    if("solta"in el.dataset)el.addEventListener("keydown",ev=>{const k={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];if(k){ev.preventDefault();o.ax+=k[0];o.ay+=k[1]}});
+    if("solta"in el.dataset)el.addEventListener("keydown",ev=>{const k={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[ev.key];if(k&&o.b){ev.preventDefault();const z=zona.getBoundingClientRect();o.ax=lim(o.ax+k[0],z.left-o.b.x+12,z.right-o.b.x-o.b.w-12);o.ay=lim(o.ay+k[1],z.top-o.b.y+12,z.bottom-o.b.y-o.b.h-12)}});
     el.addEventListener("dragstart",ev=>ev.preventDefault())};
   const procura=()=>zona.querySelectorAll(".lente").forEach(liga);procura();
   const mo=new MutationObserver(procura);mo.observe(zona,{childList:true,subtree:true});
@@ -154,7 +154,7 @@ function montar(cv,fonte,op={}){
     /* guarda a cena atual; a próxima chega numa onda a partir de (x, y), em px da janela */
     troca(x,y){if(!cena.w||calmo.matches)return;const r=cv.getBoundingClientRect();tam(antes,cena.w,cena.h);gl.bindFramebuffer(gl.READ_FRAMEBUFFER,cena.f);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,antes.f);gl.blitFramebuffer(0,0,cena.w,cena.h,0,0,cena.w,cena.h,gl.COLOR_BUFFER_BIT,gl.NEAREST);
       tr={x:(x-r.left)/r.width,y:(y-r.top)/r.height,t:performance.now()}},pausar(p){pausa=!!p;parado=false;des=0;sujo=true},desmontar(){morto=true;mo.disconnect()},op}}
-window.Lente={montar,versao:"1.6"};
+window.Lente={montar,versao:"1.7"};
 /* montagem pela marcação: <canvas data-lente> logo depois da fonte (canvas, img ou video) */
 document.querySelectorAll("canvas[data-lente]").forEach(c=>{const f=c.previousElementSibling,vai=()=>c._lente=montar(c,f,{zona:c.parentElement});
   f instanceof HTMLImageElement&&!f.complete?f.addEventListener("load",vai,{once:true}):vai()});

@@ -35,13 +35,16 @@ precision highp float;in vec4 v_cor;out vec4 O;
 void main(){float d=length(gl_PointCoord-.5);float a=1.-smoothstep(.22,.5,d);O=vec4(v_cor.rgb*v_cor.a*a,1.);}`;
 const UN=["u_res","u_mouse","u_puxa","u_clique","u_t","u_vel","u_grao","u_esc","u_dpr","u_ativo","u_c0","u_c1","u_c2","u_c3"];
 let cv,gl,progs=new Map();const F=window.Fundos={erro:""};
+/* o sistema pode tomar o contexto (celular em segundo plano): enquanto isso o último quadro fica na tela; quando ele volta, tudo é refeito */
 function contexto(){
- if(gl&&!gl.isContextLost())return gl;
- if(!cv){cv=document.createElement("canvas");cv.addEventListener("webglcontextlost",e=>{e.preventDefault();progs.clear();fila.clear()})}
+ if(gl)return gl.isContextLost()?null:gl;
+ if(!cv){cv=document.createElement("canvas");cv.addEventListener("webglcontextlost",e=>{e.preventDefault();progs.clear();fila.clear()});
+  cv.addEventListener("webglcontextrestored",()=>{prepara();for(const m of vivos)m.quadro();acorda()})}
  gl=cv.getContext("webgl2",{antialias:false,alpha:false,depth:false,premultipliedAlpha:false});
  if(!gl){F.erro="sem webgl2";return null}
- const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
- gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);progs.clear();return gl}
+ return prepara()}
+function prepara(){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);progs.clear();fila.clear();return gl}
 const chaveDe=f=>(f.modo==="pontos"?"p:":"t:")+f.slug+"\n"+f.glsl,fila=new Map();
 function comeca(f){const pontos=f.modo==="pontos",p=gl.createProgram(),os=[];
  const fontes=pontos?[[gl.VERTEX_SHADER,PONTO_VS+f.glsl],[gl.FRAGMENT_SHADER,PONTO_FS]]:[[gl.VERTEX_SHADER,TELA_VS],[gl.FRAGMENT_SHADER,TELA_FS+f.glsl]];
@@ -54,14 +57,14 @@ function programa(f){const k=chaveDe(f);if(progs.has(k))return progs.get(k);
  progs.set(k,r);return r}
 /* prepara um fundo antes de mostrar, sem travar a página (compilação em paralelo quando o navegador tem) */
 F.aquece=f=>new Promise(fim=>{if(!contexto())return fim();const k=chaveDe(f);if(progs.has(k))return fim();if(!fila.has(k))fila.set(k,comeca(f));
- const x=gl.getExtension("KHR_parallel_shader_compile"),t0=performance.now(),ve=()=>{const e=fila.get(k);if(!e)return fim();
-  if(!x||gl.isContextLost()||performance.now()-t0>4000||gl.getProgramParameter(e.p,x.COMPLETION_STATUS_KHR)){programa(f);fim()}else setTimeout(ve,12)};setTimeout(ve,0)});
+ const x=gl.getExtension("KHR_parallel_shader_compile"),t0=performance.now(),ve=()=>{const e=fila.get(k);if(!e||gl.isContextLost())return fim();
+  if(!x||performance.now()-t0>4000||gl.getProgramParameter(e.p,x.COMPLETION_STATUS_KHR)){programa(f);fim()}else setTimeout(ve,12)};setTimeout(ve,0)});
 const rgb=h=>{h=h.replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");const n=parseInt(h,16);return[(n>>16&255)/255,(n>>8&255)/255,(n&255)/255]};
 F.rgb=rgb;
 const PARADO={x:0,y:0,ativo:0,vx:0,vy:0,cx:0,cy:0,ct:99};
 /* desenha um quadro no canvas alvo (2D); devolve false se não houver WebGL2 */
 F.desenha=function(alvo,f,a,t,r){
- if(!contexto())return false;const P=programa(f);if(!P)return false;r=r||PARADO;
+ if(!contexto())return !!gl;const P=programa(f);if(!P)return false;r=r||PARADO;
  const w=alvo.width,h=alvo.height;if(!w||!h)return true;if(cv.width<w)cv.width=w;if(cv.height<h)cv.height=h;
  gl.viewport(0,0,w,h);gl.useProgram(P.p);const u=P.u;
  /* com superamostragem, k pixels se juntam num só na tela e o grão some; o fator devolve a força dele */
@@ -95,7 +98,8 @@ F.montar=function(canvas,f,ajustes,op={}){
   d=Math.max(d,.5);
   const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));
   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;canvas._dpr=d;canvas._ss=d/dpr;m.quadro()}};
- m.mede=dt=>{if(performance.now()-m.nasce<2000)return;const alvo=1000/m.fps;m.med=m.med?m.med*.85+dt*.15:dt;
+ m.mede=dt=>{if(dt>1000||performance.now()-m.nasce<2000)return;   /* volta de uma pausa não é lentidão */
+  const alvo=1000/m.fps;m.med=m.med?m.med*.85+dt*.15:dt;
   if(m.med>alvo*1.45){m.rapidos=0;if(++m.lentos>20&&m.q>.45){m.q=Math.max(.45,m.q*.8);m.lentos=0;m.med=0;tamanho()}}
   else if(m.med<alvo*1.12){m.lentos=0;if(++m.rapidos>240&&m.q<1){m.q=Math.min(1,m.q*1.12);m.rapidos=0;m.med=0;tamanho()}}
   else{m.lentos=0;m.rapidos=0}};

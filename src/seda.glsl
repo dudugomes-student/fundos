@@ -8,6 +8,6 @@ vec3 fundo(vec2 uv,vec2 p){
  float s=smoothstep(-.85,.95,v);
  vec3 c=mix(u_c0,u_c1,s);
  c=mix(c,u_c2,smoothstep(.55,1.,v)*.7);
- c+=u_c3*pow(1.-abs(v-.35),14.)*.22;
+ c+=u_c3*pow(max(1.-abs(v-.35),0.),14.)*.22;
  c*=1.-.6*pow(max(-v,0.),1.5);
  return c;}

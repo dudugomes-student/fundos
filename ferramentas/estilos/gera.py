@@ -112,14 +112,15 @@ a{{color:inherit}}
 <p class="vazio" id="vazio" hidden>Nenhum estilo com isso.</p>
 </main>
 <script>window.Vidro={{opcoes:{{}}}}</script>
-<script src="../motor.js"></script>
+<script src="../motor.js?v=7"></script>
 <script>
 const CSS={dados_js};
 fetch("../catalogo.json").then(r=>r.json()).then(cat=>{{
   const io=new IntersectionObserver(es=>es.forEach(en=>{{const c=en.target;if(en.isIntersecting&&!c._m){{const f=cat.find(x=>x.slug===c.dataset.fundo);if(f){{c._m=Fundos.montar(c,f,c.dataset.cores?{{cores:JSON.parse(c.dataset.cores)}}:null,{{fps:30}})}}}}}}),{{rootMargin:"200px"}});
   document.querySelectorAll("canvas[data-fundo]").forEach(c=>io.observe(c))}});
+const diz=(b,t)=>{{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1500)}};
 document.addEventListener("click",e=>{{const t=e.target.closest(".am-toggle");if(t)t.setAttribute("aria-checked",t.getAttribute("aria-checked")!=="true");
-  const c=e.target.closest(".copia");if(c){{const s=c.dataset.slug;navigator.clipboard.writeText(`/* Estilo ${{s}} — biblioteca de fundos */\\n`+CSS[s]).then(()=>{{const t=c.textContent;c.textContent="Copiado";setTimeout(()=>c.textContent=t,1500)}},()=>c.textContent="Não deu para copiar")}}}});
+  const c=e.target.closest(".copia");if(c){{const s=c.dataset.slug;navigator.clipboard.writeText(`/* Estilo ${{s}} — biblioteca de fundos */\\n`+CSS[s]).then(()=>{{diz(c,"Copiado")}},()=>diz(c,"Não deu para copiar"))}}}});
 const norm=t=>t.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase();
 const es=[...document.querySelectorAll(".estilo")];es.forEach(x=>x.dataset.b=norm(x.dataset.b));let fam="";
 function aplica(){{const q=norm(document.getElementById("q").value.trim());let n=0;es.forEach(x=>{{const ok=(!fam||x.dataset.fam===fam)&&(!q||q.split(/\\s+/).every(w=>x.dataset.b.includes(w)));x.hidden=!ok;if(ok)n++}});document.getElementById("vazio").hidden=n>0}}

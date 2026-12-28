@@ -26,7 +26,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance}
 /* 1. abertura: planta Diagonal ascendente. Título no triângulo de cima, controles no de baixo, a dobra da seda no meio */
 .abre{height:100svh;min-height:640px;background:var(--noite)}
 .topo{position:absolute;inset:max(20px,env(safe-area-inset-top)) var(--m) auto;display:flex;justify-content:space-between;align-items:center;z-index:3}
-.marca{font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-shadow:0 0 18px rgb(2 8 23/.55)}
+.marca{padding:6px 12px 6px 0;line-height:32px;font-size:22px;font-weight:650;letter-spacing:-.04em;color:#fff;text-shadow:0 0 18px rgb(2 8 23/.55)}
 .menu{display:flex;color:#fff;font-weight:550;margin-right:-16px;transition:color .4s}.menu.escuro{color:#0c1226}
 .menu a{display:flex;align-items:center;height:44px;padding:0 16px;border-radius:22px;font-size:16px;transition:background .25s}
 .menu a{text-shadow:0 0 14px rgb(2 8 23/.7),0 0 4px rgb(2 8 23/.45)}.menu.escuro a{text-shadow:0 0 12px rgb(255 255 255/.8)}.menu a:hover{background:rgb(128 150 200/.24)}
@@ -41,7 +41,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1;text-wrap:balance}
 .base{position:absolute;right:var(--m);bottom:clamp(20px,4svh,40px);display:grid;justify-items:end;gap:14px;z-index:2;transition:opacity .4s,translate .6s var(--saida)}
 /* bandeja de controles: o toque de neomorfismo. Tudo na mesma superfície, só luz e sombra */
 .base{--n:#e8ecf4;--cl:#fff;--es:#bcc6da;background:var(--n);color:#10131c;border-radius:34px;padding:14px;box-shadow:0 24px 60px rgb(1 6 24/.38);max-width:calc(100vw - 2*var(--m));justify-items:stretch}
-.linha{display:flex;gap:10px;align-items:center}.nome{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0 auto 0 12px;line-height:1.2}.nome::after{content:"Mexa no fundo";display:none;font-size:14px;font-weight:500;letter-spacing:0;color:#545b6c}.mexe .nome::after{display:block}.mexe{touch-action:pan-y}
+.linha{display:flex;gap:10px;align-items:center}.nome{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:0 auto 0 12px;line-height:1.2}.nome::after{content:"Mexa no fundo";display:none;font-size:14px;font-weight:500;letter-spacing:0;color:#545b6c}.mexe .nome::after{display:block}.nome[data-d]::after{content:attr(data-d);display:block}.mexe{touch-action:pan-y}
 .abre.janela{position:fixed!important;inset:0;z-index:50;height:100svh}.am.abrindo>div{border-radius:38px}
 .bt{height:50px;padding:0 24px;border-radius:25px;border:0;font-weight:600;white-space:nowrap;transition:box-shadow .25s,scale .25s var(--saida),background .25s}.bt:active{scale:.97}
 .bt.neo{background:var(--n);box-shadow:5px 5px 12px var(--es),-5px -5px 12px var(--cl)}.bt.neo:hover{box-shadow:3px 3px 8px var(--es),-3px -3px 8px var(--cl)}.bt.neo:active{box-shadow:inset 4px 4px 9px var(--es),inset -4px -4px 9px var(--cl)}
@@ -106,7 +106,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .am{grid-column:span 3;border:0;padding:0;background:none;text-align:left;border-radius:22px;content-visibility:auto;contain-intrinsic-size:auto 240px}
 .am[hidden]{display:none}
 .am>div{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#dfe4ee;container-type:inline-size;transition:border-radius .5s var(--saida)}
-.am:hover>div{border-radius:38px}
+.am:hover>div{border-radius:38px}.am:active>div{scale:.98}.am.abrindo img,.am.abrindo canvas{animation:abrindo .7s ease-in-out infinite alternate}@keyframes abrindo{to{filter:brightness(1.3)}}
 .am img,.am canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .am>div::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgb(2 8 23/.62))}.am.claro>div::after{background:linear-gradient(transparent,rgb(255 255 255/.55))}
 .am em{z-index:1;position:absolute;inset:auto 7cqw 7cqw;font-style:normal;font-weight:500;font-size:10.5cqw;line-height:1;letter-spacing:-.04em;color:#fff;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:.08em;text-shadow:0 1px 14px rgb(2 8 23/.45)}
@@ -115,7 +115,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .folha:not(.filtrada) .am:nth-child(1){grid-column:span 7;grid-row:span 2}.folha:not(.filtrada) .am:nth-child(1)>div{aspect-ratio:auto;height:calc(100% - 46px)}
 .folha:not(.filtrada) .am:nth-child(2),.folha:not(.filtrada) .am:nth-child(3){grid-column:span 5}.folha:not(.filtrada) .am:nth-child(-n+3):nth-child(n+2)>div{aspect-ratio:16/9}
 .folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 4}
-.nada{color:#545b6c;padding:40px 0}
+.nada{color:#545b6c;padding:40px 0}.nada button{display:block;margin-top:20px;height:50px;padding:0 24px;border:0;border-radius:25px;background:#10131c;color:#fff;font-weight:600}
 
 /* 4. mar: planta Horizonte. As outras partes da biblioteca em placas de vidro */
 .mar{min-height:100svh;background:var(--noite);display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:clamp(72px,11svh,130px) var(--m) clamp(28px,6svh,64px)}
@@ -129,7 +129,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 .fim{height:100svh;min-height:600px;background:var(--noite);text-align:center}
 .fim>div{position:absolute;inset:20svh var(--m) auto;display:grid;justify-items:center;gap:36px}
 @view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
-.fim h2{font-size:clamp(46px,7.3vw,124px);max-width:12ch}
+.pe a{padding:10px 0;margin:-10px 0}.fim h2{font-size:clamp(46px,7.3vw,124px);max-width:12ch}
 .pe{position:absolute;inset:auto var(--m) 28px;display:flex;justify-content:space-between;gap:20px;font-size:16px;text-shadow:0 0 10px rgb(2 8 23/.6)}
 
 @media(max-width:1180px){.col{grid-template-columns:240px 1fr}.fam button{font-size:15px;padding:0 12px}}
@@ -143,7 +143,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
  .quem{display:block}.trava{height:58svh;z-index:1;background:var(--noite)}.passos{padding:0 var(--m)}.passos div{min-height:62svh;justify-content:flex-start;padding-top:28px}.paletas{padding:0!important}
  .trava>canvas{-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}.lupa{width:130px}.passo3 .lupa{width:190px}
  .folha{gap:12px}.folha .am,.folha:not(.filtrada) .am:nth-child(n),.folha:not(.filtrada) .am:nth-child(n+4):nth-child(-n+6){grid-column:span 6;grid-row:auto}.folha:not(.filtrada) .am:first-child{grid-column:1/-1}.folha:not(.filtrada) .am:nth-child(n)>div{aspect-ratio:4/3;height:auto}
- .col{margin:0 8px;display:block}.lado{padding:16px 0 14px}.lado>div{position:static;gap:12px}.busca{margin:0 16px}.fam{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}.fam button{flex:none;min-height:44px}.pecas{padding:28px 16px 40px}
+ .col{margin:0 8px;display:block}.lado{padding:16px 0 12px;position:sticky;top:-68px;z-index:2}.pecas{scroll-margin-top:68px}.lado>div{position:static;gap:12px}.busca{margin:0 16px}.fam{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px}.fam button{flex:none;min-height:44px}.pecas{padding:28px 16px 40px}
  .placas{grid-template-columns:1fr}.placa{min-height:132px;padding:22px 24px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -158,7 +158,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
  <textarea id="titulo" rows="1" maxlength="60" spellcheck="false" aria-label="Escreva o seu título">Escreva o seu título aqui</textarea>
  <button class="lente disco" id="prox" data-solta aria-label="Próximo fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
  <div class="base">
-  <div class="linha"><span class="nome" id="nome" aria-live="polite">Seda</span><button class="bt neo" id="ajustar">Ajustar</button><button class="bt cheio" id="copiar">Copiar código</button></div>
+  <div class="linha"><span class="nome" id="nome" aria-live="polite">Seda</span><span class="sr" id="aviso" role="status"></span><button class="bt neo" id="ajustar">Ajustar</button><button class="bt cheio" id="copiar">Copiar código</button></div>
   <div class="doca"><div class="rolo" id="rolo" role="group" aria-label="Fundos em destaque"></div></div>
  </div>
  <aside class="painel" id="painel" hidden aria-label="Ajustes do fundo"><div class="dentro">
@@ -175,7 +175,7 @@ fieldset{border:0;padding:0;min-width:0}legend{padding:0;font-weight:600;margin-
 
 <main class="col" id="colecao">
  <div class="lado"><div><label class="busca"><span class="sr">Buscar fundo</span><input id="q" type="search" placeholder="Buscar: água, neon, papel" autocomplete="off" spellcheck="false"></label><div class="fam" id="fam" role="group" aria-label="Famílias"></div></div></div>
- <div class="pecas"><h2>Coleção</h2><div class="folha" id="folha"></div><p class="nada" id="nada" hidden>Nada com essas palavras. Tente uma cor, um material ou um lugar.</p></div>
+ <div class="pecas"><h2>Coleção</h2><div class="folha" id="folha"></div><p class="nada" id="nada" hidden>Nada com essas palavras. Tente uma cor, um material ou um lugar.<button id="limpa">Ver todos os fundos</button></p></div>
 </main>
 </div>
 
@@ -235,17 +235,19 @@ const lente=comGL?Lente.montar($("#vidro"),fundo,{zona:abre,res:RES}):null;
 let vez=0;const meio=()=>{const r=$("#prox").getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const ritmo=()=>{const m=!!peca(atual).interativo;motor.fps=m?60:30;abre.classList.toggle("mexe",m)};
 async function troca(s,ev,direto){if(!por[s])return;const v=++vez,mudou=s!==atual;atual=s;aj=ajustes(s);$("#nome").textContent=por[s].nome;marcaRolo();preenche();
- history.replaceState(null,"",s==="seda"?location.pathname+location.search:"#"+s);
+ history.replaceState(history.state,"",s==="seda"?location.pathname+location.search:"#"+s);
  await Fundos.aquece(peca(s));if(v!==vez)return;
  if(mudou&&lente&&!direto){const[x,y]=ev&&ev.clientX?[ev.clientX,ev.clientY]:meio();lente.troca(x,y)}
  motor.trocar(peca(s),aj,capa(por[s]));ritmo();setTimeout(mede,650);setTimeout(mede,1300);
  const k=frente[(frente.indexOf(s)+1)%frente.length];Fundos.aquece(peca(k))}
+/* voltar do navegador: devolve a coleção no ponto em que a pessoa estava */
+addEventListener("popstate",e=>{const y=e.state&&e.state.y;if(y==null)return;const h=location.hash.slice(1).split("+")[0]||"seda";if(h!==atual)troca(h,null,true);const vai=()=>{scrollTo({top:y,behavior:"instant"});cobre()};vai();requestAnimationFrame(vai)});
 addEventListener("hashchange",()=>{const h=location.hash.slice(1).split("+")[0];if(por[h]&&h!==atual){scrollTo({top:0,behavior:"instant"});troca(h)}});
 /* da coleção para a tela inteira: a própria peça vira uma janela que cresce até tomar a tela */
 let abrindo=false;
 async function janela(b,s){if(abrindo)return;abrindo=true;const cx=b.firstChild,r=cx.getBoundingClientRect();b.classList.add("abrindo");
  try{await Promise.race([Fundos.aquece(peca(s)),new Promise(k=>setTimeout(k,1500))]);
-  motor.pausar(false);if(lente)lente.pausar(false);coberta=false;await troca(s,null,true);
+  motor.pausar(false);if(lente)lente.pausar(false);coberta=false;history.replaceState({y:scrollY},"");history.pushState(null,"");await troca(s,null,true);
   if(!calmo&&abre.animate){abre.classList.add("janela");$("#palco").style.paddingTop="max(100svh,640px)";await new Promise(k=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(k))));
    const w=innerWidth,h=abre.offsetHeight,de=`inset(${r.top}px ${w-r.right}px ${h-r.bottom}px ${r.left}px round 22px)`;
    abre.animate([{opacity:0},{opacity:1}],{duration:140,fill:"backwards"});
@@ -287,12 +289,19 @@ $("#chave").onclick=e=>{const b=e.target.closest("button");if(!b)return;modoVidr
 $("#original").onclick=()=>{aj=JSON.parse(JSON.stringify(por[atual].params));motor.ajustar(aj);preenche();mede()};
 
 /* ---------- código ---------- */
-async function trecho(){const f=peca(atual),d={slug:f.slug,modo:f.modo||"tela",interativo:!!f.interativo,glsl:f.glsl,params:aj},id="fundo-"+f.slug,F="</scr"+"ipt>",A="<scr"+"ipt>",js=await pega("motor.js?v=6","text");let v1="",v2="";
- if(modoVidro){const[css,l]=await Promise.all([pega("glassmorfismo/lente.css?v=2","text"),pega("glassmorfismo/lente.js?v=4","text")]);
+const guarda={},texto=u=>guarda[u]||(guarda[u]=pega(u,"text").catch(e=>{delete guarda[u];throw e}));
+setTimeout(()=>{for(const u of["motor.js?v=6","glassmorfismo/lente.css?v=2","glassmorfismo/lente.js?v=4"])texto(u).catch(()=>{})},1500);
+async function trecho(){const f=peca(atual),d={slug:f.slug,modo:f.modo||"tela",interativo:!!f.interativo,glsl:f.glsl,params:aj},id="fundo-"+f.slug,F="</scr"+"ipt>",A="<scr"+"ipt>",js=await texto("motor.js?v=6");let v1="",v2="";
+ if(modoVidro){const[css,l]=await Promise.all([texto("glassmorfismo/lente.css?v=2"),texto("glassmorfismo/lente.js?v=4")]);
   v1=`<canvas data-lente aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1"></canvas>\n<a class="${modoVidro} botao-vidro" href="#">Começar</a>\n<style>\n${css}.botao-vidro{height:60px;padding:0 32px;margin:40px;border-radius:30px;font:600 17px system-ui,sans-serif${titulo.classList.contains("escuro")?";color:#0c1226;text-shadow:0 0 10px rgb(255 255 255/.6)":""}}\n</style>\n`;v2=`\n${A}\n${l.trim()}\n${F}`}
  return`<canvas id="${id}" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block"></canvas>\n${v1}${A}\n${js.trim()}\n${F}\n${A}\nFundos.montar(document.getElementById("${id}"),${JSON.stringify(d)},null,{fps:${f.interativo?"60,cursor:document.body":"30"}});\n${F}${v2}`}
 const diz=(b,t)=>{const o=b.dataset.t||(b.dataset.t=b.textContent);b.textContent=t;clearTimeout(b._t);b._t=setTimeout(()=>b.textContent=o,1900)};
-const copia=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(await trecho());diz(b,"Copiado")}catch(x){diz(b,"Não copiou")}};
+const copia=async e=>{const b=e.currentTarget;try{
+  /* o Safari só copia se o pedido sair no próprio toque: a promessa vai dentro do item */
+  if(window.ClipboardItem&&navigator.clipboard.write)await navigator.clipboard.write([new ClipboardItem({"text/plain":trecho().then(t=>new Blob([t],{type:"text/plain"}))})]).catch(async()=>navigator.clipboard.writeText(await trecho()));
+  else await navigator.clipboard.writeText(await trecho());
+  diz(b,"Copiado");dica("Cole no fim do HTML")}catch(x){diz(b,"Não copiou");dica("Use Ajustar e baixe a página")}};
+const dica=t=>{const n=$("#nome");n.dataset.d=t;$("#aviso").textContent=t;clearTimeout(n._t);n._t=setTimeout(()=>{delete n.dataset.d;$("#aviso").textContent=""},5000)};
 $("#copiar").onclick=copia;$("#copiar2").onclick=copia;
 $("#baixar").onclick=async e=>{const b=e.currentTarget,t=document.createElement("i");t.textContent=titulo.value.trim();const esc=titulo.classList.contains("escuro");
  const h=`<!doctype html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n<title>${t.innerHTML}</title>\n<style>body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:${esc?"#0c1226":"#fff"}}h1{font-size:clamp(46px,7.3vw,124px);line-height:1;letter-spacing:-.045em;font-weight:500;max-width:9em;margin:0;padding:14vh 5vw 0}</style>\n</head>\n<body>\n<h1>${t.innerHTML}</h1>\n${await trecho()}\n</body>\n</html>\n`;
@@ -304,12 +313,19 @@ const sem=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();let
 for(const s of todos){const f=por[s],b=document.createElement("button"),d=document.createElement("div"),em=document.createElement("em"),n=document.createElement("span");b.className="am"+(claro(s)?" claro":"");b.dataset.b=sem([f.nome,f.descricao,f.familia].join(" "));b.dataset.f=f.familia;if(f.interativo)b.dataset.m=1;b.setAttribute("aria-label",f.nome+". Abrir na tela inteira");
  d.append(figura(s,1),em);n.textContent=f.nome;b.append(d,n);
  b.onclick=()=>{para();janela(b,s)};b.onpointerdown=()=>Fundos.aquece(peca(s));
+ b._anima=()=>{para();const v={b};viva=v;v.t=setTimeout(async()=>{await Fundos.aquece(peca(s));if(viva!==v)return;v.k=document.createElement("canvas");d.insertBefore(v.k,em);v.m=Fundos.montar(v.k,peca(s),ajustes(s),{fps:!toque&&f.interativo?60:30,ss:1,inicio:9,cursor:!toque&&f.interativo?b:null})},110)};
  /* só a peça sob o cursor se mexe */
- if(!toque&&!calmo){b.onpointerenter=()=>{para();const v={};viva=v;v.t=setTimeout(async()=>{await Fundos.aquece(peca(s));if(viva!==v)return;v.k=document.createElement("canvas");d.insertBefore(v.k,em);v.m=Fundos.montar(v.k,peca(s),ajustes(s),{fps:por[s].interativo?60:30,ss:1,inicio:9,cursor:por[s].interativo?b:null})},110)};b.onpointerleave=para}
+ if(!toque&&!calmo){b.onpointerenter=b._anima;b.onpointerleave=para}
  $("#folha").append(b)}
 function para(){if(viva){clearTimeout(viva.t);if(viva.m){viva.m.parar();viva.k.remove()}viva=null}}
-let fam="Todos";const filtra=()=>{const t=sem($("#q").value).split(/\s+/).filter(Boolean);let k=0;for(const b of $("#folha").children){const v=(fam==="Todos"||b.dataset.f===fam||fam==="Manipuláveis"&&b.dataset.m)&&t.every(x=>b.dataset.b.includes(x));b.hidden=!v;k+=v}$("#folha").classList.toggle("filtrada",fam!=="Todos"||t.length>0);$("#nada").hidden=k>0};
-for(const n of["Todos","Manipuláveis",...new Set(cat.map(f=>f.familia))]){const b=document.createElement("button"),q=document.createElement("sup");q.textContent=n==="Todos"?cat.length:cat.filter(f=>n==="Manipuláveis"?f.interativo:f.familia===n).length;b.append(n,q);b.setAttribute("aria-pressed",n==="Todos");b.onclick=()=>{fam=n;for(const x of $("#fam").children)x.setAttribute("aria-pressed",x===b);filtra()};$("#fam").append(b)}
+/* no toque não há cursor: quando a rolagem para, só a peça do meio da tela se mexe */
+if(toque&&!calmo&&!(navigator.connection&&navigator.connection.saveData)){let q;const meia=()=>{if(abrindo)return;const c=$("#folha").getBoundingClientRect(),y=innerHeight/2;if(c.top>y||c.bottom<y)return para();
+  let m=null,n=1e9;for(const b of $("#folha").children){if(b.hidden)continue;const r=b.getBoundingClientRect(),k=Math.abs(r.top+r.height/2-y);if(k<n-1){n=k;m=b}}if(m&&!(viva&&viva.b===m))m._anima()};
+ addEventListener("scroll",()=>{clearTimeout(q);q=setTimeout(meia,280)},{passive:true})}
+let fam="Todos";const filtra=()=>{const t=sem($("#q").value).split(/\s+/).filter(Boolean);let k=0;for(const b of $("#folha").children){const v=(fam==="Todos"||b.dataset.f===fam||fam==="Manipuláveis"&&b.dataset.m)&&t.every(x=>b.dataset.b.includes(x));b.hidden=!v;k+=v}$("#folha").classList.toggle("filtrada",fam!=="Todos"||t.length>0);$("#nada").hidden=k>0;const p=$(".pecas");if(p.getBoundingClientRect().top<0)p.scrollIntoView({behavior:"instant"})};
+for(const n of["Todos","Manipuláveis",...new Set(cat.map(f=>f.familia))].filter(n=>cat.filter(f=>f.familia===n).length!==1)){const b=document.createElement("button"),q=document.createElement("sup");q.textContent=n==="Todos"?cat.length:cat.filter(f=>n==="Manipuláveis"?f.interativo:f.familia===n).length;b.append(n,q);b.setAttribute("aria-pressed",n==="Todos");b.onclick=()=>{fam=n;for(const x of $("#fam").children)x.setAttribute("aria-pressed",x===b);const F=$("#fam");F.scrollTo({left:b.offsetLeft-F.offsetLeft-F.clientWidth/2+b.offsetWidth/2,behavior:calmo?"auto":"smooth"});filtra()};$("#fam").append(b)}
+$("#limpa").onclick=()=>{$("#q").value="";$("#fam").firstChild.click();$("#q").focus({preventScroll:true})};
+addEventListener("keydown",e=>{if(e.key!=="/"||/INPUT|TEXTAREA/.test(e.target.tagName))return;e.preventDefault();if($("#colecao").getBoundingClientRect().top>0)$("#colecao").scrollIntoView({behavior:"instant"});$("#q").focus({preventScroll:true})});
 $("#q").oninput=filtra;
 /* coberta pela plataforma, a abertura descansa */
 const cobre=()=>{const c=$("#colecao").getBoundingClientRect().top<=0;if(c!==coberta){coberta=c;motor.pausar(c);if(lente)lente.pausar(c)}};addEventListener("scroll",cobre,{passive:true});

@@ -48,6 +48,14 @@ No Supabase, `modo` diz o tipo (`tela` ou `pontos`) e `interativo` marca os mani
 
 A galeria tem busca por palavra (nome e descrição, sem precisar de acento; a tecla / leva direto para a busca), filtro de tom (claros e escuros) e filtro por família. O tom vem da luz média da capa, guardada em `tons.json`: um fundo é claro quando a média passa de 50%. Fundo novo sem entrada em `tons.json` usa a luz da primeira cor. Ao incluir fundos, gere a capa e atualize `tons.json`.
 
+## Leis de UX aplicadas na galeria
+
+- Doherty: capas paradas e uma só peça viva por vez (sob o cursor ou, no celular, a do meio da tela quando a rolagem para)
+- Fitts: alvos de toque de 44 px; no celular as famílias ficam presas no topo
+- Hick: família com um fundo só não vira filtro (o fundo continua em Todos e na busca)
+- Jakob: o voltar do navegador devolve a coleção no mesmo ponto
+- Pico-fim: depois de copiar, a bandeja diz onde colar
+
 ## Endereço direto
 
 `.../#vidro-liquido` abre a galeria já no fundo.
